@@ -139,6 +139,11 @@ export async function getProduct(slug: string): Promise<FinancialProduct | null>
 	return products[0] ?? null;
 }
 
+/** Every published product, in the default order: the dashboard's catalogue (ADR-0027). */
+export function getAllProducts(): Promise<FinancialProduct[]> {
+	return fetchProducts({}, []);
+}
+
 /** A provider's products, in the default order. */
 export function getProductsByProvider(slug: string): Promise<FinancialProduct[]> {
 	return fetchProducts({ provider: { slug: { $eq: slug } } }, [cacheTags.provider(slug)]);
