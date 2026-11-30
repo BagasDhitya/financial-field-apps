@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { CategoryNode, MenuItem, ProductSection } from '@/types';
+import type { CategoryNode, CategorySummary, MenuItem, ProductSection } from '@/types';
 
 vi.mock('./categories', () => ({ getCategoryTree: vi.fn() }));
 vi.mock('./comparison', () => ({
@@ -34,6 +34,15 @@ const investasi: CategoryNode = {
 };
 const categoriesFixture = [pajak, investasi];
 
+const pph = pajak.children[0] as CategorySummary;
+const warisan: CategorySummary = {
+	id: 'cat-9',
+	slug: 'warisan',
+	name: 'Warisan',
+	parentSlug: null,
+	parentName: null,
+};
+
 function section(overrides: Partial<ProductSection>): ProductSection {
 	return {
 		id: overrides.slug ?? 's',
@@ -50,14 +59,19 @@ function section(overrides: Partial<ProductSection>): ProductSection {
 	};
 }
 
+/** A first-row item, as the CMS sends it without CMS-34 (placement `top`, no sub-items). */
+function item(label: string, url: string | null, categories: CategorySummary[] = []): MenuItem {
+	return { label, url, categories, placement: 'top', subItems: [] };
+}
+
 const ITEMS: MenuItem[] = [
-	{ label: 'Berita', url: null, categories: [pajak, investasi] },
-	{ label: 'Edukasi', url: null, categories: [pajak] },
-	{ label: 'Bandingkan', url: '/bandingkan', categories: [] },
-	{ label: 'Penyedia', url: '/penyedia', categories: [] },
-	{ label: 'Kalkulator', url: '/kalkulator', categories: [] },
-	{ label: 'Kamus Keuangan', url: '/kamus-keuangan', categories: [] },
-	{ label: 'Tentang Kami', url: '/tentang-kami', categories: [] },
+	item('Berita', null, [pajak, investasi]),
+	item('Edukasi', null, [pajak]),
+	item('Bandingkan', '/bandingkan'),
+	item('Penyedia', '/penyedia'),
+	item('Kalkulator', '/kalkulator'),
+	item('Kamus Keuangan', '/kamus-keuangan'),
+	item('Tentang Kami', '/tentang-kami'),
 ];
 
 const SECTIONS = [
@@ -138,13 +152,87 @@ describe('buildMainMenu (ADR-0022)', () => {
 
 	it('refuses external or protocol-relative URLs', () => {
 		const menu = buildMainMenu({
-			items: [
-				{ label: 'Luar', url: 'https://example.com', categories: [] },
-				{ label: 'Relatif', url: '//example.com', categories: [] },
-			],
+			items: [item('Luar', 'https://example.com'), item('Relatif', '//example.com')],
 			tree: [],
 			comparison: null,
 		});
 		expect(menu.map((entry) => entry.label)).toEqual(['Tentang Kami']);
+	});
+});
+
+describe('buildMainMenu: the topic panel groups (ADR-0026, CMS-34)', () => {
+	const pajakGroup: MenuItem = {
+		label: 'Pajak',
+		url: null,
+		categories: [pajak],
+		placement: 'topic_panel',
+		subItems: [
+			{ label: 'Pribadi', url: null, category: pph },
+			{ label: '', url: null, category: warisan },
+			{ label: 'Luar', url: 'https://example.com', category: null },
+			{ label: 'Kosong', url: null, category: null },
+		],
+	};
+	const investasiGroup: MenuItem = {
+		label: 'Investasi',
+		url: null,
+		categories: [investasi],
+		placement: 'topic_panel',
+		subItems: [],
+	};
+
+	it('fills Berita with the groups, their own labels and links, in Site Navigation order', () => {
+		const menu = buildMainMenu({
+			items: [...ITEMS, pajakGroup, investasiGroup],
+			tree: categoriesFixture,
+			comparison: null,
+		});
+		// One row: the groups are not entries of their own.
+		expect(menu.map((entry) => entry.label)).toEqual([
+			'Berita',
+			'Edukasi',
+			'Kamus Keuangan',
+			'Tentang Kami',
+		]);
+		const berita = menu[0];
+		expect(berita?.kind === 'topics' && berita.columns).toEqual([
+			{
+				heading: { label: 'Pajak', href: '/kategori/pajak' },
+				links: [
+					// The group's label, not the category name (the client's Menus sheet).
+					{ label: 'Pribadi', href: '/kategori/pajak/pph' },
+					// No label: the category's name. A link may point outside its group.
+					{ label: 'Warisan', href: '/kategori/warisan' },
+				],
+			},
+			// No usable links: the category's sub-categories (none here).
+			{ heading: { label: 'Investasi', href: '/kategori/investasi' }, links: [] },
+		]);
+		expect(berita?.kind === 'topics' && berita.views.map((view) => view.label)).toEqual([
+			'Terbaru',
+			'Wawancara',
+			'Video',
+		]);
+	});
+
+	it('shows the category tree in Berita while the CMS has no groups (capability off)', () => {
+		const menu = buildMainMenu({ items: ITEMS, tree: categoriesFixture, comparison: null });
+		const berita = menu[0];
+		expect(berita?.kind === 'topics' && berita.columns).toEqual([
+			{
+				heading: { label: 'Pajak', href: '/kategori/pajak' },
+				links: [{ label: 'PPh', href: '/kategori/pajak/pph' }],
+			},
+			{ heading: { label: 'Investasi', href: '/kategori/investasi' }, links: [] },
+		]);
+	});
+
+	it('drops a group without its own category, and groups with no topic panel to fill', () => {
+		const menu = buildMainMenu({
+			items: [item('Kamus', '/kamus-keuangan'), { ...pajakGroup, categories: [] }],
+			tree: categoriesFixture,
+			comparison: null,
+		});
+		expect(menu).toEqual([{ kind: 'link', label: 'Kamus', href: '/kamus-keuangan' }]);
 	});
 });

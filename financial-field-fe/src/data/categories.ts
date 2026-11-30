@@ -2,10 +2,11 @@ import type { CategoryEntry } from './types';
 
 /**
  * The topic tree (PRP-0002.p1 §S4.1): 13 news topics under "Berita", then
- * Edukasi and Panduan (ADR-0022), each followed by its sub-categories, 63 in
- * all. The order here is the menu order: the local API sets `nav_order` from
- * it. Labels are working translations of the FF JP topics until the client
- * confirms them (OQ-06).
+ * Tabungan, Edukasi and Panduan (ADR-0022, ADR-0026), each followed by its
+ * sub-categories, 81 in all. The order here is the menu order: the local API
+ * sets `nav_order` from it. Labels are working translations of the FF JP
+ * topics until the client confirms them (OQ-06); the 2026-11-30 additions
+ * follow the client's Menus sheet (REF-menus-sheet).
  */
 export const CATEGORIES: CategoryEntry[] = [
 	{
@@ -87,6 +88,28 @@ export const CATEGORIES: CategoryEntry[] = [
 		name: 'Zakat & Donasi',
 		description:
 			'Kumpulan artikel tentang zakat dan donasi sebagai pengurang pajak: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pajak',
+	},
+	// The client's Menus sheet (REF-menus-sheet, ADR-0026): items with no existing match.
+	{
+		slug: 'pajak-pribadi',
+		name: 'Pribadi',
+		description:
+			'Kumpulan artikel tentang pajak pribadi: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pajak',
+	},
+	{
+		slug: 'pajak-perusahaan',
+		name: 'Perusahaan',
+		description:
+			'Kumpulan artikel tentang pajak perusahaan: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pajak',
+	},
+	{
+		slug: 'pajak-properti',
+		name: 'Properti',
+		description:
+			'Kumpulan artikel tentang pajak properti: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'pajak',
 	},
 	{
@@ -198,6 +221,42 @@ export const CATEGORIES: CategoryEntry[] = [
 			'Kumpulan artikel tentang pinjaman pendidikan: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'pinjaman',
 	},
+	// The client's Menus sheet (REF-menus-sheet, ADR-0026): items with no existing match.
+	{
+		slug: 'pinjaman-kta',
+		name: 'KTA',
+		description:
+			'Kumpulan artikel tentang kredit tanpa agunan (KTA): penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pinjaman',
+	},
+	{
+		slug: 'pinjaman-kendaraan',
+		name: 'Kredit Kendaraan',
+		description:
+			'Kumpulan artikel tentang kredit kendaraan: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pinjaman',
+	},
+	{
+		slug: 'pinjaman-bpkb',
+		name: 'Kredit BPKB',
+		description:
+			'Kumpulan artikel tentang kredit dengan jaminan BPKB: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pinjaman',
+	},
+	{
+		slug: 'pinjaman-gadai',
+		name: 'Gadai',
+		description:
+			'Kumpulan artikel tentang gadai: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pinjaman',
+	},
+	{
+		slug: 'pinjaman-daring',
+		name: 'Pinjaman Daring',
+		description:
+			'Kumpulan artikel tentang pinjaman daring: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'pinjaman',
+	},
 	{
 		slug: 'pinjaman-lainnya',
 		name: 'Pinjaman Lainnya',
@@ -230,6 +289,21 @@ export const CATEGORIES: CategoryEntry[] = [
 		name: 'Saham & Valas',
 		description:
 			'Kumpulan artikel tentang saham dan valuta asing: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'investasi',
+	},
+	// The client's Menus sheet (REF-menus-sheet, ADR-0026): items with no existing match.
+	{
+		slug: 'investasi-sbn',
+		name: 'SBN',
+		description:
+			'Kumpulan artikel tentang Surat Berharga Negara (SBN): penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'investasi',
+	},
+	{
+		slug: 'investasi-kripto',
+		name: 'Kripto',
+		description:
+			'Kumpulan artikel tentang aset kripto: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'investasi',
 	},
 	{
@@ -314,6 +388,14 @@ export const CATEGORIES: CategoryEntry[] = [
 			'Kumpulan artikel tentang kehidupan setelah pensiun: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'hari-tua',
 	},
+	// The client's Menus sheet (REF-menus-sheet, ADR-0026): items with no existing match.
+	{
+		slug: 'hari-tua-pajak',
+		name: 'Pajak',
+		description:
+			'Kumpulan artikel tentang pajak di hari tua: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'hari-tua',
+	},
 	{
 		slug: 'hari-tua-lainnya',
 		name: 'Hari Tua Lainnya',
@@ -375,6 +457,14 @@ export const CATEGORIES: CategoryEntry[] = [
 		description:
 			'Kumpulan artikel tentang karier dan penghasilan: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 	},
+	// The client's Menus sheet (REF-menus-sheet, ADR-0026): items with no existing match.
+	{
+		slug: 'karier-pajak',
+		name: 'Pajak',
+		description:
+			'Kumpulan artikel tentang pajak bagi pekerja: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'karier',
+	},
 	{
 		slug: 'kartu-kredit',
 		name: 'Kartu Kredit',
@@ -401,12 +491,55 @@ export const CATEGORIES: CategoryEntry[] = [
 			'Kumpulan artikel tentang pemasaran usaha kecil: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'bisnis',
 	},
+	// The client's Menus sheet (REF-menus-sheet, ADR-0026): items with no existing match.
+	{
+		slug: 'bisnis-legalitas',
+		name: 'Legalitas',
+		description:
+			'Kumpulan artikel tentang legalitas usaha: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'bisnis',
+	},
 	{
 		slug: 'bisnis-lainnya',
 		name: 'Bisnis Lainnya',
 		description:
 			'Kumpulan artikel tentang topik bisnis lainnya: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'bisnis',
+	},
+	// Tabungan, a group of the client's Menus sheet (REF-menus-sheet, ADR-0026).
+	{
+		slug: 'tabungan',
+		name: 'Tabungan',
+		description:
+			'Kumpulan artikel tentang tabungan: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+	},
+	{
+		slug: 'tabungan-digital',
+		name: 'Digital',
+		description:
+			'Kumpulan artikel tentang tabungan digital: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
+	{
+		slug: 'tabungan-deposito',
+		name: 'Deposito',
+		description:
+			'Kumpulan artikel tentang deposito: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
+	{
+		slug: 'tabungan-valas',
+		name: 'Valas',
+		description:
+			'Kumpulan artikel tentang tabungan valuta asing (valas): penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
+	{
+		slug: 'tabungan-berjangka',
+		name: 'Berjangka',
+		description:
+			'Kumpulan artikel tentang tabungan berjangka: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
 	},
 	// Edukasi and Panduan (ADR-0022): their own menu entries, not part of Berita.
 	{

@@ -2,6 +2,7 @@ import { ABOUT_MENU, CALCULATORS, routes } from '@/lib/routes';
 import type {
 	CategoryNode,
 	MainMenuEntry,
+	MenuColumn,
 	MenuGroup,
 	MenuItem,
 	MenuLink,
@@ -48,6 +49,18 @@ function comparisonGroups(sections: ProductSection[]): MenuGroup[] {
 	return loose.length > 0 ? [...groups, { heading: null, links: loose }] : groups;
 }
 
+/** A topic-panel column from the category tree: the topic, then its sub-categories. */
+function treeColumn(node: CategoryNode): MenuColumn {
+	return {
+		heading: { label: node.name, href: routes.category(node) },
+		links: node.children.map((child) => ({ label: child.name, href: routes.category(child) })),
+	};
+}
+
+function isInternal(url: string): boolean {
+	return url.startsWith('/') && !url.startsWith('//');
+}
+
 function entryFor(item: MenuItem, sources: MenuSources): MainMenuEntry | null {
 	const label = item.label.trim();
 	if (!label) {
@@ -55,8 +68,8 @@ function entryFor(item: MenuItem, sources: MenuSources): MainMenuEntry | null {
 	}
 	if (item.categories.length > 1) {
 		const wanted = new Set(item.categories.map((category) => category.slug));
-		const topics = sources.tree.filter((node) => wanted.has(node.slug));
-		return topics.length > 0 ? { kind: 'topics', label, topics, views: ARTICLE_VIEWS } : null;
+		const columns = sources.tree.filter((node) => wanted.has(node.slug)).map(treeColumn);
+		return columns.length > 0 ? { kind: 'topics', label, columns, views: ARTICLE_VIEWS } : null;
 	}
 	if (item.categories.length === 1) {
 		const node = sources.tree.find((candidate) => candidate.slug === item.categories[0]?.slug);
@@ -125,20 +138,60 @@ function entryFor(item: MenuItem, sources: MenuSources): MainMenuEntry | null {
 			footer: { label: 'Tentang Financial Field Indonesia', href: routes.about() },
 		};
 	}
-	return url.startsWith('/') && !url.startsWith('//') ? { kind: 'link', label, href: url } : null;
+	return isInternal(url) ? { kind: 'link', label, href: url } : null;
 }
 
 /**
- * The header menu from the Site Navigation entries (ADR-0022, REQ-NAV-001).
- * An entry with several categories is the topic panel; one category opens its
- * sub-categories; a URL opens what lives there. Entries whose data is missing
- * are left out. With no menu in the CMS, the topic tree and Tentang Kami are
- * the fallback, as before.
+ * A topic-panel group (ADR-0026, CMS-34): the group's label linked to its own
+ * category, then its links in Site Navigation order with the labels of the
+ * client's Menus sheet. A group without usable links lists its category's
+ * sub-categories instead; a group without its own category is left out.
+ */
+function groupColumnFor(item: MenuItem, sources: MenuSources): MenuColumn | null {
+	const label = item.label.trim();
+	const own = item.categories[0];
+	if (!label || !own) {
+		return null;
+	}
+	const node = sources.tree.find((candidate) => candidate.slug === own.slug);
+	const links = item.subItems.flatMap((sub): MenuLink[] => {
+		const url = sub.url && isInternal(sub.url) ? sub.url : null;
+		const href = url ?? (sub.category ? routes.category(sub.category) : null);
+		const text = sub.label || sub.category?.name || '';
+		return href && text ? [{ label: text, href }] : [];
+	});
+	return {
+		heading: { label, href: routes.category(node ?? own) },
+		links: links.length > 0 ? links : node ? treeColumn(node).links : [],
+	};
+}
+
+/**
+ * The header menu from the Site Navigation entries (ADR-0022, ADR-0026,
+ * REQ-NAV-001): one row. An entry with several categories is the topic
+ * panel; one category opens its sub-categories; a URL opens what lives there.
+ * Entries placed in the topic panel (CMS-34) are its groups, in place of the
+ * category tree; without them the panel shows the tree as before. Entries
+ * whose data is missing are left out. With no menu in the CMS, the topic tree
+ * and Tentang Kami are the fallback.
  */
 export function buildMainMenu(sources: MenuSources): MainMenuEntry[] {
-	const entries = sources.items.flatMap((item) => entryFor(item, sources) ?? []);
+	const groups = sources.items
+		.filter((item) => item.placement === 'topic_panel')
+		.flatMap((item) => groupColumnFor(item, sources) ?? []);
+	const entries = sources.items
+		.filter((item) => item.placement !== 'topic_panel')
+		.flatMap((item) => entryFor(item, sources) ?? []);
 	if (entries.length > 0) {
-		return entries;
+		// The groups fill the first topic panel; with no topic panel they have no place.
+		const panel = entries.findIndex((entry) => entry.kind === 'topics');
+		return groups.length > 0 && panel >= 0
+			? entries.map((entry, index) =>
+					index === panel && entry.kind === 'topics'
+						? { ...entry, columns: groups }
+						: entry,
+				)
+			: entries;
 	}
 	return [
 		...(sources.tree.length > 0
@@ -146,7 +199,7 @@ export function buildMainMenu(sources: MenuSources): MainMenuEntry[] {
 					{
 						kind: 'topics',
 						label: 'Berita',
-						topics: sources.tree,
+						columns: sources.tree.map(treeColumn),
 						views: ARTICLE_VIEWS,
 					} as const,
 				]

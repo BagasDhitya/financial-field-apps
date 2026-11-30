@@ -49,6 +49,34 @@ async function fetchArticleListing({
 	return toPaginated(result, mapArticleSummary);
 }
 
+/** Strapi's default maxLimit: the most one request may ask for. */
+const MAX_PAGE_SIZE = 100;
+
+/**
+ * Every published article, newest first, for the staff dashboard (ADR-0027):
+ * page after page at the CMS's maximum page size, so the list never stops at
+ * one page.
+ */
+export async function getAllArticleSummaries(): Promise<ArticleSummary[]> {
+	const first = await fetchArticleListing({
+		page: 1,
+		pageSize: MAX_PAGE_SIZE,
+		tags: [],
+		revalidate: REVALIDATE.archive,
+	});
+	const rest = await Promise.all(
+		Array.from({ length: Math.max(0, first.pageCount - 1) }, (_, index) =>
+			fetchArticleListing({
+				page: index + 2,
+				pageSize: MAX_PAGE_SIZE,
+				tags: [],
+				revalidate: REVALIDATE.archive,
+			}),
+		),
+	);
+	return [first, ...rest].flatMap((page) => page.items);
+}
+
 /** Published article by slug, or null; the route turns null into notFound(). */
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
 	const result = await cmsFetch<CmsCollection<StrapiArticle>>({
@@ -144,6 +172,23 @@ export async function getInterviewArticles(
 ): Promise<Paginated<ArticleSummary>> {
 	return fetchArticleListing({
 		filters: { article_type: { $eq: 'interview' } },
+		page,
+		pageSize,
+		tags: [],
+		revalidate: REVALIDATE.archive,
+	});
+}
+
+/**
+ * Articles of type `column` (opinion), newest first: /suara, "Suara" in the
+ * menu (ADR-0026). The type is in the CMS developer's `article_type` enum.
+ */
+export async function getColumnArticles(
+	page = 1,
+	pageSize = LISTING_PAGE_SIZE,
+): Promise<Paginated<ArticleSummary>> {
+	return fetchArticleListing({
+		filters: { article_type: { $eq: 'column' } },
 		page,
 		pageSize,
 		tags: [],

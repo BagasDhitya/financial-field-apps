@@ -129,10 +129,21 @@ export type StrapiArticle = {
 	video?: StrapiVideo | null;
 };
 
+/** Planned CMS-34 `navigation.menu-link`: one link of a topic-panel group. */
+export type StrapiMenuLink = {
+	label?: string | null;
+	url?: string | null;
+	category?: StrapiCategory | null;
+};
+
 export type StrapiMenuItem = {
 	label?: string | null;
 	url?: string | null;
 	category_ref?: StrapiCategory[] | null;
+	/** Planned CMS-34: `top` or `topic_panel`. */
+	placement?: string | null;
+	/** Planned CMS-34. */
+	sub_items?: StrapiMenuLink[] | null;
 };
 
 export type StrapiNavigation = {

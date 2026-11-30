@@ -1,4 +1,5 @@
 import { cacheTags } from '@/lib/cms/cache-tags';
+import { hasCapability } from '@/lib/cms/capabilities';
 import { CmsError, cmsFetch, type CmsSingle } from '@/lib/cms/client';
 import { endpoints } from '@/lib/cms/endpoints';
 import { mapArticleSummary } from '@/lib/cms/mappers/article';
@@ -21,7 +22,28 @@ export async function getSiteNavigation(): Promise<SiteNavigation> {
 			path: endpoints.navigation,
 			query: {
 				populate: {
-					menu_item: { populate: { category_ref: true } },
+					menu_item: {
+						populate: {
+							category_ref: true,
+							// CMS-34 (ADR-0026): a group's links and their category paths.
+							...(hasCapability('menu-groups')
+								? {
+										sub_items: {
+											populate: {
+												category: {
+													fields: ['slug', 'name'],
+													populate: {
+														parent_category: {
+															fields: ['slug', 'name'],
+														},
+													},
+												},
+											},
+										},
+									}
+								: {}),
+						},
+					},
 					featured_articles: articleSummaryQuery(),
 				},
 			},

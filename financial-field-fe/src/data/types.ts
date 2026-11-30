@@ -187,8 +187,18 @@ export type SiteSettingEntry = {
 
 /** The Site Navigation single type (api::site-navigation.site-navigation). */
 export type SiteNavigationEntry = {
-	/** `navigation.menu-item`: `category_ref` holds category slugs. */
-	menu_item: { label: string; url?: string; category_ref?: string[] }[];
+	/**
+	 * `navigation.menu-item`: `category_ref` holds category slugs. `placement`
+	 * and `sub_items` are planned CMS-34 (ADR-0026); a sub-item's `category` is
+	 * a category slug.
+	 */
+	menu_item: {
+		label: string;
+		url?: string;
+		category_ref?: string[];
+		placement?: 'top' | 'topic_panel';
+		sub_items?: { label: string; url?: string; category?: string }[];
+	}[];
 	/** Article slugs, lead first. */
 	featured_articles: string[];
 };
