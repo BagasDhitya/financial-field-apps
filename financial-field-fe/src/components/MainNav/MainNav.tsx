@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { analytics } from '@/lib/analytics/events';
-import { routes } from '@/lib/routes';
 import type { MainMenuEntry } from '@/types';
 
 import { Icon } from '../Icon/Icon';
@@ -23,7 +22,8 @@ type OpenState = { index: number; path: string } | null;
  * with sub-items is a disclosure button: click, Enter or Space open it; Esc,
  * an outside click, a second activation, another entry or a route change
  * close it, and Esc returns focus. Nothing opens on hover. Berita opens the
- * full-width topic panel; the rest open a dropdown under their button.
+ * full-width topic panel, whose columns are the Menus sheet's groups when Site
+ * Navigation has them (ADR-0026); the rest open a dropdown under their button.
  */
 export function MainNav({ entries }: MainNavProps) {
 	const pathname = usePathname();
@@ -125,20 +125,20 @@ export function MainNav({ entries }: MainNavProps) {
 							<div id={panelId} className={styles.panel} hidden={!isOpen}>
 								<div className={styles.panelInner}>
 									<ul className={styles.columns}>
-										{entry.topics.map((topic) => (
-											<li key={topic.id} className={styles.column}>
+										{entry.columns.map((column) => (
+											<li key={column.heading.href} className={styles.column}>
 												<Link
-													href={routes.category(topic)}
+													href={column.heading.href}
 													className={styles.parent}
 												>
-													{topic.name}
+													{column.heading.label}
 												</Link>
-												{topic.children.length > 0 ? (
+												{column.links.length > 0 ? (
 													<ul className={styles.children}>
-														{topic.children.map((child) => (
-															<li key={child.id}>
-																<Link href={routes.category(child)}>
-																	{child.name}
+														{column.links.map((link) => (
+															<li key={link.href}>
+																<Link href={link.href}>
+																	{link.label}
 																</Link>
 															</li>
 														))}

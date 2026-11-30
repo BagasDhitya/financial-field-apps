@@ -7,25 +7,29 @@ import { REVALIDATE } from './revalidate';
 
 const APP = path.resolve(__dirname, '../app');
 
-/** Route files must use literals (static analysis), so they are checked here. */
+/**
+ * Route files must use literals (static analysis), so they are checked here.
+ * Public pages sit in the (site) route group (ADR-0027).
+ */
 const ROUTES: [string, number][] = [
-	['page.tsx', REVALIDATE.home],
-	['artikel/[slug]/page.tsx', REVALIDATE.article],
-	['kategori/[...segments]/page.tsx', REVALIDATE.categoryListing],
-	['tag/[slug]/[[...paging]]/page.tsx', REVALIDATE.archive],
-	['terbaru/[[...paging]]/page.tsx', REVALIDATE.archive],
-	['wawancara/[[...paging]]/page.tsx', REVALIDATE.archive],
-	['video/[[...paging]]/page.tsx', REVALIDATE.archive],
-	['peninjau/[slug]/page.tsx', REVALIDATE.archive],
-	['saham/[symbol]/page.tsx', REVALIDATE.archive],
-	['tentang-kami/[[...slug]]/page.tsx', REVALIDATE.staticPage],
-	['hubungi-kami/page.tsx', REVALIDATE.staticPage],
-	['kamus-keuangan/page.tsx', REVALIDATE.staticPage],
-	['bandingkan/page.tsx', REVALIDATE.comparison],
-	['bandingkan/[slug]/page.tsx', REVALIDATE.comparison],
-	['produk/[slug]/page.tsx', REVALIDATE.comparison],
-	['penyedia/page.tsx', REVALIDATE.comparison],
-	['penyedia/[slug]/page.tsx', REVALIDATE.comparison],
+	['(site)/page.tsx', REVALIDATE.home],
+	['(site)/artikel/[slug]/page.tsx', REVALIDATE.article],
+	['(site)/kategori/[...segments]/page.tsx', REVALIDATE.categoryListing],
+	['(site)/tag/[slug]/[[...paging]]/page.tsx', REVALIDATE.archive],
+	['(site)/terbaru/[[...paging]]/page.tsx', REVALIDATE.archive],
+	['(site)/wawancara/[[...paging]]/page.tsx', REVALIDATE.archive],
+	['(site)/suara/[[...paging]]/page.tsx', REVALIDATE.archive],
+	['(site)/video/[[...paging]]/page.tsx', REVALIDATE.archive],
+	['(site)/peninjau/[slug]/page.tsx', REVALIDATE.archive],
+	['(site)/saham/[symbol]/page.tsx', REVALIDATE.archive],
+	['(site)/tentang-kami/[[...slug]]/page.tsx', REVALIDATE.staticPage],
+	['(site)/hubungi-kami/page.tsx', REVALIDATE.staticPage],
+	['(site)/kamus-keuangan/page.tsx', REVALIDATE.staticPage],
+	['(site)/bandingkan/page.tsx', REVALIDATE.comparison],
+	['(site)/bandingkan/[slug]/page.tsx', REVALIDATE.comparison],
+	['(site)/produk/[slug]/page.tsx', REVALIDATE.comparison],
+	['(site)/penyedia/page.tsx', REVALIDATE.comparison],
+	['(site)/penyedia/[slug]/page.tsx', REVALIDATE.comparison],
 	['og/artikel/[slug]/route.tsx', REVALIDATE.article],
 	['sitemap.xml/route.ts', REVALIDATE.sitemap],
 	['sitemaps/[file]/route.ts', REVALIDATE.sitemap],

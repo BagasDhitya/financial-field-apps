@@ -53,3 +53,37 @@ export async function getReviewers(): Promise<AuthorSummary[]> {
 		.map(mapAuthorSummary)
 		.sort((a, b) => a.fullName.localeCompare(b.fullName, 'id'));
 }
+
+/** A writer profile with how many articles it wrote and reviewed (ADR-0027). */
+export type WriterProfileRow = AuthorSummary & { written: number; reviewed: number };
+
+/**
+ * Every writer profile, A–Z, with its article counts: the dashboard's people
+ * list (ADR-0027). `articles` and `article` are the CMS's inverses of Article
+ * `author` and `reviewer`.
+ */
+export async function getWriterProfiles(): Promise<WriterProfileRow[]> {
+	const result = await cmsFetch<
+		CmsCollection<StrapiAuthor & { articles?: unknown[] | null; article?: unknown[] | null }>
+	>({
+		path: endpoints.authors,
+		query: {
+			populate: {
+				avatar: true,
+				articles: { fields: ['slug'] },
+				article: { fields: ['slug'] },
+			},
+			pagination: { limit: 100 },
+		},
+		tags: [cacheTags.authors()],
+		revalidate: REVALIDATE.archive,
+	});
+	return result.data
+		.filter((entry) => entry.slug)
+		.map((entry) => ({
+			...mapAuthorSummary(entry),
+			written: (entry.articles ?? []).length,
+			reviewed: (entry.article ?? []).length,
+		}))
+		.sort((a, b) => a.fullName.localeCompare(b.fullName, 'id'));
+}

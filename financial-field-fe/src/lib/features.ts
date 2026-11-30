@@ -26,7 +26,8 @@ export function isFlagValue(value: string | undefined): boolean {
 
 /**
  * One gate per behaviour, default off (conventions W4). Later-phase hooks
- * (comparison, ads, newsletter) render nothing until their flag is on.
+ * (comparison, ads, newsletter, the dashboard) render nothing until their flag
+ * is on.
  */
 export const features = {
 	comparison: parseFlag(env.featureFlags.comparison, false),
@@ -34,4 +35,6 @@ export const features = {
 	newsletter: parseFlag(env.featureFlags.newsletter, false),
 	harness: parseFlag(env.featureFlags.harness, false),
 	faqSchema: parseFlag(env.featureFlags.faqSchema, true),
+	// The staff dashboard, a UI preview on hardcoded data (ADR-0027); off means 404.
+	dashboard: parseFlag(env.featureFlags.dashboard, false),
 } as const;

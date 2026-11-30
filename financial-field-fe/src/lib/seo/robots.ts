@@ -5,8 +5,8 @@ import type { SiteEnv } from '@/lib/env';
 import { AI_RETRIEVAL_AGENTS, AI_TRAINING_AGENTS, ALLOW_AI_TRAINING } from './crawlers';
 
 /**
- * REQ-SEO-011/012: production allows everything except /api/; every other
- * environment disallows the whole site.
+ * REQ-SEO-011/012: production allows everything except /api/ and the staff
+ * dashboard (ADR-0027); every other environment disallows the whole site.
  */
 export function buildRobots(
 	siteEnv: SiteEnv,
@@ -17,7 +17,7 @@ export function buildRobots(
 		return { rules: [{ userAgent: '*', disallow: '/' }] };
 	}
 
-	const open = { allow: '/', disallow: '/api/' };
+	const open = { allow: '/', disallow: ['/api/', '/dashboard'] };
 	return {
 		rules: [
 			{ userAgent: '*', ...open },

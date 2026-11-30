@@ -25,11 +25,17 @@ export const env = {
 		user: process.env.STAGING_BASIC_AUTH_USER ?? '',
 		password: process.env.STAGING_BASIC_AUTH_PASSWORD ?? '',
 	},
+	// The staff dashboard's login (ADR-0027); empty keeps the dashboard locked.
+	dashboardAuth: {
+		user: process.env.DASHBOARD_USER ?? '',
+		password: process.env.DASHBOARD_PASSWORD ?? '',
+	},
 	featureFlags: {
 		comparison: process.env.FEATURE_COMPARISON,
 		ads: process.env.FEATURE_ADS,
 		newsletter: process.env.FEATURE_NEWSLETTER,
 		harness: process.env.FEATURE_HARNESS,
 		faqSchema: process.env.FEATURE_FAQ_SCHEMA,
+		dashboard: process.env.FEATURE_DASHBOARD,
 	},
 } as const;

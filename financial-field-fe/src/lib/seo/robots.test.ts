@@ -11,11 +11,15 @@ describe('robots (REQ-SEO-011/012, ADR-0005)', () => {
 		expect(buildRobots('local', 'https://x.test').sitemap).toBeUndefined();
 	});
 
-	it('allows the site except /api/ in production and lists the sitemap', () => {
+	it('allows the site except /api/ and the dashboard in production and lists the sitemap', () => {
 		const robots = buildRobots('production', 'https://x.test/');
 		expect(robots.sitemap).toBe('https://x.test/sitemap.xml');
 		const rules = Array.isArray(robots.rules) ? robots.rules : [robots.rules];
-		expect(rules[0]).toEqual({ userAgent: '*', allow: '/', disallow: '/api/' });
+		expect(rules[0]).toEqual({
+			userAgent: '*',
+			allow: '/',
+			disallow: ['/api/', '/dashboard'],
+		});
 		expect(rules[1]).toMatchObject({
 			userAgent: [...AI_RETRIEVAL_AGENTS],
 			allow: '/',

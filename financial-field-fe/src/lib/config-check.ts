@@ -1,6 +1,6 @@
 import { cmsCapabilities, unknownCapabilityNames } from '@/lib/cms/capabilities';
 import { env } from '@/lib/env';
-import { isFlagValue } from '@/lib/features';
+import { isFlagValue, parseFlag } from '@/lib/features';
 import { log } from '@/lib/log';
 
 /** The env values this check reads; tests pass their own. */
@@ -10,6 +10,7 @@ export type ConfigSource = {
 	featureFlags: Readonly<Record<string, string | undefined>>;
 	siteEnv?: string;
 	stagingBasicAuth?: { readonly user: string; readonly password: string };
+	dashboardAuth?: { readonly user: string; readonly password: string };
 };
 
 const VALUE_PREVIEW_MAX = 20;
@@ -38,6 +39,7 @@ export function findConfigProblems(source: ConfigSource = env): string[] {
 		}
 	}
 	problems.push(...stagingAuthProblems(source));
+	problems.push(...dashboardAuthProblems(source));
 	return problems;
 }
 
@@ -60,6 +62,23 @@ function stagingAuthProblems({ siteEnv, stagingBasicAuth }: ConfigSource): strin
 		return [`STAGING_BASIC_AUTH_* set but ignored: SITE_ENV is ${siteEnv}`];
 	}
 	return [];
+}
+
+/**
+ * ADR-0027: the dashboard on without both credentials can't be signed in to.
+ * Only the names are reported, never the values.
+ */
+function dashboardAuthProblems({ featureFlags, dashboardAuth }: ConfigSource): string[] {
+	if (dashboardAuth === undefined || !parseFlag(featureFlags.dashboard, false)) {
+		return [];
+	}
+	// Inline rather than lib/dashboard-auth: that module loads node:crypto, and this
+	// check also runs in the edge instrumentation.
+	return dashboardAuth.user !== '' && dashboardAuth.password !== ''
+		? []
+		: [
+				'FEATURE_DASHBOARD on without DASHBOARD_USER and DASHBOARD_PASSWORD: no one can sign in',
+			];
 }
 
 /** Where content comes from: the local API, or the CMS host (never the token). */

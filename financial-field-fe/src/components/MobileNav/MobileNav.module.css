@@ -190,3 +190,25 @@ details > .highlight::after {
 	color: var(--color-ff-blue);
 	font-weight: 700;
 }
+
+/* The sheet's trust section label (ADR-0026): Tentang Kami left the menu. */
+.section {
+	margin: var(--space-4) 0 var(--space-1);
+	color: var(--ink-66);
+}
+
+.trust {
+	display: grid;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trust a {
+	display: inline-flex;
+	min-height: 2.75rem;
+	align-items: center;
+	font-weight: 600;
+	text-decoration: none;
+}

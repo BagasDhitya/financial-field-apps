@@ -210,7 +210,13 @@ export const menuFixture: MainMenuEntry[] = [
 	{
 		kind: 'topics',
 		label: 'Berita',
-		topics: categoriesFixture,
+		columns: [
+			{
+				heading: { label: 'Pajak', href: '/kategori/pajak' },
+				links: [{ label: 'PPh', href: '/kategori/pajak/pph' }],
+			},
+			{ heading: { label: 'Investasi', href: '/kategori/investasi' }, links: [] },
+		],
 		views: [
 			{ label: 'Terbaru', href: '/terbaru' },
 			{ label: 'Wawancara', href: '/wawancara' },
