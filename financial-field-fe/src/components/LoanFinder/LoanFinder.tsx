@@ -20,8 +20,8 @@ export type LoanFinderProps = {
 	sectionSlug: string;
 	/** Its URL, from routes.comparisonSection. */
 	href: string;
-	/** The section's products: the live estimate and the number of offers. */
-	products: FinancialProduct[];
+	/** The section's products: the live estimate and the number of offers. Empty shows no estimate. */
+	products?: FinancialProduct[];
 };
 
 /** The down payment as typed, kept to 0–90 % like the comparison survey. */
@@ -38,7 +38,7 @@ function downPaymentPercent(value: string): number {
  * (REQ-PRIV-005): the fields have no `name`, so even without JavaScript the
  * form only navigates to the section page.
  */
-export function LoanFinder({ sectionSlug, href, products }: LoanFinderProps) {
+export function LoanFinder({ sectionSlug, href, products = [] }: LoanFinderProps) {
 	const router = useRouter();
 	const id = useId();
 	const [price, setPrice] = useState(DEFAULTS.price);
@@ -67,7 +67,9 @@ export function LoanFinder({ sectionSlug, href, products }: LoanFinderProps) {
 					<Icon name="car" size={24} /> Cari Kredit Mobil Cocok
 				</h2>
 				<p className={styles.lead}>
-					Lihat cicilan termurah dari {products.length} penawaran dalam 10 detik.
+					{products.length > 0
+						? `Lihat cicilan termurah dari ${products.length} penawaran dalam 10 detik.`
+						: 'Lihat cicilan termurah dalam 10 detik.'}
 				</p>
 			</div>
 			<form className={styles.form} action={href} onSubmit={onSubmit}>

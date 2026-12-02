@@ -17,7 +17,11 @@ export type CmsImageProps = {
 	preload?: boolean;
 	/** Card images are decorative: the title link names the card (REQ-A11Y-009). */
 	decorative?: boolean;
-	/** Cover the nearest positioned parent instead (a backdrop, such as the home lead). */
+	/**
+	 * Cover the parent instead (a backdrop, such as the home lead). The parent
+	 * must be positioned (next/image's rule for `fill`), and the image must be
+	 * its first child so later children paint above it.
+	 */
 	fill?: boolean;
 };
 

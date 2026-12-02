@@ -43,7 +43,6 @@
 .shade {
 	position: absolute;
 	inset: 0;
-	z-index: -1;
 	background-image: linear-gradient(
 		to top,
 		var(--color-ink),
