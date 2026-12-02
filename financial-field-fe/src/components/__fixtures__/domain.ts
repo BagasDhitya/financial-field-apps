@@ -6,7 +6,7 @@ import type {
 	CategoryNode,
 	DialogueTurn,
 	FinancialProduct,
-	MainMenuEntry,
+	SiteMenu,
 } from '@/types';
 
 /** Synthetic data only: no real people, no personal data (REQ-TEST-003). */
@@ -205,44 +205,33 @@ export const categoriesFixture: CategoryNode[] = [
 	},
 ];
 
-/** The header menu as the owner ordered it (ADR-0022), trimmed for tests and the harness. */
-export const menuFixture: MainMenuEntry[] = [
-	{
-		kind: 'topics',
-		label: 'Berita',
-		columns: [
-			{
-				heading: { label: 'Pajak', href: '/kategori/pajak' },
-				links: [{ label: 'PPh', href: '/kategori/pajak/pph' }],
-			},
-			{ heading: { label: 'Investasi', href: '/kategori/investasi' }, links: [] },
-		],
-		views: [
-			{ label: 'Terbaru', href: '/terbaru' },
-			{ label: 'Wawancara', href: '/wawancara' },
-			{ label: 'Video', href: '/video' },
-		],
-	},
-	{
-		kind: 'menu',
-		label: 'Bandingkan',
-		groups: [
-			{
-				heading: { label: 'Pinjaman', href: '/bandingkan/pinjaman' },
-				links: [{ label: 'Jaminan BPKB', href: '/bandingkan/jaminan-bpkb' }],
-			},
-		],
-		footer: { label: 'Semua perbandingan', href: '/bandingkan' },
-		highlighted: true,
-	},
-	{ kind: 'link', label: 'Kamus Keuangan', href: '/kamus-keuangan' },
-	{
-		kind: 'menu',
-		label: 'Tentang Kami',
-		groups: [{ heading: null, links: [{ label: 'Redaksi', href: '/tentang-kami/redaksi' }] }],
-		footer: null,
-	},
-];
+/** The header menu as on the reference site (ADR-0028), trimmed for tests and the harness. */
+export const menuFixture: SiteMenu = {
+	links: [
+		{ label: 'Berita', href: '/terbaru', highlighted: false },
+		{ label: 'Bandingkan', href: '/bandingkan', highlighted: true },
+		{ label: 'Kamus', href: '/kamus-keuangan', highlighted: false },
+	],
+	topics: [
+		{
+			label: 'Pinjaman',
+			href: '/kategori/pinjaman',
+			subtopics: [{ label: 'KPR', href: '/kategori/pinjaman/pinjaman-kpr' }],
+			tools: [
+				{ label: 'Bandingkan Pinjaman', href: '/bandingkan/pinjaman' },
+				{ label: 'Kalkulator Cicilan Kredit', href: '/kalkulator/cicilan-kredit' },
+			],
+			latest: [{ label: 'Contoh artikel terbaru', href: '/artikel/contoh' }],
+		},
+		{
+			label: 'Karier',
+			href: '/kategori/karier',
+			subtopics: [],
+			tools: [],
+			latest: [],
+		},
+	],
+};
 
 /** A fictional loan product for the comparison specimens (ADR-0022). */
 export const productFixture: FinancialProduct = {

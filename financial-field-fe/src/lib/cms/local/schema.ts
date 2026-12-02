@@ -19,7 +19,6 @@ export type ComponentName =
 	| 'product-specs.loan'
 	| 'shared.link'
 	| 'navigation.menu-item'
-	| 'navigation.menu-link'
 	| 'site.social-link';
 
 export type Attribute =
@@ -125,12 +124,7 @@ export const COMPONENTS: Record<ComponentName, Record<string, Attribute>> = {
 		label: scalar(),
 		url: scalar(),
 		category_ref: many('categories'),
-		// Planned CMS-34 (ADR-0026): where the item shows, and a topic-panel group's links.
-		placement: scalar('menu-groups'),
-		sub_items: component('navigation.menu-link', true, 'menu-groups'),
 	},
-	// Planned CMS-34: one link of a topic-panel group, with its own label.
-	'navigation.menu-link': { label: scalar(), url: scalar(), category: one('categories') },
 	'site.social-link': { platform: scalar(), url: scalar() },
 };
 

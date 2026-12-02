@@ -9,7 +9,7 @@ export const PENGHASILAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Gaji bersih lebih kecil dari gaji kotor karena ada potongan pajak, iuran, dan potongan lain sebelum gaji dibayarkan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-penghasilan',
+		featured_image: 'foto-penghasilan-1',
 		video: {
 			title: 'Gaji Kotor vs. Gaji Bersih, Apa Bedanya? | OBSESIF S5 X SSAJ Associates',
 			channel: 'Medio by KG Media',

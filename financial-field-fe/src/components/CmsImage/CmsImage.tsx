@@ -17,12 +17,14 @@ export type CmsImageProps = {
 	preload?: boolean;
 	/** Card images are decorative: the title link names the card (REQ-A11Y-009). */
 	decorative?: boolean;
+	/** Cover the nearest positioned parent instead (a backdrop, such as the home lead). */
+	fill?: boolean;
 };
 
 /**
  * next/image for a content image (MediaAsset). With `ratio` the image fills a cropped box;
- * without it, it keeps the asset's own size. Decorative images get an empty
- * alt.
+ * with `fill` it covers its positioned parent, behind the content; without
+ * either it keeps the asset's own size. Decorative images get an empty alt.
  */
 export function CmsImage({
 	image,
@@ -30,8 +32,23 @@ export function CmsImage({
 	ratio,
 	preload = false,
 	decorative = false,
+	fill = false,
 }: CmsImageProps) {
 	const alt = decorative ? '' : (image.alternativeText ?? '');
+
+	if (fill) {
+		return (
+			<Image
+				src={image.url}
+				alt={alt}
+				fill
+				sizes={sizes}
+				loading={preload ? 'eager' : 'lazy'}
+				fetchPriority={preload ? 'high' : undefined}
+				className={`${styles.cover} ${styles.backdrop}`}
+			/>
+		);
+	}
 
 	if (ratio) {
 		return (

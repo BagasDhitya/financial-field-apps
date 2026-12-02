@@ -10,6 +10,11 @@
 	object-fit: cover;
 }
 
+/* Behind the parent's content; the parent sets `isolation: isolate`. */
+.backdrop {
+	z-index: -2;
+}
+
 .natural {
 	display: block;
 	width: 100%;

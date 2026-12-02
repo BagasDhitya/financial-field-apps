@@ -9,7 +9,7 @@ export const KARTU_KREDIT_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Artikel bersponsor ini menjelaskan kartu kredit dengan cashback dari Penerbit Contoh. Simak cara kerja, biaya, dan hal yang perlu diperhatikan dalam artikel berikut.',
 		article_type: 'pr_article',
-		featured_image: 'kategori-kartu-kredit',
+		featured_image: 'foto-kartu-kredit-1',
 		primary_category: 'kartu-kredit',
 		author: 'tim-redaksi',
 		tags: ['kartu-kredit'],

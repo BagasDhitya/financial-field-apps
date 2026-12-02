@@ -1,226 +1,194 @@
-import { ABOUT_MENU, CALCULATORS, routes } from '@/lib/routes';
+import { CmsError } from '@/lib/cms/client';
+import { log } from '@/lib/log';
+import { CALCULATORS, routes } from '@/lib/routes';
 import type {
+	ArticleSummary,
 	CategoryNode,
-	MainMenuEntry,
-	MenuColumn,
-	MenuGroup,
+	HeaderLink,
 	MenuItem,
 	MenuLink,
 	ProductSection,
-	ProviderSummary,
+	SiteMenu,
+	TopicGroup,
 } from '@/types';
 
+import { getArticlesInCategories } from './articles';
 import { getCategoryTree } from './categories';
-import { getComparisonSections, getProviders, isComparisonEnabled } from './comparison';
+import { getComparisonSections, isComparisonEnabled } from './comparison';
 import { getSiteNavigation } from './navigation';
 
-/** The article views every topic panel ends with (REQ-NAV-002). */
-const ARTICLE_VIEWS: MenuLink[] = [
-	{ label: 'Terbaru', href: routes.latest() },
-	{ label: 'Wawancara', href: routes.interviews() },
-	{ label: 'Video', href: routes.videos() },
-];
+/** How many of a topic's newest articles its panel lists (ADR-0028). */
+export const TOPIC_LATEST_COUNT = 3;
 
 export type MenuSources = {
 	items: MenuItem[];
 	tree: CategoryNode[];
-	/** Null when comparison is off: its entries are left out (PRP-0002.p3 AC2). */
-	comparison: { sections: ProductSection[]; providers: ProviderSummary[] } | null;
+	/** Null when comparison is off: its links and tools are left out (PRP-0002.p3 AC2). */
+	comparison: { sections: ProductSection[] } | null;
+	/** Each topic's newest articles, keyed by the topic's category slug. */
+	latest: ReadonlyMap<string, ArticleSummary[]>;
 };
-
-function comparisonGroups(sections: ProductSection[]): MenuGroup[] {
-	const groups: MenuGroup[] = [];
-	const loose: MenuLink[] = [];
-	for (const section of sections) {
-		if (section.children.length > 0) {
-			groups.push({
-				heading: { label: section.name, href: routes.comparisonSection(section.slug) },
-				links: section.children
-					.filter((child) => sections.some((s) => s.slug === child.slug))
-					.map((child) => ({
-						label: child.name,
-						href: routes.comparisonSection(child.slug),
-					})),
-			});
-		} else if (!section.parentSlug) {
-			loose.push({ label: section.name, href: routes.comparisonSection(section.slug) });
-		}
-	}
-	return loose.length > 0 ? [...groups, { heading: null, links: loose }] : groups;
-}
-
-/** A topic-panel column from the category tree: the topic, then its sub-categories. */
-function treeColumn(node: CategoryNode): MenuColumn {
-	return {
-		heading: { label: node.name, href: routes.category(node) },
-		links: node.children.map((child) => ({ label: child.name, href: routes.category(child) })),
-	};
-}
 
 function isInternal(url: string): boolean {
 	return url.startsWith('/') && !url.startsWith('//');
 }
 
-function entryFor(item: MenuItem, sources: MenuSources): MainMenuEntry | null {
-	const label = item.label.trim();
-	if (!label) {
-		return null;
-	}
-	if (item.categories.length > 1) {
-		const wanted = new Set(item.categories.map((category) => category.slug));
-		const columns = sources.tree.filter((node) => wanted.has(node.slug)).map(treeColumn);
-		return columns.length > 0 ? { kind: 'topics', label, columns, views: ARTICLE_VIEWS } : null;
-	}
-	if (item.categories.length === 1) {
-		const node = sources.tree.find((candidate) => candidate.slug === item.categories[0]?.slug);
-		if (!node) {
-			return null;
-		}
-		const links = node.children.map((child) => ({
-			label: child.name,
-			href: routes.category(child),
-		}));
-		const all = { label: `Semua ${node.name}`, href: routes.category(node) };
-		return links.length > 0
-			? { kind: 'menu', label, groups: [{ heading: null, links }], footer: all }
-			: { kind: 'link', label, href: all.href };
-	}
-	const url = item.url?.trim() ?? '';
-	if (url === routes.comparisonIndex()) {
-		const sections = sources.comparison?.sections ?? [];
-		return sections.length > 0
-			? {
-					kind: 'menu',
-					label,
-					groups: comparisonGroups(sections),
-					footer: { label: 'Semua perbandingan', href: routes.comparisonIndex() },
-					// menu_item has no highlight field yet (asked as CMS-32
-					// `is_highlighted`); until then the comparison entry is the
-					// highlighted one, by its URL.
-					highlighted: true,
-				}
-			: null;
-	}
-	if (url === routes.providers()) {
-		const providers = sources.comparison?.providers ?? [];
-		return providers.length > 0
-			? {
-					kind: 'menu',
-					label,
-					groups: [
-						{
-							heading: null,
-							links: providers.map((provider) => ({
-								label: provider.name,
-								href: routes.provider(provider.slug),
-							})),
-						},
-					],
-					footer: { label: 'Semua penyedia', href: routes.providers() },
-				}
-			: null;
-	}
-	if (url === '/kalkulator' || url.startsWith('/kalkulator/')) {
-		return sources.comparison
-			? {
-					kind: 'menu',
-					label,
-					groups: [{ heading: null, links: [...CALCULATORS] }],
-					footer: null,
-				}
-			: null;
-	}
-	if (url === routes.about()) {
-		return {
-			kind: 'menu',
-			label,
-			groups: [{ heading: null, links: [...ABOUT_MENU] }],
-			footer: { label: 'Tentang Financial Field Indonesia', href: routes.about() },
-		};
-	}
-	return isInternal(url) ? { kind: 'link', label, href: url } : null;
+function startsWithPath(url: string, base: string): boolean {
+	return url === base || url.startsWith(`${base}/`);
+}
+
+/** Paths that exist only while comparison is on (PRP-0002.p3 AC2). */
+function needsComparison(url: string): boolean {
+	return (
+		startsWithPath(url, routes.comparisonIndex()) ||
+		startsWithPath(url, routes.providers()) ||
+		startsWithPath(url, '/kalkulator')
+	);
 }
 
 /**
- * A topic-panel group (ADR-0026, CMS-34): the group's label linked to its own
- * category, then its links in Site Navigation order with the labels of the
- * client's Menus sheet. A group without usable links lists its category's
- * sub-categories instead; a group without its own category is left out.
+ * A link of the brand row, or null when it can't be shown. The comparison
+ * index is the highlighted one: menu_item has no highlight field (asked as
+ * CMS-32 `is_highlighted`), so it is chosen by its URL.
  */
-function groupColumnFor(item: MenuItem, sources: MenuSources): MenuColumn | null {
+function linkFor(item: MenuItem, sources: MenuSources): HeaderLink | null {
 	const label = item.label.trim();
-	const own = item.categories[0];
-	if (!label || !own) {
+	const url = item.url?.trim() ?? '';
+	if (!label || !isInternal(url)) {
 		return null;
 	}
-	const node = sources.tree.find((candidate) => candidate.slug === own.slug);
-	const links = item.subItems.flatMap((sub): MenuLink[] => {
-		const url = sub.url && isInternal(sub.url) ? sub.url : null;
-		const href = url ?? (sub.category ? routes.category(sub.category) : null);
-		const text = sub.label || sub.category?.name || '';
-		return href && text ? [{ label: text, href }] : [];
-	});
+	if (needsComparison(url) && !sources.comparison) {
+		return null;
+	}
+	const highlighted = url === routes.comparisonIndex();
+	if (highlighted && sources.comparison?.sections.length === 0) {
+		return null;
+	}
+	return { label, href: url, highlighted };
+}
+
+/**
+ * The comparison sections for a topic (its own section and the sections
+ * under it, in section order), then the calculators, when it has any.
+ */
+function toolsFor(slug: string, sources: MenuSources): MenuLink[] {
+	const sections = sources.comparison?.sections ?? [];
+	const own = sections.filter((section) => section.slug === slug);
+	const children = sections.filter((section) => section.parentSlug === slug);
+	const links = [...own, ...children].map((section) => ({
+		label: `Bandingkan ${section.name}`,
+		href: routes.comparisonSection(section.slug),
+	}));
+	return links.length > 0
+		? [
+				...links,
+				...CALCULATORS.map((calculator) => ({
+					label: `Kalkulator ${calculator.label}`,
+					href: calculator.href,
+				})),
+			]
+		: [];
+}
+
+/** A topic of the topic row from its category, or null when the category is unknown. */
+function topicFor(item: MenuItem, sources: MenuSources): TopicGroup | null {
+	const label = item.label.trim();
+	const own = item.categories[0];
+	const node = own ? sources.tree.find((candidate) => candidate.slug === own.slug) : undefined;
+	if (!label || !node) {
+		return null;
+	}
 	return {
-		heading: { label, href: routes.category(node ?? own) },
-		links: links.length > 0 ? links : node ? treeColumn(node).links : [],
+		label,
+		href: routes.category(node),
+		subtopics: node.children.map((child) => ({
+			label: child.name,
+			href: routes.category(child),
+		})),
+		tools: toolsFor(node.slug, sources),
+		latest: (sources.latest.get(node.slug) ?? []).map((article) => ({
+			label: article.title,
+			href: routes.article(article.slug),
+		})),
 	};
 }
 
-/**
- * The header menu from the Site Navigation entries (ADR-0022, ADR-0026,
- * REQ-NAV-001): one row. An entry with several categories is the topic
- * panel; one category opens its sub-categories; a URL opens what lives there.
- * Entries placed in the topic panel (CMS-34) are its groups, in place of the
- * category tree; without them the panel shows the tree as before. Entries
- * whose data is missing are left out. With no menu in the CMS, the topic tree
- * and Tentang Kami are the fallback.
- */
-export function buildMainMenu(sources: MenuSources): MainMenuEntry[] {
-	const groups = sources.items
-		.filter((item) => item.placement === 'topic_panel')
-		.flatMap((item) => groupColumnFor(item, sources) ?? []);
-	const entries = sources.items
-		.filter((item) => item.placement !== 'topic_panel')
-		.flatMap((item) => entryFor(item, sources) ?? []);
-	if (entries.length > 0) {
-		// The groups fill the first topic panel; with no topic panel they have no place.
-		const panel = entries.findIndex((entry) => entry.kind === 'topics');
-		return groups.length > 0 && panel >= 0
-			? entries.map((entry, index) =>
-					index === panel && entry.kind === 'topics'
-						? { ...entry, columns: groups }
-						: entry,
-				)
-			: entries;
-	}
-	return [
-		...(sources.tree.length > 0
-			? [
-					{
-						kind: 'topics',
-						label: 'Berita',
-						columns: sources.tree.map(treeColumn),
-						views: ARTICLE_VIEWS,
-					} as const,
-				]
-			: []),
-		{ kind: 'link', label: 'Tentang Kami', href: routes.about() },
-	];
+/** True for a topic-row item: categories and no URL (ADR-0028). */
+function isTopicItem(item: MenuItem): boolean {
+	return !item.url?.trim() && item.categories.length > 0;
 }
 
-/** Loads what the menu needs and builds it; the root layout calls this once per render. */
-export async function getMainMenu(tree?: CategoryNode[]): Promise<MainMenuEntry[]> {
+/**
+ * The header menu from the Site Navigation entries (ADR-0028, REQ-NAV-001),
+ * in their order. An item with a URL is a link of the brand row; an item with
+ * categories and no URL is a topic of the topic row, whose panel comes from
+ * its category's tree, the comparison tools for it and its newest articles.
+ * Items whose data is missing are left out. With no menu in the CMS, the
+ * topic tree and Tentang Kami are the fallback.
+ */
+export function buildSiteMenu(sources: MenuSources): SiteMenu {
+	const links = sources.items
+		.filter((item) => !isTopicItem(item))
+		.flatMap((item) => linkFor(item, sources) ?? []);
+	const topics = sources.items
+		.filter(isTopicItem)
+		.flatMap((item) => topicFor(item, sources) ?? []);
+	if (links.length > 0 || topics.length > 0) {
+		return { links, topics };
+	}
+	return {
+		links: [{ label: 'Tentang Kami', href: routes.about(), highlighted: false }],
+		topics: sources.tree.flatMap(
+			(node) => topicFor({ label: node.name, url: null, categories: [node] }, sources) ?? [],
+		),
+	};
+}
+
+/** The topic's slug and its children's: a topic's articles live in either. */
+function topicSlugs(slug: string, tree: CategoryNode[]): string[] {
+	const node = tree.find((candidate) => candidate.slug === slug);
+	return node ? [node.slug, ...node.children.map((child) => child.slug)] : [slug];
+}
+
+/** One topic's newest articles; a CMS failure leaves the column out (W2). */
+async function latestFor(slug: string, tree: CategoryNode[]): Promise<ArticleSummary[]> {
+	try {
+		const result = await getArticlesInCategories(topicSlugs(slug, tree), 1, TOPIC_LATEST_COUNT);
+		return result.items;
+	} catch (error) {
+		if (error instanceof CmsError) {
+			log.warn('content::getSiteMenu', `latest in ${slug}: CMS ${error.status}`);
+			return [];
+		}
+		throw error;
+	}
+}
+
+/** Loads what the menu needs and builds it; the site shell calls this once per render. */
+export async function getSiteMenu(tree?: CategoryNode[]): Promise<SiteMenu> {
 	const comparisonOn = isComparisonEnabled();
-	const [navigation, categoryTree, sections, providers] = await Promise.all([
+	const [navigation, categoryTree, sections] = await Promise.all([
 		getSiteNavigation(),
 		tree ? Promise.resolve(tree) : getCategoryTree(),
 		comparisonOn ? getComparisonSections() : Promise.resolve([]),
-		comparisonOn ? getProviders() : Promise.resolve([]),
 	]);
-	return buildMainMenu({
+	// Without a CMS menu the fallback shows every topic of the tree.
+	const slugs =
+		navigation.menuItems.length > 0
+			? navigation.menuItems
+					.filter(isTopicItem)
+					.flatMap((item) => item.categories[0]?.slug ?? [])
+			: categoryTree.map((node) => node.slug);
+	const latest = new Map(
+		await Promise.all(
+			slugs.map(async (slug) => [slug, await latestFor(slug, categoryTree)] as const),
+		),
+	);
+	return buildSiteMenu({
 		items: navigation.menuItems,
 		tree: categoryTree,
-		comparison: comparisonOn ? { sections, providers } : null,
+		comparison: comparisonOn ? { sections } : null,
+		latest,
 	});
 }
 

@@ -102,7 +102,7 @@ test.describe('article page', () => {
 		await expect(page.getByText('Ditinjau oleh')).toHaveCount(0);
 	});
 
-	test('article without image or reviewer still renders (AC21)', async ({ page }) => {
+	test('article without a reviewer still renders (AC21)', async ({ page }) => {
 		const response = await page.goto('/artikel/membuka-percakapan-soal-warisan');
 		expect(response?.status()).toBe(200);
 		await expect(page.getByText('Ditulis oleh')).toBeVisible();
@@ -110,14 +110,15 @@ test.describe('article page', () => {
 	});
 });
 
-test('articles without an image get a generated per-article card (T44)', async ({
+test('an article shares its photo; the generated per-article card stays (T44)', async ({
 	page,
 	request,
 }) => {
+	// Every demo article has a photo since ADR-0028; the card is for articles without one.
 	await page.goto('/artikel/membuka-percakapan-soal-warisan');
 	await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute(
 		'content',
-		'http://localhost:3100/og/artikel/membuka-percakapan-soal-warisan',
+		'http://localhost:3100/images/kategori/warisan-1.jpg',
 	);
 	const card = await request.get('/og/artikel/membuka-percakapan-soal-warisan');
 	expect(card.status()).toBe(200);

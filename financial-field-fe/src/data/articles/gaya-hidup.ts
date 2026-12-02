@@ -9,7 +9,7 @@ export const GAYA_HIDUP_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Biaya tahun pertama anak tidak hanya kebutuhan harian, tetapi juga kesehatan, perlengkapan, dan perubahan penghasilan keluarga.',
 		article_type: 'standard',
-		featured_image: 'kategori-gaya-hidup',
+		featured_image: 'foto-gaya-hidup-1',
 		primary_category: 'gaya-hidup-anak',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda', 'anggaran-bulanan'],
@@ -117,7 +117,7 @@ export const GAYA_HIDUP_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Perabot dapat dibeli tanpa utang dengan menabung bertahap sesuai prioritas ruangan dan kebutuhan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-gaya-hidup',
+		featured_image: 'foto-gaya-hidup-2',
 		primary_category: 'gaya-hidup-rumah',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -217,7 +217,7 @@ export const GAYA_HIDUP_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Saldo dompet digital lebih aman jika kode rahasia dijaga, notifikasi diaktifkan, dan saldo besar tidak disimpan terlalu lama.',
 		article_type: 'standard',
-		featured_image: 'kategori-gaya-hidup',
+		featured_image: 'foto-gaya-hidup-3',
 		video: {
 			title: 'Penipuan Kuras Rekening Lewat Social Engineering',
 			channel: 'CNN Indonesia',
@@ -351,7 +351,7 @@ export const GAYA_HIDUP_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Anggaran hewan peliharaan mencakup makanan, perawatan rutin, kesehatan, dan dana cadangan untuk kebutuhan mendadak. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-gaya-hidup',
+		featured_image: 'foto-gaya-hidup-1',
 		primary_category: 'gaya-hidup-hewan',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -450,7 +450,7 @@ export const GAYA_HIDUP_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Liburan tanpa paylater dimulai dengan menentukan anggaran total dan menabung khusus beberapa bulan sebelumnya. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-gaya-hidup',
+		featured_image: 'foto-gaya-hidup-2',
 		video: {
 			title: 'Liburan Asik, Anti Dompet Tercekik',
 			channel: 'CNBC Indonesia',

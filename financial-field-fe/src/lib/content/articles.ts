@@ -180,23 +180,6 @@ export async function getInterviewArticles(
 }
 
 /**
- * Articles of type `column` (opinion), newest first: /suara, "Suara" in the
- * menu (ADR-0026). The type is in the CMS developer's `article_type` enum.
- */
-export async function getColumnArticles(
-	page = 1,
-	pageSize = LISTING_PAGE_SIZE,
-): Promise<Paginated<ArticleSummary>> {
-	return fetchArticleListing({
-		filters: { article_type: { $eq: 'column' } },
-		page,
-		pageSize,
-		tags: [],
-		revalidate: REVALIDATE.archive,
-	});
-}
-
-/**
  * Articles with a video, newest first: the home Video section and /video
  * (CMS-30). Empty until the CMS has the `video` capability, so both hide.
  */

@@ -9,7 +9,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Asuransi jiwa berjangka cocok untuk perlindungan murni dalam periode tertentu, sedangkan seumur hidup memberi perlindungan lebih panjang dengan premi lebih tinggi.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-1',
 		video: {
 			title: 'Kenali Manfaat dan Jenis Asuransi Jiwa',
 			channel: 'Otoritas Jasa Keuangan',
@@ -144,7 +144,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Asuransi kebakaran rumah umumnya menanggung kerusakan bangunan, sementara isi rumah sering memerlukan perluasan jaminan.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-2',
 		primary_category: 'asuransi-umum',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -254,7 +254,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'All risk menanggung kerusakan kecil hingga besar, sedangkan TLO hanya menanggung kerugian total dengan premi yang lebih rendah.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-3',
 		primary_category: 'asuransi-kendaraan',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -377,7 +377,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Asuransi pendidikan perlu dicek dari sisi manfaat, jangka waktu, dan biaya, lalu dibandingkan dengan menabung biasa. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-1',
 		primary_category: 'asuransi-pendidikan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -487,7 +487,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Artikel bersponsor ini menggambarkan produk asuransi kesehatan dari Sponsor Contoh. Simak cara kerja, biaya, dan hal yang perlu diperhatikan dalam artikel berikut.',
 		article_type: 'pr_article',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-2',
 		primary_category: 'asuransi-kesehatan',
 		author: 'tim-redaksi',
 		tags: ['asuransi-kesehatan'],
@@ -551,7 +551,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Bagian polis yang paling penting dibaca adalah manfaat, pengecualian, masa tunggu, dan cara pengajuan klaim. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-3',
 		video: {
 			title: 'Biar Gak Merasa "Tertipu”, Ini Cara Tepat Pilih Asuransi',
 			channel: 'CNBC Indonesia',
@@ -684,7 +684,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Lima, perencana keuangan, menjelaskan kapan asuransi kesehatan swasta layak menjadi pelengkap BPJS Kesehatan dan bagian polis yang perlu dicek sebelum membeli.',
 		article_type: 'interview',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'foto-asuransi-1',
 		primary_category: 'asuransi-kesehatan',
 		author: 'tim-redaksi',
 		tags: ['asuransi-kesehatan', 'keluarga-muda'],

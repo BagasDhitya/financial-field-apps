@@ -123,13 +123,11 @@ export function buildSitemapFiles(data: SitemapData, origin: string): SitemapFil
 	}));
 
 	const hasInterviews = indexable.some((article) => article.articleType === 'interview');
-	const hasColumns = indexable.some((article) => article.articleType === 'column');
 	const hasVideos = indexable.some((article) => article.hasVideo);
 	const pageUrls: SitemapUrl[] = [
 		{ loc: abs(routes.home()), lastmod: newest },
 		{ loc: abs(routes.latest()), lastmod: newest },
 		...(hasInterviews ? [{ loc: abs(routes.interviews()), lastmod: newest }] : []),
-		...(hasColumns ? [{ loc: abs(routes.columns()), lastmod: newest }] : []),
 		...(hasVideos ? [{ loc: abs(routes.videos()), lastmod: newest }] : []),
 		...data.pages.map((page) => ({
 			loc: abs(staticPagePath(page.slug)),

@@ -9,7 +9,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Surat wasiat membantu keluarga memahami keinginan pemilik harta dan mengurangi potensi perselisihan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-warisan',
+		featured_image: 'foto-warisan-1',
 		video: {
 			title: 'Hindari Ribut-ribut Harta Warisan, Surat Wasiat Jadi Kunci?',
 			channel: 'CNBC Indonesia',
@@ -141,7 +141,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Mengurus warisan properti memunculkan biaya administrasi, biaya jasa, dan kemungkinan pajak yang perlu diperkirakan sejak awal.',
 		article_type: 'standard',
-		featured_image: 'kategori-warisan',
+		featured_image: 'foto-warisan-2',
 		video: {
 			title: 'Cara dan Biaya Balik Nama Sertifikat Tanah Warisan Terbaru, Selesai dalam 10 Hari',
 			channel: 'Kompas.com',
@@ -265,7 +265,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Hibah semasa hidup perlu mempertimbangkan keadilan antar anak, dokumen, dan kebutuhan pemberi hibah di masa depan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-warisan',
+		featured_image: 'foto-warisan-3',
 		primary_category: 'warisan-hibah',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -378,7 +378,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Merencanakan biaya pemakaman lebih awal membuat keluarga tidak harus mengambil keputusan besar dalam waktu singkat. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-warisan',
+		featured_image: 'foto-warisan-1',
 		primary_category: 'warisan-pemakaman',
 		author: 'tim-redaksi',
 		tags: ['warisan-keluarga'],
@@ -477,6 +477,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Percakapan soal warisan lebih mudah dimulai dari tujuan bersama keluarga, bukan dari pembagian angka. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
+		featured_image: 'foto-warisan-1',
 		primary_category: 'warisan-lainnya',
 		author: 'tim-redaksi',
 		tags: ['warisan-keluarga'],

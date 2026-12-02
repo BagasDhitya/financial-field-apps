@@ -35,13 +35,8 @@ test('mobile sheet opens as a dialog, topics expand, Escape closes (REQ-NAV-004)
 	await page.getByRole('button', { name: 'Menu' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Menu' });
 	await expect(dialog).toBeVisible();
-	await dialog.getByText('Berita', { exact: true }).click();
-	// "Pajak" is also a link inside Karier and Hari Tua (ADR-0026): pick Berita's group.
-	const berita = dialog.locator('details', {
-		has: page.locator('summary', { hasText: /^Berita$/ }),
-	});
-	await berita.locator('summary', { hasText: /^Pajak$/ }).click();
-	await expect(dialog.getByRole('link', { name: 'Pribadi', exact: true })).toBeVisible();
+	await dialog.locator('summary', { hasText: /^Pajak$/ }).click();
+	await expect(dialog.getByRole('link', { name: 'SPT Tahunan', exact: true })).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeHidden();
 });

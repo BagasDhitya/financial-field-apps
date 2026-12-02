@@ -20,21 +20,15 @@
 	font-size: var(--text-h1);
 }
 
-/* The letter index sticks under the header while the list scrolls. */
+/* The letter index sticks under both header rows (every width since ADR-0028) while the list scrolls. */
 .index {
 	position: sticky;
-	top: var(--header-h);
+	top: calc(var(--header-h) + var(--nav-h));
 	z-index: 1;
 	padding: var(--space-1) 0;
 	border-top: var(--stroke-rule) solid var(--color-ink);
 	border-bottom: var(--stroke-rule) solid var(--color-ink);
 	background: var(--color-paper);
-}
-
-@media (min-width: 1024px) {
-	.index {
-		top: calc(var(--header-h) + var(--nav-h));
-	}
 }
 
 .index ul {

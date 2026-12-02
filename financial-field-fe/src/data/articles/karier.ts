@@ -9,7 +9,7 @@ export const KARIER_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Satu, praktisi SDM, menjelaskan cara menyiapkan data, angka, dan sikap saat menegosiasikan gaji pertama setelah lulus, termasuk kesalahan yang sering ia temui.',
 		article_type: 'interview',
-		featured_image: 'kategori-karier',
+		featured_image: 'foto-karier-1',
 		primary_category: 'karier',
 		author: 'tim-redaksi',
 		tags: ['karier-awal', 'gaji'],

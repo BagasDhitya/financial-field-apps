@@ -27,7 +27,7 @@ export const routes = {
 	reviewer: (slug: string) => `/peninjau/${slug}`,
 	latest: () => '/terbaru',
 	interviews: () => '/wawancara',
-	/** Opinion columns (`article_type` `column`), "Suara" in the menu (ADR-0026). */
+	/** Suara, the opinion section (ADR-0026); "Segera hadir" for now (ADR-0028). */
 	columns: () => '/suara',
 	videos: () => '/video',
 	about: (slug?: string) => (slug ? `/tentang-kami/${slug}` : '/tentang-kami'),

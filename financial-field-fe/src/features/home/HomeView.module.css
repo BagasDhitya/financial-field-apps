@@ -1,155 +1,358 @@
+/* Home cards lose their frame for a soft shadow (ADR-0028, the reference site). */
 .root {
-	display: grid;
-	gap: var(--space-5);
-	padding-top: var(--space-4);
-}
+	--card-border: 0;
+	--card-rule: 0;
+	--card-shadow: var(--shadow-card);
+	--card-shadow-hover: 0 0 16px 0 rgb(0 0 0 / 0.18);
 
-.top,
-.topNoRail {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr);
 	gap: var(--space-4);
+	padding-top: var(--space-3);
+	padding-bottom: var(--space-5);
 }
 
-/*
- * From 1024 px: the lead and the river on the left, the widget rail on the
- * right across both rows (ADR-0022). Below that the source order applies:
- * lead, the widgets (the loan finder first), then the river.
- */
-@media (min-width: 1024px) {
-	.top {
-		grid-template-columns: var(--split-golden);
-		grid-template-rows: auto 1fr;
-		grid-template-areas:
-			'lead rail'
-			'river rail';
-		align-items: start;
-		column-gap: var(--space-5);
-	}
-
-	.top .lead {
-		grid-area: lead;
-	}
-
-	.top .rail {
-		grid-area: rail;
-	}
-
-	.top .riverBlock {
-		grid-area: river;
-	}
-
-	/* Without widgets the river takes the rail's place, as before. */
-	.topNoRail {
-		grid-template-columns: var(--split-golden);
-		align-items: start;
-		column-gap: var(--space-5);
-	}
-}
-
-.lead,
-.riverBlock {
-	min-width: 0;
-}
-
-.rail {
-	display: grid;
-	gap: var(--space-3);
-	min-width: 0;
-}
-
-.river,
-.grid {
+.disclosure {
 	margin: 0;
-	padding: 0;
-	list-style: none;
+	padding-bottom: var(--space-2);
+	border-bottom: var(--stroke-rule) solid var(--ink-12);
 }
 
-.river {
-	border-top: 0;
-}
-
-.block {
-	min-width: 0;
-}
-
-.grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: var(--space-2);
-}
-
-@media (min-width: 640px) {
-	.grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-3);
-	}
-}
-
-@media (min-width: 1024px) {
-	.grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-/* The banner under the river (ADR-0024): 320×100 on phones, 728×90 from 768 px. */
-.banner {
-	padding-block: var(--space-2);
-	border-block: var(--stroke-rule) solid var(--ink-12);
-}
-
-.prNote {
-	display: flex;
-	align-items: center;
-	gap: var(--space-1);
-	margin: 0 0 var(--space-2);
-}
-
-/* "Bandingkan produk": like financial-field.com's 商品比較 tiles. */
-.tiles {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: var(--space-2);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-@media (min-width: 640px) {
-	.tiles {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-3);
-	}
-}
-
-@media (min-width: 1024px) {
-	.tiles {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-.tile {
-	display: grid;
-	height: 100%;
-	align-content: start;
-	gap: var(--space-1);
-	padding: var(--space-3);
-	border: var(--stroke-card) solid var(--color-ink);
-	border-top: var(--stroke-frame) solid var(--color-ff-blue);
-	text-decoration: none;
-}
-
-.tile:hover .tileTitle {
+.disclosureLink {
+	color: var(--color-ff-blue);
+	font-weight: 600;
 	text-decoration: underline;
 }
 
-.tileTitle {
-	color: var(--color-ff-blue);
-	font-size: 1.25rem;
-	font-weight: 700;
-	line-height: 1.25;
+.banner {
+	display: flex;
+	justify-content: center;
 }
 
-.tileText {
-	color: var(--ink-82);
+/* The lead over its photo: copy on the left, the editors' picks on the right. */
+.hero {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	gap: var(--space-4);
+	overflow: hidden;
+	padding: var(--space-3);
+	background: var(--color-ff-navy);
+	color: var(--color-paper);
+}
+
+.shade {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: linear-gradient(
+		to top,
+		var(--color-ink),
+		rgb(3 3 3 / 0.75),
+		rgb(3 3 3 / 0.25)
+	);
+}
+
+.heroCopy {
+	position: relative;
+	display: flex;
+	min-height: 22rem;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: var(--space-2);
+}
+
+.heroMeta,
+.heroByline {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	color: rgb(255 255 255 / 0.85);
+	font-size: var(--text-meta);
+}
+
+.heroMeta {
+	flex-wrap: wrap;
+}
+
+.badge {
+	display: inline-flex;
+	width: fit-content;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	padding: 0.25rem var(--space-1);
+	border: var(--stroke-rule) solid transparent;
+	background: var(--color-ff-blue);
+	color: var(--color-paper);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1rem;
+	white-space: nowrap;
+}
+
+.heroTitle {
+	max-width: 20ch;
+	margin: 0;
+	color: var(--color-paper);
+	font-size: var(--text-display);
+	line-height: 1.05;
+}
+
+.heroLink {
+	text-decoration: none;
+}
+
+.heroLink::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.heroLink:hover {
+	text-decoration: underline;
+}
+
+.heroLink:focus-visible {
+	outline-color: var(--color-ff-cyan);
+}
+
+.heroDek {
+	display: -webkit-box;
+	max-width: 60ch;
+	margin: 0;
+	overflow: hidden;
+	color: rgb(255 255 255 / 0.85);
+	font-size: var(--text-body);
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.heroMore {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--color-paper);
+	font-weight: 600;
+}
+
+.heroMore svg,
+.pickIcon svg,
+.trustLink svg,
+.trustList svg {
+	display: block;
+	flex-shrink: 0;
+}
+
+.picks {
+	position: relative;
+	z-index: 10;
+	display: grid;
+	align-self: end;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pick {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-2);
+	background: rgb(255 255 255 / 0.95);
+	color: var(--color-ink);
+}
+
+.pickImage {
+	width: 5.5rem;
+	flex-shrink: 0;
+}
+
+.pickText {
+	min-width: 0;
+	flex: 1;
+}
+
+.pickLabel {
+	margin: 0;
+	color: rgb(3 3 3 / 0.6);
+}
+
+.pickTitle {
+	margin: 0.25rem 0 0;
+	font-size: var(--text-ui);
+	line-height: 1.375;
+}
+
+.pickLink {
+	text-decoration: none;
+}
+
+.pickLink::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.pickLink:hover {
+	text-decoration: underline;
+}
+
+.split,
+.single {
+	display: grid;
+	align-items: start;
+	gap: var(--space-5);
+}
+
+.main {
+	display: grid;
+	min-width: 0;
+	gap: var(--space-5);
+}
+
+.latest,
+.popular {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.latest {
+	gap: var(--space-3);
+}
+
+.latest > li,
+.popular > li {
+	min-width: 0;
+}
+
+.popular {
+	gap: var(--space-2);
+}
+
+.rail {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.trust {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-3);
+	background: var(--color-paper);
+	box-shadow: var(--shadow-card);
+}
+
+.trustHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+
+.trustTitle {
+	margin: 0;
+}
+
+.trustLink {
+	color: var(--color-ff-blue);
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.trustLink span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: var(--text-meta);
+}
+
+.trustList {
+	display: grid;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trustList li {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+	font-weight: 600;
+}
+
+.trustList svg {
+	color: var(--color-ff-blue);
+}
+
+@media (min-width: 640px) {
+	.hero {
+		padding: var(--space-4);
+	}
+
+	.latest,
+	.trustList {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.trust {
+		padding-inline: var(--space-4);
+	}
+}
+
+@media (min-width: 1024px) {
+	.hero {
+		min-height: 28rem;
+		grid-template-columns: var(--split-golden);
+		align-items: end;
+		padding: var(--space-5);
+	}
+
+	.shade {
+		background-image: linear-gradient(
+			to right,
+			var(--color-ink),
+			rgb(3 3 3 / 0.7),
+			rgb(3 3 3 / 0.25)
+		);
+	}
+
+	.heroCopy {
+		min-height: 0;
+	}
+
+	.split {
+		grid-template-columns: var(--split-golden);
+	}
+
+	.rail {
+		align-self: stretch;
+	}
+
+	.trustList {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* The finder's slot grows so the finder can stay in view (it is sticky there). */
+@media (min-width: 1024px) and (min-height: 760px) {
+	.finder {
+		flex: 1;
+	}
+}
+
+@media (min-width: 1280px) {
+	.latest {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }

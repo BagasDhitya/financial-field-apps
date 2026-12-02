@@ -16,7 +16,7 @@ export function AdsView({ adsEnabled }: AdsViewProps) {
 		<>
 			<PageHead
 				title="Slot iklan"
-				lead="Penempatan iklan yang disiapkan di situs. Semua slot masih ruang kosong berlabel “Iklan / PR”."
+				lead="Penempatan iklan yang disiapkan di situs. Semua slot masih menampilkan gambar contoh berlabel “Iklan”."
 			/>
 			<p className={styles.muted}>
 				Di lingkungan ini slot iklan{' '}

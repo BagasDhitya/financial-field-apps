@@ -36,7 +36,9 @@ test.describe('local API (Strapi REST shape)', () => {
 			await request.get('/api/site-navigation?populate[featured_articles][fields][0]=slug')
 		).json();
 		expect(navigation.meta).toEqual({});
-		expect(navigation.data.featured_articles[0].slug).toBe('cara-membaca-slip-gaji-pph-21');
+		expect(navigation.data.featured_articles[0].slug).toBe(
+			'mengecek-izin-perusahaan-pembiayaan',
+		);
 
 		const id = limited.data[0].documentId;
 		const one = await (await request.get(`/api/tags/${id}?fields[0]=name`)).json();

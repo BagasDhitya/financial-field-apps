@@ -73,6 +73,8 @@
 	--stroke-rule: 1px;
 
 	--shadow-hard: 8px 8px 0 0 var(--color-ink);
+	/* The soft lift of home-page cards (ADR-0028, the reference site). */
+	--shadow-card: 0 0 10px 0 rgb(0 0 0 / 0.1);
 
 	--dur-fast: 120ms;
 	--dur-base: 180ms;
@@ -87,8 +89,8 @@
 	--z-skip: 90;
 
 	--header-h: 4.5rem;
-	/* The menu row under the brand row, from 1024 px (ADR-0022). */
-	--nav-h: 2.875rem;
+	/* The topic row under the brand row, at every width (ADR-0028). */
+	--nav-h: 2.75rem;
 
 	/* Type scale (§2.2). */
 	--text-display: clamp(2.125rem, 3.6vw, 3.4375rem);
@@ -121,13 +123,7 @@
 
 	html {
 		-webkit-text-size-adjust: 100%;
-		scroll-padding-top: calc(var(--header-h) + var(--space-3));
-	}
-
-	@media (min-width: 1024px) {
-		html {
-			scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--space-3));
-		}
+		scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--space-3));
 	}
 
 	body {

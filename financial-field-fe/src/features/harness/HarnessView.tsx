@@ -30,12 +30,12 @@ import { KeyTakeaways } from '@/components/KeyTakeaways/KeyTakeaways';
 import { AdLabel, Kicker, PrLabel } from '@/components/Kicker/Kicker';
 import { LeadRelayForm } from '@/components/LeadRelayForm/LeadRelayForm';
 import { LoanFinder } from '@/components/LoanFinder/LoanFinder';
-import { MainNav } from '@/components/MainNav/MainNav';
 import { NewsletterSignup } from '@/components/NewsletterSignup/NewsletterSignup';
 import { OutboundLink } from '@/components/OutboundLink/OutboundLink';
 import { Pagination } from '@/components/Pagination/Pagination';
 import { PartnerLinks } from '@/components/PartnerLinks/PartnerLinks';
 import { PersonMark } from '@/components/PersonMark/PersonMark';
+import { PrimaryNav } from '@/components/PrimaryNav/PrimaryNav';
 import { ProviderLogo } from '@/components/ProviderLogo/ProviderLogo';
 import { PrRecommendations, PrTopCard } from '@/components/PrProducts/PrProducts';
 import { PrSpot } from '@/components/PrSpot/PrSpot';
@@ -46,6 +46,7 @@ import { SectionHeader } from '@/components/SectionHeader/SectionHeader';
 import { SourcesList } from '@/components/SourcesList/SourcesList';
 import { SponsorDisclosure } from '@/components/SponsorDisclosure/SponsorDisclosure';
 import { TagList } from '@/components/TagList/TagList';
+import { TopicNav } from '@/components/TopicNav/TopicNav';
 import { VerifiedMark } from '@/components/VerifiedMark/VerifiedMark';
 import { VerifiedNotice } from '@/components/VerifiedNotice/VerifiedNotice';
 import { VideoEmbed } from '@/components/VideoEmbed/VideoEmbed';
@@ -229,10 +230,12 @@ export function HarnessView() {
 				/>
 				<Pagination page={4} pageCount={9} hrefFor={(page) => `/terbaru/halaman/${page}`} />
 			</Specimen>
-			<Specimen title="MainNav — the desktop menu row, Bandingkan highlighted (ADR-0022)">
-				<nav aria-label="Contoh menu">
-					<MainNav entries={menuFixture} />
-				</nav>
+			<Specimen title="PrimaryNav / TopicNav — the header's two rows (ADR-0028)">
+				<PrimaryNav
+					links={menuFixture.links.filter((link) => !link.highlighted)}
+					label="Contoh menu utama"
+				/>
+				<TopicNav topics={menuFixture.topics} label="Contoh topik" />
 			</Specimen>
 			<Specimen title="VerifiedNotice / VerifiedMark / AuthorBox / PersonMark / ReviewerList">
 				<VerifiedNotice reviewer={checker} reviewedAt={articleFixture.lastReviewedAt} />
@@ -243,7 +246,11 @@ export function HarnessView() {
 				<ReviewerList reviewers={[checker]} />
 			</Specimen>
 			<Specimen title="Home rail — LoanFinder / PrSpot / AdSlot / NewsletterSignup">
-				<LoanFinder sectionSlug="kredit-mobil" href="/bandingkan/kredit-mobil" />
+				<LoanFinder
+					sectionSlug="kredit-mobil"
+					href="/bandingkan/kredit-mobil"
+					products={[productFixture]}
+				/>
 				<PrSpot article={summary({ id: 'pr', slug: 'pr', articleType: 'pr_article' })} />
 				<AdSlot placement="home-rail" />
 				<NewsletterSignup />

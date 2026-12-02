@@ -30,7 +30,6 @@ export const CMS_CAPABILITIES = [
 	'product-trust', // CMS-25
 	'product-specs', // CMS-26
 	'product-category-tree', // CMS-28
-	'menu-groups', // CMS-34: menu-item placement and sub_items, the topic panel's groups (ADR-0026)
 ] as const;
 
 export type CmsCapability = (typeof CMS_CAPABILITIES)[number];

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250" viewBox="0 0 300 250" font-family="Arial, Helvetica, sans-serif">
+<rect width="300" height="250" fill="#0f5132"/><circle cx="265" cy="40" r="70" fill="#d4a017" opacity=".9"/>
+<text x="20" y="34" fill="#cfe8d8" font-size="11" font-weight="700" letter-spacing="1.5">SPONSOR CONTOH</text>
+<text x="20" y="92" fill="#fff" font-size="24" font-weight="700">Tabungan Emas</text>
+<text x="20" y="120" fill="#fff" font-size="24" font-weight="700">mulai Rp10.000</text>
+<text x="20" y="150" fill="#cfe8d8" font-size="13">Tanpa biaya admin. Cair kapan saja.</text>
+<rect x="20" y="180" width="110" height="38" rx="19" fill="#d4a017"/><text x="75" y="204" fill="#0f5132" font-size="14" font-weight="700" text-anchor="middle">Pelajari</text>
+<text x="280" y="236" fill="#8fbfa3" font-size="9" text-anchor="end">Iklan dummy</text></svg>

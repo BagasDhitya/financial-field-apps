@@ -9,7 +9,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Metode 50/30/20 bisa dipakai sebagai titik awal, tetapi proporsinya sering perlu disesuaikan untuk penghasilan terbatas.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-1',
 		video: {
 			title: 'Cara Cerdas Atur Keuangan Dengan Gaji UMR',
 			channel: 'CNBC Indonesia',
@@ -143,7 +143,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Dana darurat umumnya disiapkan beberapa kali pengeluaran bulanan dan disimpan di tempat yang mudah dicairkan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-2',
 		video: {
 			title: 'Berapa Idealnya Dana Darurat? Cek Jawabannya Disini',
 			channel: 'CNBC Indonesia',
@@ -284,7 +284,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Kolom ini mengajak keluarga merangkum rencana keuangan dalam satu halaman yang mudah dibaca bersama. Simak catatan dan ajakan sederhana untuk mulai merencanakan dalam kolom berikut.',
 		article_type: 'column',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-3',
 		primary_category: 'keluarga-rencana-hidup',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda'],
@@ -327,7 +327,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Penghasilan kerja sampingan sebaiknya dicatat terpisah agar mudah dipantau dan dilaporkan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-1',
 		primary_category: 'keluarga-cara-bekerja',
 		author: 'tim-redaksi',
 		tags: ['gaji', 'umkm'],
@@ -440,7 +440,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Pengeluaran sosial seperti arisan dan kondangan lebih terkendali jika diberi pos anggaran tersendiri. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-2',
 		primary_category: 'keluarga-lainnya',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -542,7 +542,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Tagihan ponsel dan internet dapat ditekan dengan meninjau pemakaian nyata dan memilih paket yang sesuai. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-3',
 		primary_category: 'keluarga-tagihan-ponsel',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -668,7 +668,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Rekening terpisah membantu memisahkan tujuan tabungan sehingga dana tidak mudah terpakai untuk keperluan lain. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-1',
 		primary_category: 'keluarga-menabung',
 		author: 'tim-redaksi',
 		tags: ['dana-darurat'],
@@ -777,6 +777,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Tantangan menabung 52 minggu menaikkan jumlah tabungan sedikit demi sedikit setiap minggu selama setahun. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
+		featured_image: 'foto-keuangan-keluarga-2',
 		primary_category: 'keluarga-menabung',
 		author: 'tim-redaksi',
 		tags: ['dana-darurat'],
@@ -876,7 +877,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Delapan, yang menikah dua tahun lalu, berbagi cara ia dan pasangannya membuka angka gaji, membagi rekening, dan menyepakati anggaran bulanan bersama.',
 		article_type: 'interview',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-2',
 		primary_category: 'keluarga-anggaran',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda', 'anggaran-bulanan'],

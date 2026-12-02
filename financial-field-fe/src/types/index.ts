@@ -24,14 +24,12 @@ export type {
 } from './comparison';
 export type { MediaAsset } from './media';
 export type {
-	MainMenuEntry,
-	MenuColumn,
-	MenuGroup,
+	HeaderLink,
 	MenuItem,
 	MenuLink,
-	MenuPlacement,
-	MenuSubItem,
+	SiteMenu,
 	SiteNavigation,
+	TopicGroup,
 } from './navigation';
 export type { StaticPage } from './page';
 export type { Paginated } from './pagination';

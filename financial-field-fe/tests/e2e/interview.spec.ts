@@ -62,35 +62,6 @@ test.describe('interview dialogue', () => {
 	});
 });
 
-test('home: a Wawancara section of interviews not already shown above it', async ({ page }) => {
-	await page.goto('/');
-	const section = page.locator('section[aria-labelledby="wawancara"]');
-	await expect(section.getByRole('heading', { level: 2, name: 'Wawancara' })).toBeVisible();
-	const links = section.locator('h3 a');
-	await expect(links).toHaveCount(6);
-	for (const name of await links.allTextContents()) {
-		expect(name).toMatch(/^Wawancara:/);
-	}
-	await expect(links.first()).toHaveAttribute('data-content-type', 'home_interview');
-
-	const above = new Set(
-		await page
-			.locator(
-				'section[aria-labelledby="terbaru"] a[href^="/artikel/"], main h2 a, section[aria-labelledby="video"] h3 a',
-			)
-			.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href'))),
-	);
-	for (const href of await links.evaluateAll((nodes) =>
-		nodes.map((node) => node.getAttribute('href')),
-	)) {
-		expect(above.has(href)).toBe(false);
-	}
-
-	await section.getByRole('link', { name: /Semua wawancara/ }).click();
-	await expect(page).toHaveURL(/\/wawancara$/);
-	await expect(page.locator('main article')).toHaveCount(8);
-});
-
 test('the local API serves interview_dialogues like the CMS (CMS-31)', async ({ request }) => {
 	const body = await (
 		await request.get(
