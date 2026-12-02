@@ -25,11 +25,14 @@ export const env = {
 		user: process.env.STAGING_BASIC_AUTH_USER ?? '',
 		password: process.env.STAGING_BASIC_AUTH_PASSWORD ?? '',
 	},
-	// The staff dashboard's login (ADR-0027); empty keeps the dashboard locked.
+	// The staff dashboard's account (ADR-0027 1.2.0); any value missing keeps it locked.
 	dashboardAuth: {
 		user: process.env.DASHBOARD_USER ?? '',
-		password: process.env.DASHBOARD_PASSWORD ?? '',
+		passwordHash: process.env.DASHBOARD_PASSWORD_HASH ?? '',
+		sessionSecret: process.env.DASHBOARD_SESSION_SECRET ?? '',
 	},
+	/** The plaintext password of ADR-0027 1.1.0: no longer read, only reported if still set. */
+	legacyDashboardPasswordSet: (process.env.DASHBOARD_PASSWORD ?? '') !== '',
 	featureFlags: {
 		comparison: process.env.FEATURE_COMPARISON,
 		ads: process.env.FEATURE_ADS,

@@ -12,7 +12,29 @@ import { expectNoHorizontalScroll, expectNoSeriousA11yViolations } from './helpe
 
 const SIGN_IN = 'sign-in';
 
-/** Signs in through the sign-in page, like a person would (ADR-0027 1.1.0). */
+/**
+ * Sends the sign-in form and waits until the answer is on the page: the form
+ * resets after each answer, so typing earlier would be lost.
+ */
+async function submitAndWait(page: Page) {
+	await Promise.all([
+		page.waitForResponse(
+			(response) =>
+				response.request().method() === 'POST' &&
+				new URL(response.url()).pathname === '/dashboard/masuk',
+		),
+		page.getByRole('button', { name: 'Masuk' }).click(),
+	]);
+	await expect(page.getByRole('button', { name: 'Masuk' })).toBeEnabled();
+	await expect(page.getByLabel('Kata sandi')).toHaveValue('');
+}
+
+/** A number for one test run's own address and username in the sign-in limiter. */
+function randomTag(): number {
+	return Math.floor(Math.random() * 1_000_000);
+}
+
+/** Signs in through the sign-in page, like a person would (ADR-0027 1.1.0, 1.2.0). */
 async function signIn(page: Page, next = '/dashboard') {
 	await page.goto(`/dashboard/masuk?ke=${encodeURIComponent(next)}`);
 	await page.getByLabel('Nama pengguna').fill(E2E_DASHBOARD_AUTH.user);
@@ -184,9 +206,16 @@ test.describe(SIGN_IN, () => {
 		await expectNoSeriousA11yViolations(page);
 	});
 
-	test('wrong credentials stay on the page with one message', async ({ page }) => {
+	test('wrong credentials stay on the page with one message', async ({ browser }) => {
+		// Its own address and username, so the refusal never counts against the
+		// other tests (or a rerun) in the limiter.
+		const tag = randomTag();
+		const context = await browser.newContext({
+			extraHTTPHeaders: { 'x-forwarded-for': `198.51.100.${tag % 250}` },
+		});
+		const page = await context.newPage();
 		await page.goto('/dashboard/masuk');
-		await page.getByLabel('Nama pengguna').fill(E2E_DASHBOARD_AUTH.user);
+		await page.getByLabel('Nama pengguna').fill(`penguji-${tag}`);
 		await page.getByLabel('Kata sandi').fill('salah');
 		await page.getByRole('button', { name: 'Masuk' }).click();
 		await expect(page.locator('form').getByRole('alert')).toHaveText(
@@ -194,9 +223,37 @@ test.describe(SIGN_IN, () => {
 		);
 		await expect(page.getByLabel('Kata sandi')).toHaveAttribute('aria-invalid', 'true');
 		// The username stays; the password is cleared.
-		await expect(page.getByLabel('Nama pengguna')).toHaveValue(E2E_DASHBOARD_AUTH.user);
+		await expect(page.getByLabel('Nama pengguna')).toHaveValue(`penguji-${tag}`);
 		await expect(page.getByLabel('Kata sandi')).toHaveValue('');
 		await expect(page).toHaveURL(/\/dashboard\/masuk/);
+		await context.close();
+	});
+
+	test('five refusals lock the address, even for the right password', async ({ browser }) => {
+		test.slow();
+		const tag = randomTag();
+		const context = await browser.newContext({
+			extraHTTPHeaders: { 'x-forwarded-for': `203.0.113.${tag % 250}` },
+		});
+		const page = await context.newPage();
+		await page.goto('/dashboard/masuk');
+		const alert = page.locator('form').getByRole('alert');
+		for (let attempt = 1; attempt <= 5; attempt += 1) {
+			await page.getByLabel('Nama pengguna').fill(`penebak-${tag}`);
+			await page.getByLabel('Kata sandi').fill(`tebakan-${attempt}`);
+			await submitAndWait(page);
+			await expect(alert).toHaveText(
+				attempt < 5
+					? 'Nama pengguna atau kata sandi salah.'
+					: 'Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.',
+			);
+		}
+		await page.getByLabel('Nama pengguna').fill(E2E_DASHBOARD_AUTH.user);
+		await page.getByLabel('Kata sandi').fill(E2E_DASHBOARD_AUTH.password);
+		await submitAndWait(page);
+		await expect(alert).toHaveText('Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.');
+		await expect(page).toHaveURL(/\/dashboard\/masuk/);
+		await context.close();
 	});
 
 	test('signing in returns to the page asked for; Keluar signs out', async ({ page }) => {
@@ -206,10 +263,15 @@ test.describe(SIGN_IN, () => {
 		await page.getByRole('button', { name: 'Masuk' }).click();
 		await expect(page).toHaveURL(/\/dashboard\/pengguna$/);
 		await expect(page.locator('h1')).toHaveText('Pengguna & peran');
+		// Local http drops Secure and the __Secure- prefix; every https site has both (unit-tested).
 		const cookies = await page.context().cookies();
 		const session = cookies.find((cookie) => cookie.name === 'ffid_dashboard_session');
 		expect(session?.httpOnly).toBe(true);
+		expect(session?.sameSite).toBe('Strict');
 		expect(session?.path).toBe('/dashboard');
+		const hoursLeft = ((session?.expires ?? 0) * 1000 - Date.now()) / 3_600_000;
+		expect(hoursLeft).toBeGreaterThan(7.9);
+		expect(hoursLeft).toBeLessThanOrEqual(8);
 
 		// Signed in, the sign-in page goes straight to the dashboard.
 		await page.goto('/dashboard/masuk');
@@ -233,7 +295,13 @@ test.describe(SIGN_IN, () => {
 		const response = await request.get('/dashboard', { maxRedirects: 0 });
 		expect(response.status()).toBe(307);
 		expect(response.headers()['location']).toContain('/dashboard/masuk?ke=%2Fdashboard');
-		expect(response.headers()['cache-control']).toContain('no-store');
+		for (const page of [response, await request.get('/dashboard/masuk')]) {
+			const headers = page.headers();
+			expect(headers['cache-control']).toBe('private, no-store');
+			expect(headers['x-frame-options']).toBe('DENY');
+			expect(headers['referrer-policy']).toBe('no-referrer');
+			expect(headers['x-robots-tag']).toBe('noindex, nofollow');
+		}
 		for (const path of ['/', '/suara', '/robots.txt']) {
 			expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
 		}
