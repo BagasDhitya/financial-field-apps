@@ -18,7 +18,7 @@ const ROUTES: [string, number][] = [
 	['(site)/tag/[slug]/[[...paging]]/page.tsx', REVALIDATE.archive],
 	['(site)/terbaru/[[...paging]]/page.tsx', REVALIDATE.archive],
 	['(site)/wawancara/[[...paging]]/page.tsx', REVALIDATE.archive],
-	['(site)/suara/[[...paging]]/page.tsx', REVALIDATE.archive],
+	['(site)/suara/page.tsx', REVALIDATE.staticPage],
 	['(site)/video/[[...paging]]/page.tsx', REVALIDATE.archive],
 	['(site)/peninjau/[slug]/page.tsx', REVALIDATE.archive],
 	['(site)/saham/[symbol]/page.tsx', REVALIDATE.archive],

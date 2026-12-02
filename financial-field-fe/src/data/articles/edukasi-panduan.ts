@@ -13,7 +13,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Bunga flat 10% per tahun setara dengan bunga efektif sekitar 18% untuk pinjaman 3 tahun. Artikel ini menjelaskan cara kedua metode dihitung dan cara membandingkannya dengan adil.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-1',
 		primary_category: 'edukasi-pinjaman-kredit',
 		categories: ['edukasi-pinjaman-kredit', 'pinjaman'],
 		author: 'tim-redaksi',
@@ -88,7 +88,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Pinjaman jaminan BPKB memakai bukti kepemilikan kendaraan sebagai agunan, sementara kendaraannya tetap Anda pakai. Plafonnya mengikuti taksiran nilai kendaraan, dan risikonya adalah kehilangan kendaraan bila cicilan macet.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-2',
 		primary_category: 'edukasi-pinjaman-kredit',
 		categories: ['edukasi-pinjaman-kredit', 'pinjaman-lainnya'],
 		author: 'tim-redaksi',
@@ -148,7 +148,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'SLIK OJK mencatat pinjaman dan kartu kredit Anda beserta ketepatan pembayarannya. Penyedia melihat catatan ini sebelum memberi pinjaman baru, jadi keterlambatan kecil pun bisa berpengaruh.',
 		article_type: 'standard',
-		featured_image: 'kategori-kartu-kredit',
+		featured_image: 'foto-kartu-kredit-1',
 		primary_category: 'edukasi-pinjaman-kredit',
 		categories: ['edukasi-pinjaman-kredit', 'kartu-kredit'],
 		author: 'tim-redaksi',
@@ -203,7 +203,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Biaya di luar bunga bisa menambah beberapa persen pada total pinjaman. Kenali provisi, administrasi, asuransi, dan denda sebelum membandingkan penawaran.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-3',
 		primary_category: 'edukasi-pinjaman-kredit',
 		author: 'tim-redaksi',
 		tags: ['bunga-pinjaman'],
@@ -242,7 +242,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Total cicilan sebaiknya tidak lebih dari sepertiga penghasilan bersih. Panduan ini menghitung batas itu langkah demi langkah, termasuk cicilan yang sudah berjalan.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'foto-keuangan-keluarga-1',
 		primary_category: 'panduan-pinjaman-kredit',
 		categories: ['panduan-pinjaman-kredit', 'pinjaman'],
 		author: 'tim-redaksi',
@@ -293,7 +293,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Dokumen yang lengkap mempercepat survei dan penaksiran kendaraan. Siapkan identitas, dokumen kendaraan, dan bukti penghasilan sebelum menghubungi penyedia.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-1',
 		primary_category: 'panduan-pinjaman-kredit',
 		categories: ['panduan-pinjaman-kredit', 'pinjaman-lainnya'],
 		author: 'tim-redaksi',
@@ -345,7 +345,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Bandingkan kredit mobil dari total uang muka pertama, cicilan, dan total biaya sampai lunas. Panduan ini memberi lima langkah dan contoh untuk mobil Rp 300 juta.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-2',
 		primary_category: 'panduan-pinjaman-kredit',
 		categories: ['panduan-pinjaman-kredit', 'pinjaman'],
 		author: 'tim-redaksi',
@@ -401,7 +401,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Sebelum meminjam, pastikan perusahaan pembiayaan atau bank terdaftar dan diawasi OJK. Pemeriksaannya cukup beberapa menit lewat kanal resmi OJK.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-3',
 		primary_category: 'panduan-pinjaman-kredit',
 		author: 'tim-redaksi',
 		tags: ['jaminan-bpkb', 'kredit-kendaraan'],

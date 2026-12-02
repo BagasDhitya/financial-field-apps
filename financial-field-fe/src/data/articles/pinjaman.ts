@@ -9,7 +9,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Artikel bersponsor ini berisi simulasi KPR dari Bank Contoh untuk pembeli rumah pertama. Simak cara kerja, biaya, dan hal yang perlu diperhatikan dalam artikel berikut.',
 		article_type: 'pr_article',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-1',
 		primary_category: 'pinjaman-kpr',
 		author: 'tim-redaksi',
 		tags: ['kpr'],
@@ -73,7 +73,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Kemampuan bayar pinjaman pendidikan sebaiknya dihitung dari perkiraan gaji awal, bukan dari harapan gaji di masa depan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-2',
 		primary_category: 'pinjaman-pendidikan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -183,7 +183,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Sebelum meminjam secara daring, periksa status izin penyelenggara dan baca seluruh biaya yang dikenakan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-3',
 		video: {
 			title: 'Jangan Asal Pinjam! Banyak Pinjol Ilegal, Ini Daftar yang Resmi dari OJK',
 			channel: 'Kompas.com',
@@ -317,7 +317,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Tujuh, pendamping keuangan, menjelaskan cara menghentikan cicilan baru, mengurutkan pelunasan, dan memeriksa legalitas pemberi pinjaman daring.',
 		article_type: 'interview',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'foto-pinjaman-1',
 		primary_category: 'pinjaman-lainnya',
 		author: 'tim-redaksi',
 		tags: ['nontunai', 'anggaran-bulanan'],

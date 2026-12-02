@@ -1,4 +1,5 @@
 import { cmsCapabilities, unknownCapabilityNames } from '@/lib/cms/capabilities';
+import { dashboardAuthIssues } from '@/lib/dashboard-auth-rules';
 import { env } from '@/lib/env';
 import { isFlagValue, parseFlag } from '@/lib/features';
 import { log } from '@/lib/log';
@@ -10,7 +11,13 @@ export type ConfigSource = {
 	featureFlags: Readonly<Record<string, string | undefined>>;
 	siteEnv?: string;
 	stagingBasicAuth?: { readonly user: string; readonly password: string };
-	dashboardAuth?: { readonly user: string; readonly password: string };
+	dashboardAuth?: {
+		readonly user: string;
+		readonly passwordHash: string;
+		readonly sessionSecret: string;
+	};
+	/** DASHBOARD_PASSWORD (ADR-0027 1.1.0) still set: no longer read. */
+	legacyDashboardPasswordSet?: boolean;
 };
 
 const VALUE_PREVIEW_MAX = 20;
@@ -65,20 +72,27 @@ function stagingAuthProblems({ siteEnv, stagingBasicAuth }: ConfigSource): strin
 }
 
 /**
- * ADR-0027: the dashboard on without both credentials can't be signed in to.
- * Only the names are reported, never the values.
+ * ADR-0027 1.2.0, the production guard: with the dashboard on, every account
+ * setting must be present and valid, or no one can sign in; the old plaintext
+ * DASHBOARD_PASSWORD must be gone. Only the names are reported, never the values.
  */
-function dashboardAuthProblems({ featureFlags, dashboardAuth }: ConfigSource): string[] {
+function dashboardAuthProblems({
+	featureFlags,
+	dashboardAuth,
+	legacyDashboardPasswordSet,
+}: ConfigSource): string[] {
+	const problems = legacyDashboardPasswordSet
+		? ['DASHBOARD_PASSWORD is no longer read (use DASHBOARD_PASSWORD_HASH): remove it']
+		: [];
 	if (dashboardAuth === undefined || !parseFlag(featureFlags.dashboard, false)) {
-		return [];
+		return problems;
 	}
-	// Inline rather than lib/dashboard-auth: that module loads node:crypto, and this
-	// check also runs in the edge instrumentation.
-	return dashboardAuth.user !== '' && dashboardAuth.password !== ''
-		? []
-		: [
-				'FEATURE_DASHBOARD on without DASHBOARD_USER and DASHBOARD_PASSWORD: no one can sign in',
-			];
+	return [
+		...problems,
+		...dashboardAuthIssues(dashboardAuth).map(
+			(issue) => `FEATURE_DASHBOARD on but ${issue}: no one can sign in`,
+		),
+	];
 }
 
 /** Where content comes from: the local API, or the CMS host (never the token). */

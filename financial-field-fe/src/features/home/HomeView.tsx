@@ -3,102 +3,151 @@ import type { ReactNode } from 'react';
 
 import { AdSlot } from '@/components/AdSlot/AdSlot';
 import { ArticleCard } from '@/components/ArticleCard/ArticleCard';
+import { CmsImage } from '@/components/CmsImage/CmsImage';
 import { Container } from '@/components/Container/Container';
+import { DateTime } from '@/components/DateTime/DateTime';
 import { EmptyState } from '@/components/EmptyState/EmptyState';
-import { PrLabel } from '@/components/Kicker/Kicker';
-import { RiverItem } from '@/components/RiverItem/RiverItem';
+import { Icon } from '@/components/Icon/Icon';
 import { SectionHeader } from '@/components/SectionHeader/SectionHeader';
 import { routes } from '@/lib/routes';
-import type { ArticleSummary, CategoryNode, ProductSection } from '@/types';
+import type { ArticleSummary } from '@/types';
 
 import styles from './HomeView.module.css';
 import type { HomeStories } from './select';
 
-export type CategoryBlock = {
-	category: CategoryNode;
-	articles: ArticleSummary[];
-};
-
 export type HomeViewProps = {
 	heading: string;
 	stories: HomeStories;
-	/**
-	 * The rail beside the lead (ADR-0022): the loan finder, the PR spot and the
-	 * newsletter box, each already gated by its flag. Empty puts the river there.
-	 */
-	rail: ReactNode[];
-	/** Articles with a video, not already above (REQ-HOME-005); empty hides the section. */
-	videos: ArticleSummary[];
-	/** Interviews, not already above (REQ-HOME-006); empty hides the section. */
-	interviews: ArticleSummary[];
-	categoryBlocks: CategoryBlock[];
-	now: Date;
-	/** FEATURE_ADS: the banner under the river (ADR-0024, like financial-field.com's 【PR】 banner). */
+	/** The loan finder (FEATURE_COMPARISON), first in the rail; null leaves it out. */
+	finder?: ReactNode;
+	/** The rest of the rail: the PR spot and the newsletter box, each already gated by its flag. */
+	rail?: ReactNode[];
+	/** FEATURE_COMPARISON: the commission note above everything (REQ-CMP-010). */
+	disclosure?: boolean;
+	/** FEATURE_ADS: the banner under the note (ADR-0024). */
 	banner?: boolean;
-	/** PR articles for "Rekomendasi" (ADR-0024); empty hides the section. */
-	prArticles?: ArticleSummary[];
-	/** Comparison sections for the "Bandingkan produk" tiles (FEATURE_COMPARISON); empty hides them. */
-	comparisonSections?: ProductSection[];
 };
 
+/** Why readers can trust the comparisons, as on the reference site (ADR-0028). */
+const TRUST_POINTS = [
+	'Metodologi transparan',
+	'Diperbarui mingguan',
+	'Tanpa biaya tersembunyi',
+	'Independen',
+];
+
+function Lead({ lead, picks }: { lead: ArticleSummary; picks: ArticleSummary[] }) {
+	return (
+		<section aria-labelledby="sorotan" className={styles.hero}>
+			{lead.featuredImage ? (
+				<CmsImage image={lead.featuredImage} sizes="100vw" preload decorative fill />
+			) : null}
+			<div aria-hidden="true" className={styles.shade} />
+			<div className={styles.heroCopy}>
+				<p className={styles.heroMeta}>
+					{lead.primaryCategory ? (
+						<span className={`type-kicker ${styles.badge}`}>
+							{lead.primaryCategory.name}
+						</span>
+					) : null}
+					<DateTime iso={lead.publishedAt} />
+				</p>
+				<h2 id="sorotan" className={styles.heroTitle}>
+					<Link
+						href={routes.article(lead.slug)}
+						className={styles.heroLink}
+						data-track="select_content"
+						data-content-type="home_lead"
+						data-item-id={lead.slug}
+					>
+						{lead.title}
+					</Link>
+				</h2>
+				{lead.leadText ? <p className={styles.heroDek}>{lead.leadText}</p> : null}
+				<p className={styles.heroByline}>
+					{lead.author ? <span>Oleh {lead.author.fullName}</span> : null}
+					<span aria-hidden="true" className={styles.heroMore}>
+						Baca cerita <Icon name="arrow-up-right" size={16} />
+					</span>
+				</p>
+			</div>
+			{picks.length > 0 ? (
+				<ul className={styles.picks}>
+					{picks.map((article) => (
+						<li key={article.id}>
+							<div className={styles.pick}>
+								{article.featuredImage ? (
+									<span className={styles.pickImage}>
+										<CmsImage
+											image={article.featuredImage}
+											sizes="88px"
+											ratio="4/3"
+											decorative
+										/>
+									</span>
+								) : null}
+								<div className={styles.pickText}>
+									<p className={`type-label ${styles.pickLabel}`}>
+										Pilihan redaksi
+									</p>
+									<h3 className={styles.pickTitle}>
+										<Link
+											href={routes.article(article.slug)}
+											className={styles.pickLink}
+											data-track="select_content"
+											data-content-type="home_featured"
+											data-item-id={article.slug}
+										>
+											{article.title}
+										</Link>
+									</h3>
+								</div>
+								<span className={styles.pickIcon} aria-hidden="true">
+									<Icon name="arrow-up-right" size={20} />
+								</span>
+							</div>
+						</li>
+					))}
+				</ul>
+			) : null}
+		</section>
+	);
+}
+
 /**
- * Media-first home: lead story, the widget rail, Terbaru river, the banner,
- * Video, Wawancara, "Rekomendasi" (PR), the comparison tiles, topic blocks.
+ * The home page (ADR-0028, the reference site): the commission note, the
+ * banner, the lead with the editors' picks over its photo, then "Artikel
+ * terbaru" and "Populer minggu ini" beside the rail (the loan finder, the PR
+ * spot, the newsletter), and "Mengapa Financial Field" last. Cards here trade
+ * their frame for a soft shadow.
  */
 export function HomeView({
 	heading,
 	stories,
-	rail,
-	videos,
-	interviews,
-	categoryBlocks,
-	now,
+	finder = null,
+	rail = [],
+	disclosure = false,
 	banner = false,
-	prArticles = [],
-	comparisonSections = [],
 }: HomeViewProps) {
-	const { lead, river } = stories;
-	const hasRail = rail.length > 0;
+	const { lead, picks, latest, popular } = stories;
+	const hasRail = Boolean(finder) || rail.length > 0;
 
 	return (
 		<Container className={styles.root}>
 			<h1 className="visually-hidden">{heading}</h1>
 
-			{lead ? (
-				<div className={hasRail ? styles.top : styles.topNoRail}>
-					<div className={styles.lead}>
-						<ArticleCard article={lead} variant="lead" headingLevel={2} preloadImage />
-					</div>
-					{hasRail ? (
-						<aside
-							className={styles.rail}
-							aria-label="Bandingkan, sponsor, dan newsletter"
-						>
-							{rail}
-						</aside>
-					) : null}
-					{river.length > 0 ? (
-						<section className={styles.riverBlock} aria-labelledby="terbaru">
-							<SectionHeader id="terbaru" title="Terbaru" href={routes.latest()} />
-							<ul className={styles.river}>
-								{river.map((article) => (
-									<RiverItem key={article.id} article={article} now={now} />
-								))}
-							</ul>
-						</section>
-					) : null}
-				</div>
-			) : (
-				<EmptyState
-					title="Belum ada artikel yang terbit."
-					links={[
-						{
-							label: 'Tentang Financial Field Indonesia',
-							href: routes.about(),
-						},
-					]}
-				/>
-			)}
+			{disclosure ? (
+				<p className={`type-meta ${styles.disclosure}`}>
+					Financial Field Indonesia dapat menerima komisi dari mitra. Komisi tidak
+					memengaruhi urutan atau penilaian produk.{' '}
+					<Link
+						href={routes.about('pengungkapan-afiliasi')}
+						className={styles.disclosureLink}
+					>
+						Pengungkapan afiliasi
+					</Link>
+				</p>
+			) : null}
 
 			{banner ? (
 				<div className={styles.banner}>
@@ -111,114 +160,88 @@ export function HomeView({
 				</div>
 			) : null}
 
-			{videos.length > 0 ? (
-				<section className={styles.block} aria-labelledby="video">
-					<SectionHeader
-						id="video"
-						title="Video"
-						href={routes.videos()}
-						linkLabel="Semua video"
-					/>
-					<ul className={styles.grid}>
-						{videos.map((article) => (
-							<li key={article.id}>
-								<ArticleCard article={article} media="video" trackAs="home_video" />
-							</li>
-						))}
-					</ul>
-				</section>
+			{lead ? (
+				<Lead lead={lead} picks={picks} />
+			) : (
+				<EmptyState
+					title="Belum ada artikel yang terbit."
+					links={[{ label: 'Tentang Financial Field Indonesia', href: routes.about() }]}
+				/>
+			)}
+
+			{latest.length > 0 || popular.length > 0 || hasRail ? (
+				<div className={hasRail ? styles.split : styles.single}>
+					<div className={styles.main}>
+						{latest.length > 0 ? (
+							<section aria-labelledby="terbaru">
+								<SectionHeader
+									id="terbaru"
+									title="Artikel terbaru"
+									href={routes.latest()}
+								/>
+								<ul className={styles.latest}>
+									{latest.map((article) => (
+										<li key={article.id}>
+											<ArticleCard article={article} trackAs="home_latest" />
+										</li>
+									))}
+								</ul>
+							</section>
+						) : null}
+						{popular.length > 0 ? (
+							<section aria-labelledby="populer">
+								<SectionHeader id="populer" title="Populer minggu ini" />
+								<ol className={styles.popular}>
+									{popular.map((article) => (
+										<li key={article.id}>
+											<ArticleCard
+												article={article}
+												variant="compact"
+												trackAs="home_popular"
+											/>
+										</li>
+									))}
+								</ol>
+							</section>
+						) : null}
+					</div>
+					{hasRail ? (
+						<aside
+							className={styles.rail}
+							aria-label="Bandingkan, sponsor, dan newsletter"
+						>
+							{finder ? <div className={styles.finder}>{finder}</div> : null}
+							{rail}
+						</aside>
+					) : null}
+				</div>
 			) : null}
 
-			{interviews.length > 0 ? (
-				<section className={styles.block} aria-labelledby="wawancara">
-					<SectionHeader
-						id="wawancara"
-						title="Wawancara"
-						href={routes.interviews()}
-						linkLabel="Semua wawancara"
-					/>
-					<ul className={styles.grid}>
-						{interviews.map((article) => (
-							<li key={article.id}>
-								<ArticleCard article={article} trackAs="home_interview" />
+			<section aria-labelledby="kepercayaan">
+				<div className={styles.trust}>
+					<div className={styles.trustHead}>
+						<h2 id="kepercayaan" className={`type-label ${styles.trustTitle}`}>
+							Mengapa Financial Field
+						</h2>
+						<Link
+							href={routes.about('metodologi-perbandingan')}
+							className={styles.trustLink}
+						>
+							<span>
+								Metodologi perbandingan <Icon name="arrow-right" size={16} />
+							</span>
+						</Link>
+					</div>
+					<ul className={styles.trustList}>
+						{TRUST_POINTS.map((point) => (
+							<li key={point}>
+								<Icon name="verified" />
+								{point}
 							</li>
 						))}
 					</ul>
-				</section>
-			) : null}
-
-			{prArticles.length > 0 ? (
-				<section
-					className={styles.block}
-					aria-labelledby="rekomendasi-pr"
-					data-ad-placement="home-pr-articles"
-				>
-					<SectionHeader id="rekomendasi-pr" title="Rekomendasi" />
-					<p className={`type-meta ${styles.prNote}`}>
-						<PrLabel />
-						Konten bersponsor dari mitra
-					</p>
-					<ul className={styles.grid}>
-						{prArticles.map((article) => (
-							<li key={article.id}>
-								<ArticleCard article={article} trackAs="home_pr" />
-							</li>
-						))}
-					</ul>
-				</section>
-			) : null}
-
-			{comparisonSections.length > 0 ? (
-				<section className={styles.block} aria-labelledby="bandingkan-produk">
-					<SectionHeader
-						id="bandingkan-produk"
-						title="Bandingkan produk"
-						href={routes.comparisonIndex()}
-						linkLabel="Semua perbandingan"
-					/>
-					<ul className={styles.tiles}>
-						{comparisonSections.map((section) => (
-							<li key={section.id}>
-								<Link
-									href={routes.comparisonSection(section.slug)}
-									className={styles.tile}
-								>
-									<span className={styles.tileTitle}>
-										Bandingkan {section.name}
-									</span>
-									{section.description ? (
-										<span className={styles.tileText}>
-											{section.description}
-										</span>
-									) : null}
-									<span className="type-meta">{section.productCount} produk</span>
-								</Link>
-							</li>
-						))}
-					</ul>
-				</section>
-			) : null}
-
-			{categoryBlocks.map(({ category, articles }) => (
-				<section
-					key={category.id}
-					className={styles.block}
-					aria-labelledby={`topik-${category.slug}`}
-				>
-					<SectionHeader
-						id={`topik-${category.slug}`}
-						title={category.name}
-						href={routes.category(category)}
-					/>
-					<ul className={styles.grid}>
-						{articles.map((article) => (
-							<li key={article.id}>
-								<ArticleCard article={article} trackAs="home_category" />
-							</li>
-						))}
-					</ul>
-				</section>
-			))}
+				</div>
+			</section>
 		</Container>
 	);
 }

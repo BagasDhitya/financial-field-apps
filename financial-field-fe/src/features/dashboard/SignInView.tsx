@@ -8,12 +8,12 @@ import { SignInForm } from './SignInForm';
 export type SignInViewProps = {
 	/** Where to go after signing in. */
 	next: string;
-	/** False while DASHBOARD_USER or DASHBOARD_PASSWORD is unset: no sign-in can work. */
+	/** False while the account settings are missing or invalid: no sign-in can work. */
 	configured: boolean;
 };
 
 /**
- * The dashboard's sign-in page (ADR-0027 1.1.0): the first thing a dashboard
+ * The dashboard's sign-in page (ADR-0027 1.1.0, 1.2.0): the first thing a dashboard
  * link shows without a session. Its own frame on the dashboard's ground, a
  * single card, no sidebar.
  */

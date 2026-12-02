@@ -9,7 +9,7 @@ export const BISNIS_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Pilihan modal usaha kecil bergantung pada besar kebutuhan, kecepatan, dan seberapa besar kendali yang ingin dipertahankan.',
 		article_type: 'standard',
-		featured_image: 'kategori-bisnis',
+		featured_image: 'foto-bisnis-1',
 		video: {
 			title: 'Isu UMKM Sulit Dapat KUR, Menkeu Purbaya Bakal Investigasi',
 			channel: 'CNBC Indonesia',
@@ -144,7 +144,7 @@ export const BISNIS_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Usaha rumahan dapat dipasarkan dengan anggaran minim melalui pelanggan pertama, ulasan, dan konsistensi konten. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-bisnis',
+		featured_image: 'foto-bisnis-2',
 		primary_category: 'bisnis-pemasaran',
 		author: 'tim-redaksi',
 		tags: ['umkm'],
@@ -257,7 +257,7 @@ export const BISNIS_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Tiga, pemilik usaha katering rumahan, menceritakan mengapa ia memisahkan rekening pribadi dan usaha, serta cara menggaji diri sendiri setiap bulan.',
 		article_type: 'interview',
-		featured_image: 'kategori-bisnis',
+		featured_image: 'foto-bisnis-3',
 		primary_category: 'bisnis-lainnya',
 		author: 'tim-redaksi',
 		tags: ['umkm'],

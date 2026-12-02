@@ -18,7 +18,7 @@ test.describe('home rail', () => {
 		await finder.getByLabel('Harga Mobil').selectOption('400000000');
 		await finder.getByLabel('Uang Muka (DP)').fill('25');
 		await finder.getByLabel('Tenor Kredit').selectOption('36');
-		await finder.getByRole('button', { name: /Mulai Bandingkan/ }).click();
+		await finder.getByRole('button', { name: /Bandingkan Sekarang/ }).click();
 
 		await expect(page).toHaveURL(/\/bandingkan\/kredit-mobil$/);
 		await expect(page.getByRole('heading', { name: 'Hasil perbandingan' })).toBeVisible();
@@ -35,6 +35,26 @@ test.describe('home rail', () => {
 		).toBeVisible();
 		const stored = await page.evaluate(() => Object.keys(sessionStorage));
 		expect(stored.filter((key) => key.startsWith('ffid:bandingkan:'))).toEqual([]);
+	});
+
+	test('the finder shows the cheapest fitting instalment as the answers change', async ({
+		page,
+	}) => {
+		await page.goto('/');
+		const finder = page.getByRole('region', { name: 'Cari Kredit Mobil Cocok' });
+		await expect(finder.getByText(/Lihat cicilan termurah dari \d+ penawaran/)).toBeVisible();
+		const estimate = finder.locator('[aria-live="polite"]');
+		// Rp 300 juta, 20% down, 48 months: the reference site's figure.
+		await expect(estimate).toContainText('Estimasi cicilan mulai');
+		await expect(estimate).toContainText('Rp 5.859.101');
+		await expect(estimate).toContainText('Pokok Rp 240.000.000 · bunga 8% efektif per tahun');
+		await finder.getByLabel('Tenor Kredit').selectOption('12');
+		await expect(estimate).toContainText('Rp 20.877.223');
+		// No offer takes a 0% down payment.
+		await finder.getByLabel('Uang Muka (DP)').fill('0');
+		await expect(estimate).toHaveText(
+			'Belum ada penawaran yang cocok. Coba ubah uang muka atau tenor.',
+		);
 	});
 
 	test('shows the PR spot with its label and a newsletter box that sends nothing', async ({

@@ -17,13 +17,16 @@ const PATHS = {
 	pin: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
 	send: 'M4 12 20 4l-4 16-4.5-6.5L4 12Zm7.5 1.5L20 4',
 	calculator: 'M6 3h12v18H6V3Zm2.5 3h7v3h-7V6Zm0 6.5h1m2.5 0h1m2.5 0h1m-7 3.5h1m2.5 0h1m2.5 0h1',
+	'arrow-up-right': 'M7 17 17 7M8 7h9v9',
+	car: 'M5 17H3v-5l2.5-5h10l3.5 5h2v5h-2M9 17h6M3 12h17M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
+	sparkles: 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8L11 3Zm8 12v5m-2.5-2.5h5',
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
 export type IconProps = {
 	name: IconName;
-	size?: 16 | 20 | 24;
+	size?: 12 | 14 | 16 | 20 | 24;
 	/** Accessible name. Omit for decorative icons next to visible text. */
 	title?: string;
 };

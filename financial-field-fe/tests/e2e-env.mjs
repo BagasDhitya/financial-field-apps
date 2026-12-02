@@ -1,8 +1,21 @@
+import { randomBytes, scryptSync } from 'node:crypto';
+
 /** One environment for e2e, Lighthouse CI and the SEO check (the local API over src/data). */
 export const E2E_PORT = 3100;
 
 /** Test-only credentials for the dashboard login (ADR-0027); never used outside tests. */
 export const E2E_DASHBOARD_AUTH = { user: 'e2e-dashboard', password: 'e2e-dashboard-password' };
+
+/**
+ * The test password as DASHBOARD_PASSWORD_HASH (ADR-0027 1.2.0), made fresh
+ * each run with the same scrypt settings as `pnpm dashboard:hash`.
+ */
+function hashForTests(password) {
+	const [N, r, p] = [2 ** 15, 8, 1];
+	const salt = randomBytes(16);
+	const key = scryptSync(password, salt, 32, { N, r, p, maxmem: 128 * N * r + 16 * 1024 * 1024 });
+	return ['scrypt', N, r, p, salt.toString('base64'), key.toString('base64')].join(':');
+}
 
 export const e2eEnv = {
 	// Empty on purpose: the local API, even when a developer's .env.local points at a CMS.
@@ -16,9 +29,10 @@ export const e2eEnv = {
 	FEATURE_NEWSLETTER: '1',
 	// The staff dashboard preview (ADR-0027), off on staging until the owner turns it on.
 	FEATURE_DASHBOARD: '1',
-	// Test-only dashboard login; never used outside tests.
+	// Test-only dashboard account; never used outside tests.
 	DASHBOARD_USER: E2E_DASHBOARD_AUTH.user,
-	DASHBOARD_PASSWORD: E2E_DASHBOARD_AUTH.password,
+	DASHBOARD_PASSWORD_HASH: hashForTests(E2E_DASHBOARD_AUTH.password),
+	DASHBOARD_SESSION_SECRET: randomBytes(32).toString('base64url'),
 };
 
 /** Second server on the same build, run as staging with basic auth (REQ-INFRA-006). */

@@ -6,7 +6,7 @@ import type { SiteSettingEntry } from './types';
  * placeholders.
  */
 export const SITE_SETTING: SiteSettingEntry = {
-	tagline: 'Artikel dan panduan keuangan pribadi',
+	tagline: 'Referensi Terbaik Keuangan Personal Anda',
 	description:
 		'Financial Field Indonesia menyajikan artikel dan panduan keuangan pribadi untuk pembaca di Indonesia.',
 	contact_email: 'redaksi@example.org',

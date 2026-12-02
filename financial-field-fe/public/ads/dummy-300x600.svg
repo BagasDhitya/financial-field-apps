@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="600" viewBox="0 0 300 600" font-family="Arial, Helvetica, sans-serif">
+<rect width="300" height="600" fill="#12306b"/><circle cx="150" cy="430" r="170" fill="#2f6fde" opacity=".55"/><circle cx="150" cy="430" r="95" fill="#f2b632"/>
+<text x="24" y="44" fill="#b9cdf2" font-size="11" font-weight="700" letter-spacing="1.5">SPONSOR CONTOH</text>
+<text x="24" y="110" fill="#fff" font-size="30" font-weight="700">Kartu Kredit</text>
+<text x="24" y="146" fill="#fff" font-size="30" font-weight="700">Cashback 5%</text>
+<text x="24" y="182" fill="#b9cdf2" font-size="14">Untuk belanja harian &amp; tagihan.</text>
+<text x="24" y="204" fill="#b9cdf2" font-size="14">Gratis iuran tahun pertama.</text>
+<rect x="24" y="234" width="140" height="42" rx="21" fill="#f2b632"/><text x="94" y="261" fill="#12306b" font-size="15" font-weight="700" text-anchor="middle">Ajukan Sekarang</text>
+<text x="150" y="440" fill="#12306b" font-size="44" font-weight="800" text-anchor="middle">5%</text>
+<text x="276" y="586" fill="#8ea8d8" font-size="9" text-anchor="end">Iklan dummy</text></svg>

@@ -1,84 +1,63 @@
 import type { ArticleSummary } from '@/types';
 
 export type HomeStories = {
+	/** "Sorotan": the first featured article, else the newest. */
 	lead: ArticleSummary | null;
-	river: ArticleSummary[];
+	/** "Pilihan redaksi" beside the lead: the next featured articles. */
+	picks: ArticleSummary[];
+	/** "Artikel terbaru": the newest articles not shown above. */
+	latest: ArticleSummary[];
+	/** "Populer minggu ini": the remaining featured articles, then the next newest. */
+	popular: ArticleSummary[];
 };
 
-const RIVER_COUNT = 8;
+const PICK_COUNT = 2;
+const LATEST_COUNT = 6;
+const POPULAR_COUNT = 3;
+
+function isValid(article: ArticleSummary): boolean {
+	return Boolean(article.slug && article.title);
+}
+
+/** The articles in order, without invalid entries, repeats or anything in `skip`. */
+function pick(
+	articles: ArticleSummary[],
+	skip: ReadonlySet<string>,
+	count: number,
+): ArticleSummary[] {
+	const seen = new Set(skip);
+	const out: ArticleSummary[] = [];
+	for (const article of articles) {
+		if (out.length >= count) {
+			break;
+		}
+		if (isValid(article) && !seen.has(article.id)) {
+			seen.add(article.id);
+			out.push(article);
+		}
+	}
+	return out;
+}
+
+function ids(...groups: (ArticleSummary | null)[][]): Set<string> {
+	return new Set(groups.flat().flatMap((article) => (article ? [article.id] : [])));
+}
 
 /**
- * REQ-HOME-001/002: the lead is the first featured article (or the latest);
- * the river is the latest articles after it. The rail beside them holds the
- * widgets (ADR-0022), so featured 2–4 no longer have a slot there. No article
- * appears twice above the category blocks.
+ * The home page's stories (REQ-HOME-001/002, ADR-0028, the reference site):
+ * the lead is the first featured article (or the newest); "Pilihan redaksi"
+ * the next two featured; "Artikel terbaru" the six newest after those; and
+ * "Populer minggu ini" the rest of the featured list, filled up from the next
+ * newest. Without view counts, "popular" is the editors' choice. No
+ * article appears twice.
  */
 export function selectHomeStories(
 	featured: ArticleSummary[],
-	latest: ArticleSummary[],
+	newest: ArticleSummary[],
 ): HomeStories {
-	const valid = (article: ArticleSummary) => Boolean(article.slug && article.title);
-	const lead = featured.find(valid) ?? latest.find(valid) ?? null;
-	const river = latest
-		.filter((article) => valid(article) && article.id !== lead?.id)
-		.slice(0, RIVER_COUNT);
-	return { lead, river };
-}
-
-const VIDEO_COUNT = 6;
-const INTERVIEW_COUNT = 6;
-
-function shownIds(stories: HomeStories, also: ArticleSummary[] = []): Set<string> {
-	return new Set(
-		[stories.lead, ...stories.river, ...also].flatMap((article) =>
-			article ? [article.id] : [],
-		),
-	);
-}
-
-/**
- * REQ-HOME-005: the Video section, newest first, without the articles already
- * shown above it in the lead or the river.
- */
-export function selectHomeVideos(videos: ArticleSummary[], stories: HomeStories): ArticleSummary[] {
-	const shown = shownIds(stories);
-	return videos
-		.filter((article) => article.video && article.slug && article.title)
-		.filter((article) => !shown.has(article.id))
-		.slice(0, VIDEO_COUNT);
-}
-
-/**
- * REQ-HOME-006: the Wawancara section, newest first, without the articles
- * already shown above it (the lead, the river and the Video section).
- */
-export function selectHomeInterviews(
-	interviews: ArticleSummary[],
-	stories: HomeStories,
-	videos: ArticleSummary[],
-): ArticleSummary[] {
-	const shown = shownIds(stories, videos);
-	return interviews
-		.filter((article) => article.articleType === 'interview' && article.slug && article.title)
-		.filter((article) => !shown.has(article.id))
-		.slice(0, INTERVIEW_COUNT);
-}
-
-const PR_ARTICLE_COUNT = 5;
-
-/**
- * "Rekomendasi" with the PR label (ADR-0024, like financial-field.com's
- * おすすめ記事【PR】): up to 5 PR articles, newest first, without the one in
- * the rail's PR spot or any shown above (REQ-HOME-002).
- */
-export function selectHomePrArticles(
-	pr: ArticleSummary[],
-	stories: HomeStories,
-	shownElsewhere: ArticleSummary[],
-): ArticleSummary[] {
-	const shown = shownIds(stories, shownElsewhere);
-	return pr
-		.filter((article) => article.articleType === 'pr_article' && article.slug && article.title)
-		.filter((article) => !shown.has(article.id))
-		.slice(0, PR_ARTICLE_COUNT);
+	const lead = pick(featured, new Set(), 1)[0] ?? pick(newest, new Set(), 1)[0] ?? null;
+	const picks = pick(featured, ids([lead]), PICK_COUNT);
+	const latest = pick(newest, ids([lead], picks), LATEST_COUNT);
+	const popular = pick([...featured, ...newest], ids([lead], picks, latest), POPULAR_COUNT);
+	return { lead, picks, latest, popular };
 }

@@ -505,15 +505,6 @@ const siteNavigation: Doc = {
 			category_ref: (item.category_ref ?? []).map((slug) =>
 				need(categories, slug, 'category', 'site navigation menu'),
 			),
-			placement: item.placement ?? 'top',
-			sub_items: items(item.sub_items ?? []).map((link) => ({
-				id: link.id,
-				label: link.label,
-				url: link.url ?? null,
-				category: link.category
-					? need(categories, link.category, 'category', `site navigation "${item.label}"`)
-					: null,
-			})),
 		})),
 		featured_articles: SITE_NAVIGATION.featured_articles.map((slug) =>
 			need(articles, slug, 'article', 'site navigation featured_articles'),

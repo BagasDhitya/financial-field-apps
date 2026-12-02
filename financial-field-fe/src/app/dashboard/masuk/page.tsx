@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { hasDashboardCredentials, safeNextPath } from '@/lib/dashboard-auth';
+import { isDashboardAuthConfigured, safeNextPath } from '@/lib/dashboard-auth';
 import { env } from '@/lib/env';
 
 import { SignInView } from '@/features/dashboard/SignInView';
@@ -14,7 +14,7 @@ export default async function DashboardSignIn({ searchParams }: Props) {
 	return (
 		<SignInView
 			next={safeNextPath(Array.isArray(ke) ? ke[0] : ke)}
-			configured={hasDashboardCredentials(env.dashboardAuth)}
+			configured={isDashboardAuthConfigured(env.dashboardAuth)}
 		/>
 	);
 }

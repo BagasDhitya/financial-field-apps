@@ -9,7 +9,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Biaya merawat orang tua lansia dapat diperkirakan dari kebutuhan kesehatan, tenaga pendamping, dan kebutuhan harian. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-hari-tua',
+		featured_image: 'foto-hari-tua-1',
 		video: {
 			title: '‘Generasi Sandwich’, Biayai Kebutuhan Orang Tua, Anak & Diri Sendiri',
 			channel: 'CNN Indonesia',
@@ -128,7 +128,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Lima tahun sebelum berhenti bekerja adalah waktu yang baik untuk melunasi utang, menghitung kebutuhan, dan merapikan aset.',
 		article_type: 'standard',
-		featured_image: 'kategori-hari-tua',
+		featured_image: 'foto-hari-tua-2',
 		primary_category: 'hari-tua-pensiun-kerja',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -254,7 +254,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Kolom ini membahas pensiun sebagai awal babak baru yang tetap memerlukan rencana. Simak catatan dan ajakan sederhana untuk mulai merencanakan dalam kolom berikut.',
 		article_type: 'column',
-		featured_image: 'kategori-hari-tua',
+		featured_image: 'foto-hari-tua-3',
 		primary_category: 'hari-tua-kehidupan-kedua',
 		author: 'tim-redaksi',
 		tags: ['pensiun'],
@@ -297,7 +297,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Menyederhanakan aset di usia senja memudahkan pengelolaan sehari-hari dan membantu keluarga di kemudian hari. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-hari-tua',
+		featured_image: 'foto-hari-tua-1',
 		primary_category: 'hari-tua-lainnya',
 		author: 'tim-redaksi',
 		tags: ['lansia', 'warisan-keluarga'],

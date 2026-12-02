@@ -10,6 +10,15 @@
 	object-fit: cover;
 }
 
+/*
+ * No negative z-index: as the parent's first child it paints first, so the
+ * parent's later positioned children (a shade, the copy) sit above it in
+ * source order, whatever the stacking context around the parent.
+ */
+.backdrop {
+	z-index: auto;
+}
+
 .natural {
 	display: block;
 	width: 100%;

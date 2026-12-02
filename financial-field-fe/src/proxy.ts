@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import {
-	DASHBOARD_SESSION_COOKIE,
+	dashboardSessionCookie,
 	isDashboardLoginPath,
 	isDashboardPath,
 	isValidDashboardSession,
@@ -26,11 +26,11 @@ const STAGING_AUTH_ON = isStagingAuthEnabled({
  * Runs before routes render:
  * 0. staging basic auth, first, so a 401 reveals nothing, not even a redirect
  *    target (REQ-INFRA-006; off unless SITE_ENV=staging with both credentials);
- * 0b. the dashboard's sign-in (ADR-0027 1.1.0): with FEATURE_DASHBOARD on,
- *    a dashboard path without a valid session goes to the sign-in page (with
- *    `ke`, the path to return to), and the sign-in page with one goes to the
- *    dashboard. Dashboard responses are never cached. With the flag off the
- *    routes 404 as before;
+ * 0b. the dashboard's sign-in (ADR-0027 1.1.0, 1.2.0): with FEATURE_DASHBOARD
+ *    on, a dashboard path without a valid session goes to the sign-in page
+ *    (with `ke`, the path to return to), and the sign-in page with one goes to
+ *    the dashboard. Dashboard responses are never cached, framed, indexed or
+ *    sent with a referrer. With the flag off the routes 404 as before;
  * 1. `/…/halaman/1` → its base URL (REQ-SEO-006);
  * 2. `X-Robots-Tag: noindex, nofollow` outside production (REQ-SEO-012).
  *
@@ -71,11 +71,22 @@ export function proxy(request: NextRequest) {
 	return response;
 }
 
-/** The dashboard's sign-in check; never cached, never indexed. */
+/** Headers on every dashboard response (ADR-0027 1.2.0). */
+const DASHBOARD_HEADERS = {
+	'Cache-Control': 'private, no-store',
+	'X-Robots-Tag': 'noindex, nofollow',
+	'X-Frame-Options': 'DENY',
+	'Content-Security-Policy': "frame-ancestors 'none'",
+	'Referrer-Policy': 'no-referrer',
+} as const;
+
+const SESSION_COOKIE = dashboardSessionCookie(env.siteUrl).name;
+
+/** The dashboard's sign-in check, with the dashboard's response headers. */
 function dashboardGate(request: NextRequest): NextResponse {
 	const { pathname, search } = request.nextUrl;
 	const signedIn = isValidDashboardSession(
-		request.cookies.get(DASHBOARD_SESSION_COOKIE)?.value,
+		request.cookies.get(SESSION_COOKIE)?.value,
 		env.dashboardAuth,
 	);
 	let response: NextResponse;
@@ -90,8 +101,9 @@ function dashboardGate(request: NextRequest): NextResponse {
 			new URL(routes.dashboard.login(`${pathname}${search}`), request.url),
 		);
 	}
-	response.headers.set('Cache-Control', 'private, no-store');
-	response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+	for (const [name, value] of Object.entries(DASHBOARD_HEADERS)) {
+		response.headers.set(name, value);
+	}
 	return response;
 }
 

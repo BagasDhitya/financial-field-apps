@@ -2,8 +2,9 @@
 	display: grid;
 	gap: var(--space-2);
 	padding: var(--space-3);
-	border: var(--stroke-card) solid var(--color-ink);
+	border: var(--card-border, var(--stroke-card) solid var(--color-ink));
 	background: var(--color-paper);
+	box-shadow: var(--card-shadow, none);
 }
 
 .head {

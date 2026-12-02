@@ -1,0 +1,15 @@
+.root {
+	display: grid;
+	max-width: 38rem;
+	gap: var(--space-3);
+	padding-block: var(--space-5);
+}
+
+.root p {
+	margin: 0;
+}
+
+.title {
+	margin: 0;
+	font-size: var(--text-h1);
+}

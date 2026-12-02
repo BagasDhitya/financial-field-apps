@@ -85,34 +85,9 @@ test.describe('article video', () => {
 		await expect(page.getByRole('button', { name: /^Putar video/ })).toHaveCount(0);
 		await expect(page.locator('figure img').first()).toHaveAttribute(
 			'src',
-			/images%2Fkategori%2Fpajak\.png/,
+			/images%2Fkategori%2Fpajak-1\.jpg/,
 		);
 	});
-});
-
-test('home: a Video section of articles not already shown above it', async ({ page }) => {
-	await page.goto('/');
-	const section = page.locator('section[aria-labelledby="video"]');
-	await expect(section.getByRole('heading', { level: 2, name: 'Video' })).toBeVisible();
-	const links = section.locator('h3 a');
-	await expect(links).toHaveCount(6);
-	for (const name of await links.allTextContents()) {
-		expect(name).toContain('(video)');
-	}
-
-	const above = new Set(
-		await page
-			.locator('section[aria-labelledby="terbaru"] a[href^="/artikel/"], main h2 a')
-			.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href'))),
-	);
-	for (const href of await links.evaluateAll((nodes) =>
-		nodes.map((node) => node.getAttribute('href')),
-	)) {
-		expect(above.has(href)).toBe(false);
-	}
-
-	await section.getByRole('link', { name: /Semua video/ }).click();
-	await expect(page).toHaveURL(/\/video$/);
 });
 
 test('/video lists every video article, 12 per page (REQ-LIST-006)', async ({ page, request }) => {
