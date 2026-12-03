@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, expectNoSeriousA11yViolations } from './helpers';
 
 /**
- * The home page as on the reference site (ADR-0028): the commission note, the
- * banner, "Sorotan" with "Pilihan redaksi", "Artikel terbaru" and "Populer
+ * The home page as on the reference site (ADR-0028), without the commission
+ * note (owner, 2026-12-03): the banner, "Sorotan" with "Pilihan redaksi", "Artikel terbaru" and "Populer
  * minggu ini" beside the rail, then "Mengapa Financial Field".
  */
 
@@ -13,7 +13,6 @@ test('the sections come in the reference order, and no article appears twice', a
 	const order = await page.evaluate(() => {
 		const all = Array.from(document.querySelectorAll('main *'));
 		return [
-			'main p.type-meta',
 			'[data-ad-placement="home-banner"]',
 			'#sorotan',
 			'#terbaru',
@@ -47,9 +46,10 @@ test('the sections come in the reference order, and no article appears twice', a
 	expect(hrefs).toHaveLength(12);
 	expect(new Set(hrefs).size).toBe(hrefs.length);
 
-	await expect(
-		page.getByRole('main').getByRole('link', { name: 'Pengungkapan afiliasi', exact: true }),
-	).toHaveAttribute('href', '/tentang-kami/pengungkapan-afiliasi');
+	// The commission note is gone (owner, 2026-12-03).
+	await expect(page.getByRole('main').getByText(/dapat menerima komisi dari mitra/)).toHaveCount(
+		0,
+	);
 	await expect(page.locator('section[aria-labelledby="kepercayaan"] li')).toHaveText([
 		'Metodologi transparan',
 		'Diperbarui mingguan',

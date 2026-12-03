@@ -22,8 +22,6 @@ export type HomeViewProps = {
 	finder?: ReactNode;
 	/** The rest of the rail: the PR spot and the newsletter box, each already gated by its flag. */
 	rail?: ReactNode[];
-	/** FEATURE_COMPARISON: the commission note above everything (REQ-CMP-010). */
-	disclosure?: boolean;
 	/** FEATURE_ADS: the banner under the note (ADR-0024). */
 	banner?: boolean;
 };
@@ -115,8 +113,8 @@ function Lead({ lead, picks }: { lead: ArticleSummary; picks: ArticleSummary[] }
 }
 
 /**
- * The home page (ADR-0028, the reference site): the commission note, the
- * banner, the lead with the editors' picks over its photo, then "Artikel
+ * The home page (ADR-0028, the reference site; the commission note removed
+ * 2026-12-03 at the owner's request): the banner, the lead with the editors' picks over its photo, then "Artikel
  * terbaru" and "Populer minggu ini" beside the rail (the loan finder, the PR
  * spot, the newsletter), and "Mengapa Financial Field" last. Cards here trade
  * their frame for a soft shadow.
@@ -126,7 +124,6 @@ export function HomeView({
 	stories,
 	finder = null,
 	rail = [],
-	disclosure = false,
 	banner = false,
 }: HomeViewProps) {
 	const { lead, picks, latest, popular } = stories;
@@ -135,19 +132,6 @@ export function HomeView({
 	return (
 		<Container className={styles.root}>
 			<h1 className="visually-hidden">{heading}</h1>
-
-			{disclosure ? (
-				<p className={`type-meta ${styles.disclosure}`}>
-					Financial Field Indonesia dapat menerima komisi dari mitra. Komisi tidak
-					memengaruhi urutan atau penilaian produk.{' '}
-					<Link
-						href={routes.about('pengungkapan-afiliasi')}
-						className={styles.disclosureLink}
-					>
-						Pengungkapan afiliasi
-					</Link>
-				</p>
-			) : null}
 
 			{banner ? (
 				<div className={styles.banner}>

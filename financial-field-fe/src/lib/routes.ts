@@ -70,24 +70,15 @@ export const routes = {
 	paged: (base: string, page: number) => (page <= 1 ? base : `${base}/halaman/${page}`),
 } as const;
 
-/** Trust pages under /tentang-kami, in footer order (REQ-PAGE-001). */
-export const TRUST_PAGES = [
-	{ slug: 'redaksi', label: 'Redaksi' },
-	{ slug: 'metodologi-perbandingan', label: 'Metodologi Perbandingan' },
-	{ slug: 'kebijakan-editorial', label: 'Kebijakan Editorial' },
-	{ slug: 'pengungkapan-afiliasi', label: 'Pengungkapan Afiliasi' },
-	{ slug: 'koreksi-berita', label: 'Kebijakan Koreksi' },
-	{ slug: 'kebijakan-privasi', label: 'Kebijakan Privasi' },
-	{ slug: 'syarat-penggunaan', label: 'Syarat Penggunaan' },
-] as const;
-
 /**
- * The "Tentang Kami" menu (the owner's order, 2026-11-18): the trust pages a
- * reader looks for first, then contact. The footer keeps the full list.
+ * The footer's "Tentang" column: exactly the client's Menus sheet, column
+ * "Footer" (2026-12-03), in its order. Its second "Kebijakan Editorial" is a
+ * repeat and shows once. The other trust pages (Tentang Kami, Kebijakan
+ * Koreksi, Syarat Penggunaan) stay published, without a footer link.
  */
 export const ABOUT_MENU = [
 	{ label: 'Redaksi', href: routes.about('redaksi') },
-	{ label: 'Metodologi Perbandingan', href: routes.about('metodologi-perbandingan') },
+	{ label: 'Metodologi', href: routes.about('metodologi-perbandingan') },
 	{ label: 'Kebijakan Editorial', href: routes.about('kebijakan-editorial') },
 	{ label: 'Pengungkapan Afiliasi', href: routes.about('pengungkapan-afiliasi') },
 	{ label: 'Kebijakan Privasi', href: routes.about('kebijakan-privasi') },
