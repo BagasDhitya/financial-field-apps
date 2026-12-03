@@ -24,7 +24,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,27 +58,35 @@ jobs:
             PR_BODY=$(jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH")
           fi
 
-          git fetch origin "$BASE_BRANCH" --depth=1 || true
-          if [ -n "$HEAD_BRANCH" ]; then
-            git fetch origin "$HEAD_BRANCH" --depth=1 || true
-          fi
+          # Tanpa --depth=1 supaya history tetap utuh dan merge-base ketemu
+          git fetch origin "$BASE_BRANCH" || true
 
-          DIFF_OUTPUT=$(git diff "origin/$BASE_BRANCH...HEAD" -- \
+          git diff "origin/$BASE_BRANCH...HEAD" -- \
             'financial-field-cms/**' \
             'financial-field-fe/**' \
             'src/**' \
             ':!**/package-lock.json' \
             ':!**/pnpm-lock.yaml' \
-            ':!**/yarn.lock' || true)
+            ':!**/yarn.lock' > /tmp/diff_full.txt || true
 
-          if [ -z "$DIFF_OUTPUT" ]; then
+          # Log diagnostik supaya diff kosong tidak terjadi diam-diam
+          echo "Base branch : $BASE_BRANCH"
+          echo "Diff bytes  : $(wc -c < /tmp/diff_full.txt)"
+          echo "Changed files (semua path):"
+          git diff --name-only "origin/$BASE_BRANCH...HEAD" | head -30 || true
+
+          if [ ! -s /tmp/diff_full.txt ]; then
             echo "has_diff=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          MAX_CHARS=45000
-          if [ "${#DIFF_OUTPUT}" -gt "$MAX_CHARS" ]; then
-            DIFF_OUTPUT="${DIFF_OUTPUT:0:$MAX_CHARS}"$'\n\n[Diff truncated due to size limit]'
+          # Truncate per byte (bukan per karakter) dan simpan lewat file
+          MAX_BYTES=45000
+          if [ "$(wc -c < /tmp/diff_full.txt)" -gt "$MAX_BYTES" ]; then
+            head -c "$MAX_BYTES" /tmp/diff_full.txt > /tmp/diff.txt
+            printf '\n\n[Diff truncated due to size limit]\n' >> /tmp/diff.txt
+          else
+            cp /tmp/diff_full.txt /tmp/diff.txt
           fi
 
           jq -n \
@@ -87,15 +95,13 @@ jobs:
             --arg head "$HEAD_BRANCH" \
             --arg title "$PR_TITLE" \
             --arg body "$PR_BODY" \
-            --arg diff "$DIFF_OUTPUT" \
             '{
               pr_number: ($pr_num | tonumber),
               base_branch: $base,
               head_branch: $head,
               title: $title,
-              body: $body,
-              diff: $diff
-            }' > /tmp/pr_payload.json
+              body: $body
+            }' > /tmp/pr_meta.json
 
           echo "has_diff=true" >> "$GITHUB_OUTPUT"
           echo "pr_number=$PR_NUM" >> "$GITHUB_OUTPUT"
@@ -111,12 +117,13 @@ jobs:
 
           BASE_URL="${REQUESTY_BASE_URL:-https://router.requesty.ai/v1}"
 
+          # Model reasoning (paling lambat) sengaja ditaruh paling akhir
           MODELS=(
-            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
             "novita/ling-3.1-flash"
             "nvidia/nemotron-3.5-lightning-30b-a3b"
-            "nvidia/nemotron-3-ultra-550b-a55b"
             "google/gemma-4-31b-it"
+            "nvidia/nemotron-3-ultra-550b-a55b"
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
           )
 
           SYSTEM_PROMPT=$(cat <<'EOF'
@@ -145,51 +152,67 @@ jobs:
           EOF
           )
 
-          PR_TITLE=$(jq -r '.title' /tmp/pr_payload.json)
-          HEAD_BRANCH=$(jq -r '.head_branch' /tmp/pr_payload.json)
-          BASE_BRANCH=$(jq -r '.base_branch' /tmp/pr_payload.json)
-          PR_BODY=$(jq -r '.body' /tmp/pr_payload.json)
-          PR_DIFF=$(jq -r '.diff' /tmp/pr_payload.json)
+          PR_TITLE=$(jq -r '.title' /tmp/pr_meta.json)
+          HEAD_BRANCH=$(jq -r '.head_branch' /tmp/pr_meta.json)
+          BASE_BRANCH=$(jq -r '.base_branch' /tmp/pr_meta.json)
+          PR_BODY=$(jq -r '.body' /tmp/pr_meta.json)
 
-          USER_PROMPT=$(printf 'Judul PR: %s\nBranch: %s -> %s\nDeskripsi PR:\n%s\n\nGit Diff:\n```diff\n%s\n```' \
-            "$PR_TITLE" "$HEAD_BRANCH" "$BASE_BRANCH" "$PR_BODY" "$PR_DIFF")
+          # User prompt disimpan ke file supaya tidak kena batas ukuran argumen
+          {
+            printf 'Judul PR: %s\nBranch: %s -> %s\nDeskripsi PR:\n%s\n\nGit Diff:\n```diff\n' \
+              "$PR_TITLE" "$HEAD_BRANCH" "$BASE_BRANCH" "$PR_BODY"
+            cat /tmp/diff.txt
+            printf '\n```\n'
+          } > /tmp/user_prompt.txt
 
           REVIEW_TEXT=""
           USED_MODEL=""
 
           for MODEL in "${MODELS[@]}"; do
-            echo "Attempting review with model: $MODEL"
-            REQ_BODY=$(jq -n \
-              --arg model "$MODEL" \
-              --arg sys "$SYSTEM_PROMPT" \
-              --arg usr "$USER_PROMPT" \
-              '{
-                model: $model,
-                temperature: 0.2,
-                messages: [
-                  { role: "system", content: $sys },
-                  { role: "user", content: $usr }
-                ]
-              }')
+            for ATTEMPT in 1 2 3; do
+              echo "Attempting review with model: $MODEL (attempt $ATTEMPT)"
+              jq -n \
+                --arg model "$MODEL" \
+                --arg sys "$SYSTEM_PROMPT" \
+                --rawfile usr /tmp/user_prompt.txt \
+                '{
+                  model: $model,
+                  temperature: 0.2,
+                  messages: [
+                    { role: "system", content: $sys },
+                    { role: "user", content: $usr }
+                  ]
+                }' > /tmp/req_body.json
 
-            HTTP_CODE=$(curl -sS -o /tmp/requesty_resp.json -w "%{http_code}" \
-              -X POST "${BASE_URL%/}/chat/completions" \
-              -H "Authorization: Bearer ${REQUESTY_API_KEY}" \
-              -H "Content-Type: application/json" \
-              -d "$REQ_BODY" || true)
+              rm -f /tmp/requesty_resp.json
+              HTTP_CODE=$(curl -sS --connect-timeout 10 --max-time 90 \
+                -o /tmp/requesty_resp.json -w "%{http_code}" \
+                -X POST "${BASE_URL%/}/chat/completions" \
+                -H "Authorization: Bearer ${REQUESTY_API_KEY}" \
+                -H "Content-Type: application/json" \
+                --data @/tmp/req_body.json || true)
 
-            if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
-              CONTENT=$(jq -r '.choices[0].message.content // empty' /tmp/requesty_resp.json)
-              if [ -n "$CONTENT" ]; then
-                REVIEW_TEXT="$CONTENT"
-                USED_MODEL="$MODEL"
-                echo "Success with model: $MODEL"
+              if [ "$HTTP_CODE" -ge 200 ] 2>/dev/null && [ "$HTTP_CODE" -lt 300 ]; then
+                CONTENT=$(jq -r '.choices[0].message.content // empty' /tmp/requesty_resp.json)
+                if [ -n "$CONTENT" ]; then
+                  REVIEW_TEXT="$CONTENT"
+                  USED_MODEL="$MODEL"
+                  echo "Success with model: $MODEL"
+                  break 2
+                fi
+              fi
+
+              ERR_MSG=$(jq -r '.error.message // .message // "Unknown error"' /tmp/requesty_resp.json 2>/dev/null || echo "Request failed")
+              echo "Model $MODEL failed (HTTP ${HTTP_CODE:-000}): $ERR_MSG"
+
+              # Retry dengan jeda hanya untuk rate limit (429)
+              if [ "$HTTP_CODE" = "429" ] && [ "$ATTEMPT" -lt 3 ]; then
+                echo "Rate limited, waiting 30s before retry..."
+                sleep 30
+              else
                 break
               fi
-            fi
-
-            ERR_MSG=$(jq -r '.error.message // .message // "Unknown error"' /tmp/requesty_resp.json 2>/dev/null || echo "Request failed")
-            echo "Model $MODEL failed (HTTP $HTTP_CODE): $ERR_MSG"
+            done
           done
 
           if [ -z "$REVIEW_TEXT" ]; then
@@ -226,11 +249,12 @@ jobs:
           EOF
           )
 
-          EXISTING_COMMENT_ID=$(gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" \
+          EXISTING_COMMENT_ID=$(gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/comments" \
             --jq ".[] | select(.body | startswith(\"${MARKER}\")) | .id" | head -n 1 || true)
 
           if [ -n "$EXISTING_COMMENT_ID" ]; then
-            gh api "repos/${REPO}/issues/${PR_NUMBER}/comments/${EXISTING_COMMENT_ID}" \
+            # Endpoint edit komentar TIDAK memakai nomor PR
+            gh api "repos/${REPO}/issues/comments/${EXISTING_COMMENT_ID}" \
               -X PATCH \
               -f body="$FINAL_COMMENT" > /dev/null
             echo "Updated existing review comment #$EXISTING_COMMENT_ID"
