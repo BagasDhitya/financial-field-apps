@@ -29,7 +29,11 @@ test('GA4 waits for consent and counts page views once', async ({ page }) => {
 		);
 	expect(await pageViews()).toBe(1);
 
-	await page.getByRole('link', { name: 'Terbaru', exact: true }).first().click();
+	// The header's Berita link goes to /terbaru (the footer has no topic links since 2026-12-03).
+	await page
+		.getByRole('navigation', { name: 'Utama' })
+		.getByRole('link', { name: 'Berita', exact: true })
+		.click();
 	await expect(page).toHaveURL(/\/terbaru$/);
 	await expect.poll(pageViews).toBe(2);
 });

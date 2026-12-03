@@ -25,7 +25,7 @@
 
 @media (min-width: 1024px) {
 	.grid {
-		grid-template-columns: 1.618fr repeat(3, minmax(0, 1fr));
+		grid-template-columns: var(--split-golden);
 	}
 }
 

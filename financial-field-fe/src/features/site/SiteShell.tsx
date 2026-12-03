@@ -6,8 +6,7 @@ import { JsonLd } from '@/components/JsonLd/JsonLd';
 import { SiteFooter } from '@/components/SiteFooter/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import { getCategoryTree } from '@/lib/content/categories';
-import { getComparisonSections } from '@/lib/content/comparison';
-import { comparisonFooterLinks, getSiteMenu } from '@/lib/content/menu';
+import { getSiteMenu } from '@/lib/content/menu';
 import { trustPagesEnabled } from '@/lib/content/pages';
 import { getSiteSettings } from '@/lib/content/site';
 import { env } from '@/lib/env';
@@ -30,7 +29,7 @@ export type SiteShellProps = { children: ReactNode };
  */
 export async function SiteShell({ children }: SiteShellProps) {
 	const [categories, settings] = await Promise.all([getCategoryTree(), getSiteSettings()]);
-	const [menu, sections] = await Promise.all([getSiteMenu(categories), getComparisonSections()]);
+	const menu = await getSiteMenu(categories);
 	const analyticsEnabled = isAnalyticsEnabled();
 
 	const organizationGraph = buildGraph([
@@ -61,8 +60,6 @@ export async function SiteShell({ children }: SiteShellProps) {
 				{children}
 			</main>
 			<SiteFooter
-				categories={categories}
-				comparisonLinks={comparisonFooterLinks(sections)}
 				settings={settings}
 				showConsentSettings={analyticsEnabled}
 				year={new Date().getFullYear()}

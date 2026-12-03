@@ -191,22 +191,3 @@ export async function getSiteMenu(tree?: CategoryNode[]): Promise<SiteMenu> {
 		latest,
 	});
 }
-
-/** The footer's tool links (REQ-CMP-014): every comparison section, providers, the calculator. */
-export function comparisonFooterLinks(sections: ProductSection[]): MenuLink[] {
-	const leaves = sections.filter((section) => section.children.length === 0);
-	if (leaves.length === 0) {
-		return [];
-	}
-	return [
-		...leaves.map((section) => ({
-			label: `Bandingkan ${section.name}`,
-			href: routes.comparisonSection(section.slug),
-		})),
-		{ label: 'Penyedia', href: routes.providers() },
-		...CALCULATORS.map((calculator) => ({
-			label: `Kalkulator ${calculator.label}`,
-			href: calculator.href,
-		})),
-	];
-}

@@ -289,10 +289,13 @@ test('no search in the header or the mobile menu; /cari still works (client requ
 	await expect(page.getByRole('main').getByRole('searchbox')).toBeVisible();
 });
 
-test("the footer's Tentang column is the Menus sheet's Footer list", async ({ page }) => {
+test("the footer holds only the Menus sheet's Footer list (owner, 2026-12-03)", async ({
+	page,
+}) => {
 	await page.goto('/');
-	const tentang = page.getByRole('navigation', { name: 'Footer' });
-	await expect(tentang.getByRole('link')).toHaveText([
+	const footer = page.getByRole('contentinfo');
+	// The wordmark links home; every other footer link is the sheet's list.
+	await expect(footer.getByRole('navigation').getByRole('link')).toHaveText([
 		'Redaksi',
 		'Metodologi',
 		'Kebijakan Editorial',
@@ -300,17 +303,12 @@ test("the footer's Tentang column is the Menus sheet's Footer list", async ({ pa
 		'Kebijakan Privasi',
 		'Hubungi Kami',
 	]);
-	await expect(tentang.getByRole('link', { name: 'Metodologi' })).toHaveAttribute(
+	await expect(footer.getByRole('link')).toHaveCount(7);
+	await expect(footer.getByRole('link', { name: 'Metodologi' })).toHaveAttribute(
 		'href',
 		'/tentang-kami/metodologi-perbandingan',
 	);
-	// The other columns stay.
-	await expect(page.getByRole('navigation', { name: 'Topik' }).getByRole('link')).not.toHaveCount(
-		0,
-	);
-	await expect(
-		page.getByRole('navigation', { name: 'Alat dan referensi' }).getByRole('link'),
-	).not.toHaveCount(0);
+	await expect(footer.getByRole('navigation')).toHaveCount(1);
 });
 
 test('skip link moves focus to the content (REQ-A11Y-002)', async ({ page }) => {

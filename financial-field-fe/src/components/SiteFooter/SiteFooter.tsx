@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import { ABOUT_MENU, routes } from '@/lib/routes';
-import type { CategoryNode, MenuLink, SiteSettings } from '@/types';
+import { ABOUT_MENU } from '@/lib/routes';
+import type { SiteSettings } from '@/types';
 
 import { ConsentSettingsButton } from '../ConsentBanner/ConsentBanner';
 import { Container } from '../Container/Container';
@@ -10,25 +10,18 @@ import { Wordmark } from '../Wordmark/Wordmark';
 import styles from './SiteFooter.module.css';
 
 export type SiteFooterProps = {
-	categories: CategoryNode[];
-	/** Comparison sections, Penyedia and the calculator (REQ-CMP-014); empty while comparison is off. */
-	comparisonLinks: MenuLink[];
 	settings: SiteSettings;
 	showConsentSettings: boolean;
 	year: number;
 };
 
 /**
- * FF navy footer: topics, tools, and the Menus sheet's "Footer" links under
- * Tentang (REQ-NAV-005, REQ-SEO-025, REQ-CMP-014).
+ * FF navy footer: the wordmark and tagline, then only the client's Menus
+ * sheet column "Footer" (owner, 2026-12-03: "the footer only has those
+ * options"), and the copyright line. Topics, tools and social links are not
+ * in the footer (REQ-NAV-005).
  */
-export function SiteFooter({
-	categories,
-	comparisonLinks,
-	settings,
-	showConsentSettings,
-	year,
-}: SiteFooterProps) {
+export function SiteFooter({ settings, showConsentSettings, year }: SiteFooterProps) {
 	return (
 		<footer className={styles.root}>
 			<Container className={styles.grid}>
@@ -36,38 +29,6 @@ export function SiteFooter({
 					<Wordmark variant="stacked" tone="paper" />
 					<p className={styles.tagline}>{settings.tagline}</p>
 				</div>
-				<nav aria-label="Topik" className={styles.column}>
-					<p className={`type-label ${styles.heading}`}>Topik</p>
-					<ul className={styles.list}>
-						{categories.map((category) => (
-							<li key={category.id}>
-								<Link href={routes.category(category)}>{category.name}</Link>
-							</li>
-						))}
-						<li>
-							<Link href={routes.latest()}>Terbaru</Link>
-						</li>
-						<li>
-							<Link href={routes.interviews()}>Wawancara</Link>
-						</li>
-						<li>
-							<Link href={routes.videos()}>Video</Link>
-						</li>
-					</ul>
-				</nav>
-				<nav aria-label="Alat dan referensi" className={styles.column}>
-					<p className={`type-label ${styles.heading}`}>Alat</p>
-					<ul className={styles.list}>
-						{comparisonLinks.map((link) => (
-							<li key={link.href}>
-								<Link href={link.href}>{link.label}</Link>
-							</li>
-						))}
-						<li>
-							<Link href={routes.glossary()}>Kamus Keuangan</Link>
-						</li>
-					</ul>
-				</nav>
 				<nav aria-label="Footer" className={styles.column}>
 					<p className={`type-label ${styles.heading}`}>Tentang</p>
 					<ul className={styles.list}>
@@ -78,20 +39,6 @@ export function SiteFooter({
 						))}
 					</ul>
 				</nav>
-				{settings.socialLinks.length > 0 ? (
-					<div className={styles.column}>
-						<p className={`type-label ${styles.heading}`}>Ikuti kami</p>
-						<ul className={styles.list}>
-							{settings.socialLinks.map((link) => (
-								<li key={link.url}>
-									<a href={link.url} rel="noopener me">
-										{link.platform}
-									</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				) : null}
 			</Container>
 			<Container className={styles.bottom}>
 				<p>© {year} Financial Field Indonesia</p>
