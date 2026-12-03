@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { routes, TRUST_PAGES } from '@/lib/routes';
+import { ABOUT_MENU, routes } from '@/lib/routes';
 import type { CategoryNode, MenuLink, SiteSettings } from '@/types';
 
 import { ConsentSettingsButton } from '../ConsentBanner/ConsentBanner';
@@ -18,7 +18,10 @@ export type SiteFooterProps = {
 	year: number;
 };
 
-/** FF navy footer: topics, tools, trust pages, contact (REQ-NAV-005, REQ-SEO-025, REQ-CMP-014). */
+/**
+ * FF navy footer: topics, tools, and the Menus sheet's "Footer" links under
+ * Tentang (REQ-NAV-005, REQ-SEO-025, REQ-CMP-014).
+ */
 export function SiteFooter({
 	categories,
 	comparisonLinks,
@@ -68,17 +71,11 @@ export function SiteFooter({
 				<nav aria-label="Footer" className={styles.column}>
 					<p className={`type-label ${styles.heading}`}>Tentang</p>
 					<ul className={styles.list}>
-						<li>
-							<Link href={routes.about()}>Tentang Kami</Link>
-						</li>
-						{TRUST_PAGES.map((page) => (
-							<li key={page.slug}>
-								<Link href={routes.about(page.slug)}>{page.label}</Link>
+						{ABOUT_MENU.map((link) => (
+							<li key={link.href}>
+								<Link href={link.href}>{link.label}</Link>
 							</li>
 						))}
-						<li>
-							<Link href={routes.contact()}>Hubungi Kami</Link>
-						</li>
 					</ul>
 				</nav>
 				{settings.socialLinks.length > 0 ? (

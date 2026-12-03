@@ -11,18 +11,6 @@
 	padding-bottom: var(--space-5);
 }
 
-.disclosure {
-	margin: 0;
-	padding-bottom: var(--space-2);
-	border-bottom: var(--stroke-rule) solid var(--ink-12);
-}
-
-.disclosureLink {
-	color: var(--color-ff-blue);
-	font-weight: 600;
-	text-decoration: underline;
-}
-
 .banner {
 	display: flex;
 	justify-content: center;

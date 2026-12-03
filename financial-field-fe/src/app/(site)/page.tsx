@@ -4,11 +4,7 @@ import { LoanFinder } from '@/components/LoanFinder/LoanFinder';
 import { NewsletterSignup } from '@/components/NewsletterSignup/NewsletterSignup';
 import { PrSpot } from '@/components/PrSpot/PrSpot';
 import { getLatestArticles, getPrArticles } from '@/lib/content/articles';
-import {
-	getComparisonSection,
-	getProductsInSection,
-	isComparisonEnabled,
-} from '@/lib/content/comparison';
+import { getComparisonSection, getProductsInSection } from '@/lib/content/comparison';
 import { getSiteNavigation } from '@/lib/content/navigation';
 import { getSiteSettings } from '@/lib/content/site';
 import { features } from '@/lib/features';
@@ -70,7 +66,6 @@ export default async function Home() {
 				) : null
 			}
 			rail={rail}
-			disclosure={isComparisonEnabled()}
 			banner={features.ads}
 		/>
 	);
