@@ -506,9 +506,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    featured_image: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
+    featured_image: Schema.Attribute.Media<'images'>;
     interview_dialogues: Schema.Attribute.Component<
       'article.chat-bubble',
       true
