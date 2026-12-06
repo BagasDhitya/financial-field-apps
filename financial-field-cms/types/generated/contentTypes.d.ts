@@ -506,9 +506,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    featured_image: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
+    featured_image: Schema.Attribute.Media<'images'>;
     interview_dialogues: Schema.Attribute.Component<
       'article.chat-bubble',
       true
@@ -525,6 +523,11 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'api::category.category'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    review_notes: Schema.Attribute.Text;
+    review_status: Schema.Attribute.Enumeration<
+      ['draft', 'in_review', 'approved', 'rejected']
+    > &
+      Schema.Attribute.DefaultTo<'draft'>;
     reviewer: Schema.Attribute.Relation<
       'manyToOne',
       'api::writer-profile.writer-profile'
@@ -790,16 +793,12 @@ export interface ApiWriterProfileWriterProfile
     singularName: 'writer-profile';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
-    admin_user: Schema.Attribute.Relation<
-      'oneToOne',
-      'plugin::users-permissions.user'
-    >;
     article: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
     articles: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
-    avatar: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    avatar: Schema.Attribute.Media<'images'>;
     bio: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -817,6 +816,10 @@ export interface ApiWriterProfileWriterProfile
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
   };
 }
 
