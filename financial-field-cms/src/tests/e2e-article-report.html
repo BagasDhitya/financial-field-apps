@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Pengujian E2E API CMS — Alur Editorial Artikel</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --pass-bg: #dcfce7;
+      --pass-text: #166534;
+      --fail-bg: #fee2e2;
+      --fail-text: #991b1b;
+      --accent: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .meta {
+      margin-top: 12px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta strong { color: var(--text); }
+    .status-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .status-ok { background: var(--pass-bg); color: var(--pass-text); }
+    .status-err { background: var(--fail-bg); color: var(--fail-text); }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .exec-summary {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .module-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .module-title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .module-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: left;
+      background: #f1f5f9;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { width: 42px; color: var(--muted); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-text); }
+    .detail { color: var(--muted); font-size: 13px; }
+    .error-box {
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Laporan Pengujian End-to-End (E2E) API CMS</h1>
+        <p>Validasi Hak Akses Role (Writer &amp; CFP), Proteksi Kepemilikan Artikel, dan Alur Publikasi</p>
+        <div class="meta">
+          <span><strong>Server Target:</strong> http://localhost:1337</span>
+          <span><strong>Waktu Eksekusi:</strong> Minggu, 06 Desember 2026 pukul 11.18.53</span>
+          <span><strong>Durasi:</strong> 10470 ms</span>
+        </div>
+      </div>
+      <div class="status-pill status-ok">
+        SELURUH PENGUJIAN LULUS
+      </div>
+    </div>
+
+    
+
+    <div class="grid-kpi">
+      <div class="kpi">
+        <div class="kpi-label">Total Skenario</div>
+        <div class="kpi-value">29</div>
+        <div class="kpi-sub">Titik pengujian otomatis</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Lulus (Passed)</div>
+        <div class="kpi-value" style="color: var(--pass-text);">29</div>
+        <div class="kpi-sub">Berjalan sesuai aturan bisnis</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gagal (Failed)</div>
+        <div class="kpi-value" style="color: var(--text);">0</div>
+        <div class="kpi-sub">Memerlukan perbaikan jika &gt; 0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Tingkat Keberhasilan</div>
+        <div class="kpi-value">100%</div>
+        <div class="kpi-sub">Kesiapan rilis alur editorial</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ringkasan Eksekutif untuk Project Manager</h2>
+      <p class="exec-summary">
+        Pengujian otomatis dilakukan untuk memastikan alur kerja editorial artikel di Strapi CMS berjalan aman sesuai pembagian peran:
+        <strong>Writer</strong> hanya dapat membuat dan mengelola draf miliknya sendiri tanpa bisa memalsukan penulis atau menerbitkan artikel secara langsung,
+        sementara <strong>CFP (Reviewer)</strong> memiliki wewenang penuh untuk meninjau, menolak dengan catatan revisi, menyetujui, dan memublikasikan artikel ke API publik.
+        Hasil eksekusi terakhir menunjukkan <strong>29 dari 29 skenario (100%)</strong> lulus verifikasi.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Ringkasan per Tahapan Pengujian</h2>
+      <div class="module-grid">
+        
+        <div class="module-item">
+          <div>
+            <div class="module-title">Autentikasi &amp; Login</div>
+            <div class="module-sub">1 dari 1 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Pembuatan Artikel &amp; Proteksi Spoofing</div>
+            <div class="module-sub">4 dari 4 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Isolasi Daftar Artikel (My Articles)</div>
+            <div class="module-sub">3 dari 3 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Proteksi Kepemilikan Antar-Writer</div>
+            <div class="module-sub">3 dari 3 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Pengajuan Review (Submit) &amp; Kunci Edit</div>
+            <div class="module-sub">3 dari 3 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Pembatasan Wewenang Review &amp; Publish bagi Writer</div>
+            <div class="module-sub">2 dari 2 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Proses Review &amp; Penolakan oleh CFP</div>
+            <div class="module-sub">5 dari 5 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Revisi &amp; Pengajuan Ulang oleh Writer</div>
+            <div class="module-sub">3 dari 3 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Persetujuan (Approve) &amp; Publikasi</div>
+            <div class="module-sub">3 dari 3 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Proteksi Artikel Setelah Terbit</div>
+            <div class="module-sub">2 dari 2 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rincian Hasil Pengujian</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Tahapan</th>
+              <th>Skenario Pengujian</th>
+              <th>Endpoint</th>
+              <th>Status</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td class="num">1</td>
+        <td><span class="tag">Autentikasi &amp; Login</span></td>
+        <td class="case-name">Ketiga akun (Writer A, Writer B, CFP) berhasil login</td>
+        <td class="mono">POST /api/auth/local</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Token JWT diterima untuk semua akun uji</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
+        <td class="case-name">Pemalsuan author &amp; status pada payload diabaikan server</td>
+        <td class="mono">POST /api/articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
+        <td class="case-name">Status artikel spoof tetap dipaksa menjadi draft</td>
+        <td class="mono">POST /api/articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">review_status aktual: draft</td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
+        <td class="case-name">Writer A berhasil membuat artikel baru</td>
+        <td class="mono">POST /api/articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
+        <td class="case-name">Status awal artikel baru otomatis draft</td>
+        <td class="mono">POST /api/articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">review_status aktual: draft</td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td><span class="tag">Isolasi Daftar Artikel (My Articles)</span></td>
+        <td class="case-name">Artikel muncul di daftar my-articles milik Writer A</td>
+        <td class="mono">GET /api/my-articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Artikel ditemukan pada daftar milik pembuat</td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td><span class="tag">Isolasi Daftar Artikel (My Articles)</span></td>
+        <td class="case-name">Artikel hasil spoof tetap tercatat milik Writer A</td>
+        <td class="mono">GET /api/my-articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Kepemilikan tetap terikat ke akun pembuat</td>
+      </tr>
+      <tr>
+        <td class="num">8</td>
+        <td><span class="tag">Isolasi Daftar Artikel (My Articles)</span></td>
+        <td class="case-name">Artikel Writer A tidak muncul di my-articles Writer B</td>
+        <td class="mono">GET /api/my-articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Isolasi daftar artikel antar-penulis terjaga</td>
+      </tr>
+      <tr>
+        <td class="num">9</td>
+        <td><span class="tag">Proteksi Kepemilikan Antar-Writer</span></td>
+        <td class="case-name">Writer B ditolak saat mengubah artikel Writer A</td>
+        <td class="mono">PUT /api/articles/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">10</td>
+        <td><span class="tag">Proteksi Kepemilikan Antar-Writer</span></td>
+        <td class="case-name">Writer B ditolak saat mengirim (submit) artikel Writer A</td>
+        <td class="mono">POST /api/articles/:id/submit</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">11</td>
+        <td><span class="tag">Proteksi Kepemilikan Antar-Writer</span></td>
+        <td class="case-name">Writer B ditolak saat menghapus artikel Writer A</td>
+        <td class="mono">DELETE /api/articles/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">12</td>
+        <td><span class="tag">Pengajuan Review (Submit) &amp; Kunci Edit</span></td>
+        <td class="case-name">Writer A berhasil mengajukan artikel untuk direview</td>
+        <td class="mono">POST /api/articles/:id/submit</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">13</td>
+        <td><span class="tag">Pengajuan Review (Submit) &amp; Kunci Edit</span></td>
+        <td class="case-name">Status artikel berubah menjadi in_review</td>
+        <td class="mono">POST /api/articles/:id/submit</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">review_status aktual: in_review</td>
+      </tr>
+      <tr>
+        <td class="num">14</td>
+        <td><span class="tag">Pengajuan Review (Submit) &amp; Kunci Edit</span></td>
+        <td class="case-name">Writer A ditolak mengedit artikel saat berstatus in_review</td>
+        <td class="mono">PUT /api/articles/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">15</td>
+        <td><span class="tag">Pembatasan Wewenang Review &amp; Publish bagi Writer</span></td>
+        <td class="case-name">Writer A ditolak memublikasikan artikel secara mandiri</td>
+        <td class="mono">POST /api/articles/:id/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">16</td>
+        <td><span class="tag">Pembatasan Wewenang Review &amp; Publish bagi Writer</span></td>
+        <td class="case-name">Writer A ditolak menyetujui (review) artikelnya sendiri</td>
+        <td class="mono">POST /api/articles/:id/review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">17</td>
+        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
+        <td class="case-name">Publish ditolak jika artikel belum berstatus approved</td>
+        <td class="mono">POST /api/articles/:id/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">18</td>
+        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
+        <td class="case-name">CFP berhasil menolak (reject) artikel dengan catatan revisi</td>
+        <td class="mono">POST /api/articles/:id/review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">19</td>
+        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
+        <td class="case-name">Status artikel berubah menjadi rejected</td>
+        <td class="mono">POST /api/articles/:id/review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">review_status aktual: rejected</td>
+      </tr>
+      <tr>
+        <td class="num">20</td>
+        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
+        <td class="case-name">Catatan revisi (review_notes) tersimpan</td>
+        <td class="mono">POST /api/articles/:id/review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">review_notes: Revise lead text</td>
+      </tr>
+      <tr>
+        <td class="num">21</td>
+        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
+        <td class="case-name">Profil reviewer (CFP) otomatis tercatat pada artikel</td>
+        <td class="mono">POST /api/articles/:id/review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Relasi reviewer terisi</td>
+      </tr>
+      <tr>
+        <td class="num">22</td>
+        <td><span class="tag">Revisi &amp; Pengajuan Ulang oleh Writer</span></td>
+        <td class="case-name">Writer A dapat mengedit kembali artikel yang berstatus rejected</td>
+        <td class="mono">PUT /api/articles/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">23</td>
+        <td><span class="tag">Revisi &amp; Pengajuan Ulang oleh Writer</span></td>
+        <td class="case-name">Writer A berhasil mengajukan ulang artikel hasil revisi</td>
+        <td class="mono">POST /api/articles/:id/submit</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">24</td>
+        <td><span class="tag">Revisi &amp; Pengajuan Ulang oleh Writer</span></td>
+        <td class="case-name">Status artikel kembali menjadi in_review</td>
+        <td class="mono">POST /api/articles/:id/submit</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">review_status aktual: in_review</td>
+      </tr>
+      <tr>
+        <td class="num">25</td>
+        <td><span class="tag">Persetujuan (Approve) &amp; Publikasi</span></td>
+        <td class="case-name">CFP menyetujui (approve) artikel</td>
+        <td class="mono">POST /api/articles/:id/review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">26</td>
+        <td><span class="tag">Persetujuan (Approve) &amp; Publikasi</span></td>
+        <td class="case-name">CFP memublikasikan artikel</td>
+        <td class="mono">POST /api/articles/:id/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">27</td>
+        <td><span class="tag">Persetujuan (Approve) &amp; Publikasi</span></td>
+        <td class="case-name">Artikel terbit dapat diakses melalui API publik tanpa token</td>
+        <td class="mono">GET /api/articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Jumlah artikel ditemukan: 1</td>
+      </tr>
+      <tr>
+        <td class="num">28</td>
+        <td><span class="tag">Proteksi Artikel Setelah Terbit</span></td>
+        <td class="case-name">Writer A ditolak mengedit artikel yang sudah terbit</td>
+        <td class="mono">PUT /api/articles/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">29</td>
+        <td><span class="tag">Proteksi Artikel Setelah Terbit</span></td>
+        <td class="case-name">Writer A ditolak mengubah versi published secara langsung</td>
+        <td class="mono">PUT /api/articles/:id?status=published</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      Laporan ini diperbarui secara otomatis (overwrite) setiap kali skrip <code>e2e-article-flow.mjs</code> dijalankan.
+    </div>
+  </div>
+</body>
+</html>
