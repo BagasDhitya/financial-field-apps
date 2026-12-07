@@ -114,7 +114,11 @@ export async function runArticleFlowTests({
       jwtB = await login(users.B);
       jwtCfp = await login(users.CFP);
       jwtAdmin = await login(users.ADMIN);
-      check("4 user berhasil login", true, "JWT tokens received for all accounts");
+      check(
+        "4 user berhasil login",
+        true,
+        "JWT tokens received for all accounts",
+      );
     }
 
     const slug = `e2e-tips-menabung-${Date.now()}`;
@@ -383,6 +387,62 @@ export async function runArticleFlowTests({
       `ditemukan ${r.json?.data?.length ?? 0}`,
     );
 
+    setSection("Artikel: Riwayat Review Terstruktur");
+    const myRes = await call("GET", "/api/my-articles", jwtA);
+    const targetArticle = myRes.json?.data?.find((a) => a.documentId === id);
+    const history = targetArticle?.review_history;
+    check(
+      "review_history tersimpan sebagai array terstruktur",
+      Array.isArray(history) && history.length >= 7,
+      `Actual entries: ${Array.isArray(history) ? history.length : typeof history}`,
+    );
+    if (Array.isArray(history)) {
+      const actions = history.map((h) => h.action);
+      const expectedSeq = [
+        "submitted",
+        "review_started",
+        "sent_back",
+        "resubmitted",
+        "review_started",
+        "approved",
+        "published",
+      ];
+      check(
+        "Urutan aksi review_history sesuai alur editorial",
+        JSON.stringify(actions.slice(0, expectedSeq.length)) ===
+          JSON.stringify(expectedSeq),
+        `Actual actions: ${actions.join(" -> ")}`,
+      );
+      const sentBackEntry = history.find((h) => h.action === "sent_back");
+      check(
+        "Entri sent_back menyimpan comment, actor_role, dan occurred_at",
+        !!sentBackEntry &&
+          sentBackEntry.comment === "Revisi lead text" &&
+          Boolean(sentBackEntry.actor_role) &&
+          Boolean(sentBackEntry.occurred_at),
+        `comment: ${sentBackEntry?.comment}, role: ${sentBackEntry?.actor_role}`,
+      );
+      const approveEntry = history.find((h) => h.action === "approved");
+      check(
+        "Entri approved menyimpan comment catatan persetujuan",
+        !!approveEntry && approveEntry.comment === "OK terbit",
+        `comment: ${approveEntry?.comment}`,
+      );
+    }
+    const pubCheck = await call(
+      "GET",
+      `/api/articles?filters[slug][$eq]=${slug}`,
+      null,
+    );
+    const pubItem = pubCheck.json?.data?.[0];
+    check(
+      "review_history dan review_notes tidak bocor di API publik",
+      !!pubItem &&
+        pubItem.review_history === undefined &&
+        pubItem.review_notes === undefined,
+      `review_history: ${pubItem?.review_history}, review_notes: ${pubItem?.review_notes}`,
+    );
+
     setSection("Artikel: Setelah Terbit");
     r = await call("PUT", `/api/articles/${id}`, jwtA, {
       data: { title: "Edit setelah terbit" },
@@ -432,6 +492,8 @@ if (isMain) {
     ...summary,
   });
   console.log(`\nHTML report updated: ${reportPath}`);
-  console.log(`Hasil Article Flow: ${summary.passed} lulus, ${summary.failed} gagal`);
+  console.log(
+    `Hasil Article Flow: ${summary.passed} lulus, ${summary.failed} gagal`,
+  );
   process.exit(summary.failed ? 1 : 0);
 }
