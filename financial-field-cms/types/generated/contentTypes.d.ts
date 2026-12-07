@@ -525,7 +525,15 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     review_notes: Schema.Attribute.Text;
     review_status: Schema.Attribute.Enumeration<
-      ['draft', 'in_review', 'approved', 'rejected']
+      [
+        'draft',
+        'pending_review',
+        'in_review',
+        'revision_required',
+        'approved',
+        'scheduled',
+        'published',
+      ]
     > &
       Schema.Attribute.DefaultTo<'draft'>;
     reviewer: Schema.Attribute.Relation<

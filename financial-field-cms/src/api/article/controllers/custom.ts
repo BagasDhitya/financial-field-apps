@@ -1,17 +1,50 @@
-import { factories } from "@strapi/strapi";
+const UID = "api::article.article";
+const PROFILE = "api::writer-profile.writer-profile";
+const docs = () => strapi.documents(UID);
 
-const docs = () => strapi.documents("api::article.article");
-const isStaff = (ctx: any) =>
-  ["cfp", "admin"].includes(ctx.state.user?.role?.type);
+type ReviewStatus =
+  | "draft"
+  | "pending_review"
+  | "in_review"
+  | "revision_required"
+  | "approved"
+  | "scheduled"
+  | "published";
+
+const actorProfile = (ctx: any) =>
+  strapi.documents(PROFILE).findFirst({
+    filters: { user: { id: ctx.state.user.id } },
+  });
+
+// Ubah status hanya jika status sekarang termasuk `from`
+async function transition(
+  ctx: any,
+  from: ReviewStatus[],
+  to: ReviewStatus,
+  extra: Record<string, any> = {},
+) {
+  const article: any = await docs().findOne({
+    documentId: ctx.params.id,
+    status: "draft",
+  });
+  if (!article) return ctx.notFound();
+  if (!from.includes(article.review_status)) {
+    return ctx.badRequest(
+      `Status artikel harus ${from.join(" / ")}, sekarang ${article.review_status}`,
+    );
+  }
+  const data = await docs().update({
+    documentId: ctx.params.id,
+    data: { review_status: to, ...extra } as any,
+    populate: { author: true, reviewer: true },
+  });
+  return { data };
+}
 
 export default {
   async myArticles(ctx: any) {
-    const profile = await strapi
-      .documents("api::writer-profile.writer-profile")
-      .findFirst({ filters: { user: { id: ctx.state.user.id } } });
+    const profile = await actorProfile(ctx);
     if (!profile) return ctx.forbidden();
-
-    // status draft ikut dikembalikan; published ada di baris terpisah
     const data = await docs().findMany({
       filters: { author: { documentId: profile.documentId } },
       status: "draft",
@@ -20,43 +53,54 @@ export default {
     return { data };
   },
 
-  async submit(ctx: any) {
-    const data = await docs().update({
-      documentId: ctx.params.id,
-      data: { review_status: "in_review" },
-    });
-    return { data };
+  // Submit dan resubmit
+  submit(ctx: any) {
+    return transition(ctx, ["draft", "revision_required"], "pending_review");
   },
 
-  async review(ctx: any) {
-    if (!isStaff(ctx)) return ctx.forbidden();
-    const { decision, notes } = ctx.request.body;
-    if (!["approved", "rejected"].includes(decision)) return ctx.badRequest();
-
-    const reviewer = await strapi
-      .documents("api::writer-profile.writer-profile")
-      .findFirst({ filters: { user: { id: ctx.state.user.id } } });
-    if (!reviewer) return ctx.badRequest("Reviewer has no writer profile");
-
-    const data = await docs().update({
-      documentId: ctx.params.id,
-      data: {
-        review_status: decision,
-        review_notes: notes,
-        reviewer: reviewer.documentId,
-      },
-      populate: { author: true, reviewer: true },
+  async startReview(ctx: any) {
+    const profile = await actorProfile(ctx);
+    if (!profile) return ctx.badRequest("Reviewer belum punya writer profile");
+    return transition(ctx, ["pending_review"], "in_review", {
+      reviewer: profile.documentId,
     });
-    return { data };
+  },
+
+  async approve(ctx: any) {
+    const profile = await actorProfile(ctx);
+    if (!profile) return ctx.badRequest("Reviewer belum punya writer profile");
+    const notes = String(ctx.request.body?.notes ?? "").trim();
+    return transition(ctx, ["in_review"], "approved", {
+      reviewer: profile.documentId,
+      ...(notes ? { review_notes: notes } : {}),
+    });
+  },
+
+  async sendBack(ctx: any) {
+    const feedback = String(ctx.request.body?.feedback ?? "").trim();
+    if (!feedback) return ctx.badRequest("feedback wajib diisi");
+    const profile = await actorProfile(ctx);
+    if (!profile) return ctx.badRequest("Reviewer belum punya writer profile");
+    return transition(ctx, ["in_review"], "revision_required", {
+      reviewer: profile.documentId,
+      review_notes: feedback,
+    });
   },
 
   async publish(ctx: any) {
-    if (!isStaff(ctx)) return ctx.forbidden();
-    const article = await docs().findOne({ documentId: ctx.params.id });
-    if (article?.review_status !== "approved") {
+    const article: any = await docs().findOne({
+      documentId: ctx.params.id,
+      status: "draft",
+    });
+    if (!article) return ctx.notFound();
+    if (article.review_status !== "approved") {
       return ctx.badRequest("Artikel belum approved");
     }
+    await docs().update({
+      documentId: ctx.params.id,
+      data: { review_status: "published" } as any,
+    });
     await docs().publish({ documentId: ctx.params.id });
-    return { data: { documentId: ctx.params.id, published: true } };
+    return { data: { documentId: ctx.params.id, review_status: "published" } };
   },
 };

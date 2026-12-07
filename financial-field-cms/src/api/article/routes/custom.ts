@@ -1,17 +1,47 @@
+const only = (...roles: string[]) => [
+  { name: "api::article.has-role", config: { roles } },
+];
+const owns = (...statuses: string[]) => [
+  { name: "api::article.writer-owns-article", config: { statuses } },
+];
+
 export default {
   routes: [
-    { method: "GET", path: "/my-articles", handler: "custom.myArticles" },
+    {
+      method: "GET",
+      path: "/my-articles",
+      handler: "custom.myArticles",
+      config: { policies: only("writer") },
+    },
     {
       method: "POST",
       path: "/articles/:id/submit",
       handler: "custom.submit",
-      config: { policies: ["api::article.writer-owns-article"] },
+      config: { policies: owns("draft", "revision_required") },
     },
-    { method: "POST", path: "/articles/:id/review", handler: "custom.review" },
+    {
+      method: "POST",
+      path: "/articles/:id/start-review",
+      handler: "custom.startReview",
+      config: { policies: only("cfp") },
+    },
+    {
+      method: "POST",
+      path: "/articles/:id/approve",
+      handler: "custom.approve",
+      config: { policies: only("cfp") },
+    },
+    {
+      method: "POST",
+      path: "/articles/:id/send-back",
+      handler: "custom.sendBack",
+      config: { policies: only("cfp") },
+    },
     {
       method: "POST",
       path: "/articles/:id/publish",
       handler: "custom.publish",
+      config: { policies: only("admin") },
     },
   ],
 };
