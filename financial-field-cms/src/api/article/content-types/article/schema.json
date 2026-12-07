@@ -61,10 +61,18 @@
     },
     "review_status": {
       "type": "enumeration",
-      "enum": ["draft", "in_review", "approved", "rejected"],
+      "enum": [
+        "draft",
+        "pending_review",
+        "in_review",
+        "revision_required",
+        "approved",
+        "scheduled",
+        "published"
+      ],
       "default": "draft"
     },
-    "review_notes": { "type": "text" },
+    "review_notes": { "type": "text", "private": true },
     "stocks_mentioned": {
       "type": "relation",
       "relation": "manyToMany",

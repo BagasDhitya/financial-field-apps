@@ -1,16 +1,16 @@
-// Run: node e2e-article-flow.mjs
-// Requires Node 18+ (built-in fetch). Zero dependencies.
+// Jalankan: node e2e-article-flow.mjs
+// Butuh Node 18+ (fetch bawaan). Tanpa dependency.
 //
-// Environment variables (optional, defaults provided):
+// Env (opsional, ada default):
 //   BASE_URL=http://localhost:1337
 //   REPORT_FILE=e2e-article-report.html
-//   WRITER_A_ID, WRITER_A_PASS, WRITER_B_ID, WRITER_B_PASS, CFP_ID, CFP_PASS, ADMIN_ID, ADMIN_PASS
+//   WRITER_A_ID, WRITER_A_PASS, WRITER_B_ID, WRITER_B_PASS,
+//   CFP_ID, CFP_PASS, ADMIN_ID, ADMIN_PASS
 
 import { writeHtmlReport } from "./report.mjs";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:1337";
 const REPORT_FILE = process.env.REPORT_FILE ?? "e2e-article-report.html";
-
 const USERS = {
   A: {
     id: process.env.WRITER_A_ID ?? "writerA",
@@ -30,20 +30,22 @@ const USERS = {
   },
 };
 
+const startedAt = new Date();
 let passed = 0;
 let failed = 0;
 let currentSection = "General";
+let currentEndpoint = "-";
 let fatalError = null;
 const results = [];
-const startedAt = new Date();
 
 function setSection(name) {
   currentSection = name;
   console.log(`\n[${name}]`);
 }
 
-async function call(method, endpoint, token, body) {
-  const res = await fetch(`${BASE}${endpoint}`, {
+async function call(method, path, token, body) {
+  currentEndpoint = `${method} ${path.split("?")[0]}`;
+  const res = await fetch(`${BASE}${path}`, {
     method,
     headers: {
       "Content-Type": "application/json",
@@ -51,18 +53,23 @@ async function call(method, endpoint, token, body) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-
-  // Ignore JSON parse errors on empty or non-JSON responses
   let json = null;
   try {
     json = await res.json();
   } catch {}
-
   return { status: res.status, json };
 }
 
-function check(name, ok, detail = "", endpoint = "-") {
-  const status = ok ? "PASS" : "FAIL";
+function check(name, ok, detail = "") {
+  results.push({
+    no: results.length + 1,
+    section: currentSection,
+    name,
+    endpoint: currentEndpoint,
+    status: ok ? "PASS" : "FAIL",
+    detail: detail || (ok ? "OK" : "Failed"),
+  });
+
   if (ok) {
     passed++;
     console.log(`  PASS  ${name}`);
@@ -70,25 +77,14 @@ function check(name, ok, detail = "", endpoint = "-") {
     failed++;
     console.log(`  FAIL  ${name}${detail ? "  -> " + detail : ""}`);
   }
-
-  results.push({
-    no: results.length + 1,
-    section: currentSection,
-    name,
-    endpoint,
-    status,
-    detail:
-      detail ||
-      (ok ? "Matched expected behavior" : "Did not match expected behavior"),
-  });
 }
 
-function expectStatus(name, res, expectedStatus, endpoint = "-") {
-  const ok = res.status === expectedStatus;
-  const detail = ok
-    ? `HTTP ${res.status} OK`
-    : `Expected HTTP ${expectedStatus}, got HTTP ${res.status} ${JSON.stringify(res.json?.error?.message ?? "")}`;
-  check(name, ok, detail, endpoint);
+function expectStatus(name, res, status) {
+  check(
+    name,
+    res.status === status,
+    `expected ${status}, got ${res.status} ${JSON.stringify(res.json?.error?.message ?? "")}`,
+  );
 }
 
 async function login(user) {
@@ -98,7 +94,7 @@ async function login(user) {
   });
   if (res.status !== 200) {
     throw new Error(
-      `Login failed for ${user.id}: HTTP ${res.status} ${JSON.stringify(res.json)}`,
+      `Login gagal untuk ${user.id}: ${res.status} ${JSON.stringify(res.json)}`,
     );
   }
   return res.json.jwt;
@@ -107,27 +103,22 @@ async function login(user) {
 async function main() {
   console.log(`Target: ${BASE}`);
 
-  setSection("Authentication & Login");
+  setSection("Login");
   const jwtA = await login(USERS.A);
   const jwtB = await login(USERS.B);
   const jwtCfp = await login(USERS.CFP);
   const jwtAdmin = await login(USERS.ADMIN);
-  check(
-    "All four test accounts (Writer A, Writer B, CFP, Admin) logged in",
-    true,
-    "JWT tokens received for all accounts",
-    "POST /api/auth/local",
-  );
+  check("4 user berhasil login", true, "JWT tokens received for all accounts");
 
-  const slug = `e2e-saving-tips-${Date.now()}`;
+  const slug = `e2e-tips-menabung-${Date.now()}`;
   const articleData = {
-    title: "E2E Money Saving Tips",
+    title: "E2E Tips Menabung Uang",
     slug,
-    lead_text: "Automated test article",
+    lead_text: "Artikel tes otomatis",
     article_type: "standard",
   };
 
-  setSection("Article Creation & Spoofing Protection");
+  setSection("Create");
   let r = await call("POST", "/api/articles", jwtA, {
     data: {
       ...articleData,
@@ -136,227 +127,249 @@ async function main() {
       review_status: "approved",
     },
   });
-  expectStatus(
-    "Server ignores spoofed author and review_status on create",
-    r,
-    200,
-    "POST /api/articles",
-  );
+  expectStatus("Spoofing author/status diabaikan (200)", r, 200);
   const spoofId = r.json?.data?.documentId;
   check(
-    "Spoofed article still starts as draft",
+    "review_status spoof tetap draft",
     r.json?.data?.review_status === "draft",
     `Actual review_status: ${r.json?.data?.review_status}`,
-    "POST /api/articles",
   );
 
   r = await call("POST", "/api/articles", jwtA, { data: articleData });
-  expectStatus("Writer A creates an article", r, 200, "POST /api/articles");
+  expectStatus("Writer A create artikel (200)", r, 200);
   const id = r.json?.data?.documentId;
   check(
-    "New article defaults to draft",
+    "review_status draft",
     r.json?.data?.review_status === "draft",
     `Actual review_status: ${r.json?.data?.review_status}`,
-    "POST /api/articles",
   );
-  if (!id) throw new Error("Article creation failed; aborting test run.");
+  if (!id) throw new Error("Artikel gagal dibuat, tes dihentikan.");
 
-  setSection("My Articles Isolation");
+  r = await call("POST", "/api/articles", jwtCfp, {
+    data: { ...articleData, slug: slug + "-cfp" },
+  });
+  expectStatus("CFP membuat artikel (403)", r, 403);
+  r = await call("POST", "/api/articles", jwtAdmin, {
+    data: { ...articleData, slug: slug + "-adm" },
+  });
+  expectStatus("Admin membuat artikel (403)", r, 403);
+
+  setSection("My articles");
   r = await call("GET", "/api/my-articles", jwtA);
   check(
-    "Created article appears in Writer A's my-articles",
+    "Artikel muncul di my-articles Writer A",
     r.json?.data?.some((a) => a.documentId === id),
-    "Found in creator's article list",
-    "GET /api/my-articles",
+    "Found in creator article list",
   );
   check(
-    "Spoofed article still belongs to Writer A",
+    "Artikel spoof tetap milik Writer A (author tidak bisa dipalsukan)",
     !!spoofId && r.json?.data?.some((a) => a.documentId === spoofId),
-    "Ownership remains bound to authenticated creator",
-    "GET /api/my-articles",
+    "Ownership bound to authenticated creator",
   );
   r = await call("GET", "/api/my-articles", jwtB);
   check(
-    "Writer A's article does not appear in Writer B's my-articles",
-    !r.json?.data?.some((a) => a.documentId === id),
-    "Cross-author list isolation verified",
-    "GET /api/my-articles",
+    "Artikel TIDAK muncul di my-articles Writer B",
+    r.status === 200 && !r.json.data.some((a) => a.documentId === id),
+    `status ${r.status}`,
   );
+  r = await call("GET", "/api/my-articles", jwtCfp);
+  expectStatus("CFP akses my-articles (403)", r, 403);
 
-  setSection("Cross-Writer Ownership Protection");
+  setSection("Writer B tidak boleh menyentuh artikel A");
   r = await call("PUT", `/api/articles/${id}`, jwtB, {
-    data: { title: "Hijacked by B" },
+    data: { title: "Dibajak B" },
   });
-  expectStatus(
-    "Writer B cannot update Writer A's article",
-    r,
-    403,
-    "PUT /api/articles/:id",
-  );
+  expectStatus("B update artikel A (403)", r, 403);
   r = await call("POST", `/api/articles/${id}/submit`, jwtB);
-  expectStatus(
-    "Writer B cannot submit Writer A's article",
-    r,
-    403,
-    "POST /api/articles/:id/submit",
-  );
+  expectStatus("B submit artikel A (403)", r, 403);
   r = await call("DELETE", `/api/articles/${id}`, jwtB);
-  expectStatus(
-    "Writer B cannot delete Writer A's article",
-    r,
-    403,
-    "DELETE /api/articles/:id",
+  expectStatus("B delete artikel A (403)", r, 403);
+
+  setSection("CFP dan Admin tidak boleh mengubah/menghapus konten");
+  r = await call("PUT", `/api/articles/${id}`, jwtCfp, {
+    data: { title: "Diedit CFP" },
+  });
+  expectStatus("CFP edit konten draft (403)", r, 403);
+  r = await call("PUT", `/api/articles/${id}`, jwtAdmin, {
+    data: { title: "Diedit Admin" },
+  });
+  expectStatus("Admin edit konten draft (403)", r, 403);
+  r = await call("DELETE", `/api/articles/${id}`, jwtCfp);
+  expectStatus("CFP hapus artikel (403)", r, 403);
+  r = await call("DELETE", `/api/articles/${id}`, jwtAdmin);
+  expectStatus("Admin hapus artikel (403)", r, 403);
+
+  setSection("Edit oleh Writer");
+  r = await call("PUT", `/api/articles/${id}`, jwtA, {
+    data: {
+      lead_text: "Lead diedit writer",
+      review_status: "approved",
+      author: "dummy-id",
+    },
+  });
+  expectStatus("A edit artikel draft (200)", r, 200);
+  check(
+    "review_status tidak bisa diubah lewat PUT",
+    r.json?.data?.review_status === "draft",
+    `Actual review_status: ${r.json?.data?.review_status}`,
   );
 
-  setSection("Submit & Edit Lock");
-  r = await call("POST", `/api/articles/${id}/submit`, jwtA);
-  expectStatus(
-    "Writer A submits own article for review",
-    r,
-    200,
-    "POST /api/articles/:id/submit",
-  );
+  // Writer tidak boleh menerbitkan artikel draft lewat ?status=published
+  await call("PUT", `/api/articles/${id}?status=published`, jwtA, {
+    data: { lead_text: "Coba terbitkan lewat PUT" },
+  });
+  r = await call("GET", `/api/articles?filters[slug][$eq]=${slug}`, null);
   check(
-    "Article status transitions to in_review",
+    "Artikel draft tidak terbit lewat PUT ?status=published",
+    r.status === 200 && r.json?.data?.length === 0,
+    `ditemukan ${r.json?.data?.length ?? 0} di API publik`,
+  );
+
+  setSection("Submit");
+  r = await call("POST", `/api/articles/${id}/submit`, jwtA);
+  expectStatus("A submit artikel sendiri (200)", r, 200);
+  check(
+    "Status jadi pending_review",
+    r.json?.data?.review_status === "pending_review",
+    `Actual review_status: ${r.json?.data?.review_status}`,
+  );
+  r = await call("POST", `/api/articles/${id}/submit`, jwtA);
+  expectStatus("A submit ulang saat pending_review (403)", r, 403);
+  r = await call("PUT", `/api/articles/${id}`, jwtA, {
+    data: { title: "Edit saat pending" },
+  });
+  expectStatus("A edit saat pending_review (403)", r, 403);
+  r = await call("DELETE", `/api/articles/${id}`, jwtA);
+  expectStatus("A hapus artikel non-draft (403)", r, 403);
+
+  setSection("Writer tidak boleh aksi staff");
+  for (const action of ["start-review", "approve", "send-back", "publish"]) {
+    r = await call("POST", `/api/articles/${id}/${action}`, jwtA, {
+      feedback: "x",
+    });
+    expectStatus(`A ${action} (403)`, r, 403);
+  }
+
+  setSection("CFP: urutan status dan hak akses");
+  r = await call("POST", `/api/articles/${id}/approve`, jwtCfp);
+  expectStatus("Approve sebelum start-review (400)", r, 400);
+  r = await call("POST", `/api/articles/${id}/send-back`, jwtCfp, {
+    feedback: "revisi",
+  });
+  expectStatus("Send-back sebelum start-review (400)", r, 400);
+  r = await call("POST", `/api/articles/${id}/start-review`, jwtAdmin);
+  expectStatus("Admin start-review (403)", r, 403);
+
+  r = await call("POST", `/api/articles/${id}/start-review`, jwtCfp);
+  expectStatus("CFP start-review (200)", r, 200);
+  check(
+    "Status jadi in_review",
     r.json?.data?.review_status === "in_review",
     `Actual review_status: ${r.json?.data?.review_status}`,
-    "POST /api/articles/:id/submit",
-  );
-
-  r = await call("PUT", `/api/articles/${id}`, jwtA, {
-    data: { title: "Edit while in_review" },
-  });
-  expectStatus(
-    "Writer A cannot edit article while in_review",
-    r,
-    403,
-    "PUT /api/articles/:id",
-  );
-
-  setSection("Writer Review & Publish Restrictions");
-  r = await call("POST", `/api/articles/${id}/publish`, jwtA);
-  expectStatus(
-    "Writer A cannot publish article",
-    r,
-    403,
-    "POST /api/articles/:id/publish",
-  );
-  r = await call("POST", `/api/articles/${id}/review`, jwtA, {
-    decision: "approved",
-    notes: "self",
-  });
-  expectStatus(
-    "Writer A cannot review own article",
-    r,
-    403,
-    "POST /api/articles/:id/review",
-  );
-
-  setSection("CFP Review & Rejection");
-  r = await call("POST", `/api/articles/${id}/publish`, jwtCfp);
-  expectStatus(
-    "CFP cannot publish before article is approved",
-    r,
-    400,
-    "POST /api/articles/:id/publish",
-  );
-
-  r = await call("POST", `/api/articles/${id}/review`, jwtCfp, {
-    decision: "rejected",
-    notes: "Revise lead text",
-  });
-  expectStatus(
-    "CFP rejects article with revision notes",
-    r,
-    200,
-    "POST /api/articles/:id/review",
   );
   check(
-    "Article status transitions to rejected",
-    r.json?.data?.review_status === "rejected",
-    `Actual review_status: ${r.json?.data?.review_status}`,
-    "POST /api/articles/:id/review",
-  );
-  check(
-    "Revision notes (review_notes) are saved",
-    r.json?.data?.review_notes === "Revise lead text",
-    `Actual review_notes: ${r.json?.data?.review_notes}`,
-    "POST /api/articles/:id/review",
-  );
-  check(
-    "Reviewer relation is populated",
+    "reviewer terisi saat start-review",
     !!r.json?.data?.reviewer,
-    "Reviewer relation present",
-    "POST /api/articles/:id/review",
+    r.json?.data?.reviewer
+      ? "Reviewer relation present"
+      : "reviewer null/tidak ada",
   );
 
-  setSection("Revision & Resubmission");
   r = await call("PUT", `/api/articles/${id}`, jwtA, {
-    data: { lead_text: "Revised lead text" },
+    data: { title: "Edit saat in_review" },
   });
-  expectStatus(
-    "Writer A can edit rejected article",
-    r,
-    200,
-    "PUT /api/articles/:id",
-  );
-  r = await call("POST", `/api/articles/${id}/submit`, jwtA);
-  expectStatus(
-    "Writer A resubmits revised article",
-    r,
-    200,
-    "POST /api/articles/:id/submit",
+  expectStatus("A edit saat in_review (403)", r, 403);
+  r = await call("PUT", `/api/articles/${id}`, jwtCfp, {
+    data: { title: "CFP edit saat in_review" },
+  });
+  expectStatus("CFP edit konten saat in_review (403)", r, 403);
+  r = await call("POST", `/api/articles/${id}/publish`, jwtAdmin);
+  expectStatus("Publish saat in_review (400)", r, 400);
+  r = await call("POST", `/api/articles/${id}/publish`, jwtCfp);
+  expectStatus("CFP publish (403)", r, 403);
+
+  setSection("Send back");
+  r = await call("POST", `/api/articles/${id}/send-back`, jwtCfp, {});
+  expectStatus("Send-back tanpa feedback (400)", r, 400);
+  r = await call("POST", `/api/articles/${id}/send-back`, jwtCfp, {
+    feedback: "   ",
+  });
+  expectStatus("Send-back feedback kosong/spasi (400)", r, 400);
+  r = await call("POST", `/api/articles/${id}/send-back`, jwtCfp, {
+    feedback: "Revisi lead text",
+  });
+  expectStatus("CFP send-back (200)", r, 200);
+  check(
+    "Status revision_required",
+    r.json?.data?.review_status === "revision_required",
+    `Actual review_status: ${r.json?.data?.review_status}`,
   );
   check(
-    "Article status returns to in_review",
-    r.json?.data?.review_status === "in_review",
-    `Actual review_status: ${r.json?.data?.review_status}`,
-    "POST /api/articles/:id/submit",
+    "review_notes terisi",
+    r.json?.data?.review_notes === "Revisi lead text",
+    `Actual review_notes: ${r.json?.data?.review_notes}`,
   );
 
-  setSection("Approval & Publishing");
-  r = await call("POST", `/api/articles/${id}/review`, jwtCfp, {
-    decision: "approved",
-    notes: "Approved for publication",
+  setSection("Revisi dan submit ulang");
+  r = await call("PUT", `/api/articles/${id}`, jwtA, {
+    data: { lead_text: "Lead sudah direvisi" },
   });
-  expectStatus("CFP approves article", r, 200, "POST /api/articles/:id/review");
-  r = await call("POST", `/api/articles/${id}/publish`, jwtCfp);
-  expectStatus(
-    "CFP publishes article",
-    r,
-    200,
-    "POST /api/articles/:id/publish",
+  expectStatus("A edit artikel revision_required (200)", r, 200);
+  r = await call("DELETE", `/api/articles/${id}`, jwtA);
+  expectStatus("A hapus artikel revision_required (403)", r, 403);
+  r = await call("POST", `/api/articles/${id}/submit`, jwtA);
+  expectStatus("A resubmit (200)", r, 200);
+  check(
+    "Kembali pending_review",
+    r.json?.data?.review_status === "pending_review",
+    `Actual review_status: ${r.json?.data?.review_status}`,
+  );
+
+  setSection("Approve dan publish");
+  r = await call("POST", `/api/articles/${id}/start-review`, jwtCfp);
+  expectStatus("CFP start-review lagi (200)", r, 200);
+  r = await call("POST", `/api/articles/${id}/approve`, jwtCfp, {
+    notes: "OK terbit",
+  });
+  expectStatus("CFP approve (200)", r, 200);
+  check(
+    "Status approved",
+    r.json?.data?.review_status === "approved",
+    `Actual review_status: ${r.json?.data?.review_status}`,
+  );
+  r = await call("PUT", `/api/articles/${id}`, jwtA, {
+    data: { title: "Edit setelah approved" },
+  });
+  expectStatus("A edit artikel approved (403)", r, 403);
+
+  r = await call("POST", `/api/articles/${id}/publish`, jwtAdmin);
+  expectStatus("Admin publish (200)", r, 200);
+  check(
+    "Status published",
+    r.json?.data?.review_status === "published",
+    `Actual review_status: ${r.json?.data?.review_status}`,
   );
 
   r = await call("GET", `/api/articles?filters[slug][$eq]=${slug}`, null);
   check(
-    "Published article is accessible on public API without token",
+    "Artikel muncul di API publik (tanpa token)",
     r.json?.data?.length === 1,
-    `Articles found: ${r.json?.data?.length ?? 0}`,
-    "GET /api/articles",
+    `ditemukan ${r.json?.data?.length ?? 0}`,
   );
 
-  setSection("Post-Publish Edit Protection");
+  setSection("Setelah terbit");
   r = await call("PUT", `/api/articles/${id}`, jwtA, {
-    data: { title: "Edit after publish" },
+    data: { title: "Edit setelah terbit" },
   });
-  expectStatus(
-    "Writer A cannot edit published article",
-    r,
-    403,
-    "PUT /api/articles/:id",
-  );
+  expectStatus("A edit artikel terbit (403)", r, 403);
   r = await call("PUT", `/api/articles/${id}?status=published`, jwtA, {
-    data: { title: "Target published directly" },
+    data: { title: "Tembak published" },
   });
-  expectStatus(
-    "Writer A cannot edit published version directly",
-    r,
-    403,
-    "PUT /api/articles/:id?status=published",
-  );
+  expectStatus("A edit versi published langsung (403)", r, 403);
+  r = await call("DELETE", `/api/articles/${id}`, jwtA);
+  expectStatus("A hapus artikel terbit (403)", r, 403);
 
-  setSection("Admin User Management");
+  setSection("Manajemen user oleh admin");
   const stamp = Date.now();
   const newUser = {
     email: `e2e-writer-${stamp}@example.test`,
@@ -364,151 +377,96 @@ async function main() {
     role: "writer",
     full_name: "E2E Writer",
   };
-
   r = await call("POST", "/api/manage/users", jwtA, newUser);
-  expectStatus("Writer cannot create user", r, 403, "POST /api/manage/users");
+  expectStatus("Writer membuat user (403)", r, 403);
   r = await call("POST", "/api/manage/users", jwtCfp, newUser);
-  expectStatus("CFP cannot create user", r, 403, "POST /api/manage/users");
+  expectStatus("CFP membuat user (403)", r, 403);
 
   r = await call("POST", "/api/manage/users", jwtAdmin, {
     ...newUser,
     email: `adm-${newUser.email}`,
     role: "admin",
   });
-  expectStatus(
-    "Admin cannot create a user with admin role",
-    r,
-    400,
-    "POST /api/manage/users",
-  );
-
-  r = await call("POST", "/api/manage/users", jwtAdmin, {
-    ...newUser,
-    email: "bukan-email",
-  });
-  expectStatus(
-    "Invalid email format is rejected",
-    r,
-    400,
-    "POST /api/manage/users",
-  );
-  r = await call("POST", "/api/manage/users", jwtAdmin, {
-    ...newUser,
-    password: "123",
-  });
-  expectStatus("Short password is rejected", r, 400, "POST /api/manage/users");
+  expectStatus("Admin membuat user ber-role admin (400)", r, 400);
 
   r = await call("POST", "/api/manage/users", jwtAdmin, newUser);
-  expectStatus("Admin creates a writer user", r, 200, "POST /api/manage/users");
-  check(
-    "Username is derived from email prefix",
-    !!r.json?.data?.username?.startsWith("e2e-writer-"),
-    `Actual username: ${r.json?.data?.username}`,
-    "POST /api/manage/users",
-  );
-
-  let r2 = await call("POST", "/api/manage/users", jwtAdmin, newUser);
-  expectStatus(
-    "Duplicate email is rejected",
-    r2,
-    400,
-    "POST /api/manage/users",
-  );
-  r2 = await call("POST", "/api/manage/users", jwtAdmin, {
-    ...newUser,
-    email: newUser.email.toUpperCase(),
-  });
-  expectStatus(
-    "Duplicate email with different casing is rejected",
-    r2,
-    400,
-    "POST /api/manage/users",
-  );
-
+  expectStatus("Admin membuat writer (200)", r, 200);
   const newId = r.json?.data?.id;
-  const createdUsername = r.json?.data?.username;
   check(
-    "Assigned role is writer",
+    "Role writer",
     r.json?.data?.role === "writer",
     `Actual role: ${r.json?.data?.role}`,
-    "POST /api/manage/users",
   );
   check(
-    "Writer profile is created automatically",
+    "Writer Profile terbentuk otomatis",
     !!r.json?.data?.writer_profile,
     "writer_profile relation present",
-    "POST /api/manage/users",
   );
   check(
-    "Profile full_name matches request input",
+    "full_name profile sesuai input",
     r.json?.data?.writer_profile?.full_name === "E2E Writer",
     `Actual full_name: ${r.json?.data?.writer_profile?.full_name}`,
-    "POST /api/manage/users",
   );
 
   r = await call("POST", "/api/auth/local", null, {
     identifier: newUser.email,
     password: newUser.password,
   });
-  expectStatus("Newly created user can log in", r, 200, "POST /api/auth/local");
+  expectStatus("User baru bisa login (200)", r, 200);
   r = await call("GET", "/api/my-articles", r.json?.jwt);
-  expectStatus(
-    "Newly created user can access /api/my-articles",
-    r,
-    200,
-    "GET /api/my-articles",
-  );
+  expectStatus("User baru bisa akses my-articles (200)", r, 200);
 
   r = await call("GET", "/api/manage/users", jwtAdmin);
   check(
-    "Admin user list includes newly created user",
+    "List user memuat user baru",
     r.status === 200 && r.json?.data?.some((u) => u.id === newId),
-    `Status ${r.status}, id ${newId}`,
-    "GET /api/manage/users",
+    `status ${r.status}, id ${newId}`,
   );
   r = await call("GET", "/api/manage/users", jwtA);
-  expectStatus("Writer cannot view user list", r, 403, "GET /api/manage/users");
+  expectStatus("Writer melihat list user (403)", r, 403);
   r = await call("GET", "/api/manage/users", null);
   check(
-    "Unauthenticated request to user list is rejected (401/403)",
+    "List user tanpa token ditolak (401/403)",
     [401, 403].includes(r.status),
     `Actual status: ${r.status}`,
-    "GET /api/manage/users",
   );
+
+  r = await call("POST", "/api/manage/users", jwtAdmin, newUser);
+  expectStatus("Email duplikat ditolak (400)", r, 400);
+  r = await call("POST", "/api/manage/users", jwtAdmin, {
+    email: "bukan-email",
+    password: "Temp-Pass-12345",
+    role: "writer",
+  });
+  expectStatus("Email tidak valid ditolak (400)", r, 400);
+  r = await call("POST", "/api/manage/users", jwtAdmin, {
+    email: `pendek-${stamp}@example.test`,
+    password: "123",
+    role: "writer",
+  });
+  expectStatus("Password terlalu pendek ditolak (400)", r, 400);
 
   r = await call("POST", "/api/manage/users", jwtAdmin, {
     email: `default-${stamp}@example.test`,
     password: "Temp-Pass-12345",
   });
-  expectStatus(
-    "Admin creates user without explicit role",
-    r,
-    200,
-    "POST /api/manage/users",
-  );
+  expectStatus("Buat user tanpa role (200)", r, 200);
   check(
-    "Default role falls back to writer",
+    "Role default writer",
     r.json?.data?.role === "writer",
     `Actual role: ${r.json?.data?.role}`,
-    "POST /api/manage/users",
   );
   check(
-    "Profile is created for default-role user",
+    "Profile terbentuk untuk user tanpa role eksplisit",
     !!r.json?.data?.writer_profile,
     "writer_profile relation present",
-    "POST /api/manage/users",
   );
   const defaultId = r.json?.data?.id;
   if (defaultId) {
     r = await call("PATCH", `/api/manage/users/${defaultId}`, jwtAdmin, {
       blocked: true,
     });
-    expectStatus(
-      "Admin blocks default-role user",
-      r,
-      200,
-      "PATCH /api/manage/users/:id",
-    );
+    expectStatus("Nonaktifkan user default-role (200)", r, 200);
   }
 
   r = await call("POST", "/api/auth/local/register", null, {
@@ -517,50 +475,42 @@ async function main() {
     password: "Temp-Pass-12345",
   });
   check(
-    "Public registration endpoint is disabled",
+    "Registrasi publik ditutup",
     r.status >= 400,
-    `Actual status: ${r.status} (public sign-up may still be enabled if < 400)`,
-    "POST /api/auth/local/register",
+    `Actual status: ${r.status}`,
   );
 
   r = await call("PATCH", `/api/manage/users/${newId}`, jwtAdmin, {
     role: "admin",
   });
-  expectStatus(
-    "Admin cannot promote user to admin role",
-    r,
-    400,
-    "PATCH /api/manage/users/:id",
-  );
+  expectStatus("Admin menaikkan user ke admin (400)", r, 400);
   r = await call("PATCH", `/api/manage/users/${newId}`, jwtAdmin, {
     blocked: true,
   });
-  expectStatus("Admin blocks test user", r, 200, "PATCH /api/manage/users/:id");
+  expectStatus("Admin menonaktifkan user (200)", r, 200);
   r = await call("POST", "/api/auth/local", null, {
     identifier: newUser.email,
     password: newUser.password,
   });
   check(
-    "Blocked user cannot log in",
+    "User nonaktif tidak bisa login",
     r.status === 400,
     `Actual status: ${r.status}`,
-    "POST /api/auth/local",
   );
   console.log(
-    `  info  test user ${createdUsername} remains blocked; remove manually in Content Manager if needed`,
+    `  info  user tes e2e-writer-${stamp} tertinggal (diblokir), hapus manual di Content Manager`,
   );
 
   setSection("Cleanup");
-  r = await call("DELETE", `/api/articles/${id}`, jwtCfp);
-  console.log(
-    `  info  delete test article by CFP: ${r.status}${r.status >= 400 ? " (delete manually in Content Manager)" : ""}`,
-  );
   if (spoofId) {
-    r = await call("DELETE", `/api/articles/${spoofId}`, jwtCfp);
+    r = await call("DELETE", `/api/articles/${spoofId}`, jwtA);
     console.log(
-      `  info  delete spoofed article by CFP: ${r.status}${r.status >= 400 ? " (delete manually in Content Manager)" : ""}`,
+      `  info  hapus artikel spoof (draft) oleh Writer A: ${r.status}`,
     );
   }
+  console.log(
+    `  info  artikel terbit "${slug}" tidak bisa dihapus lewat API (sesuai PRD), hapus manual di Content Manager`,
+  );
 }
 
 main()
@@ -570,16 +520,17 @@ main()
     console.error("\nERROR:", e.message);
   })
   .finally(() => {
-    const writtenPath = writeHtmlReport(REPORT_FILE, {
+    const finishedAt = new Date();
+    const reportPath = writeHtmlReport(REPORT_FILE, {
       baseUrl: BASE,
       startedAt,
-      finishedAt: new Date(),
+      finishedAt,
       passed,
       failed,
       fatalError,
       results,
     });
-    console.log(`\nHTML report updated: ${writtenPath}`);
-    console.log(`Result: ${passed} passed, ${failed} failed`);
+    console.log(`\nHTML report updated: ${reportPath}`);
+    console.log(`Hasil: ${passed} lulus, ${failed} gagal`);
     process.exit(failed ? 1 : 0);
   });

@@ -1,10 +1,6 @@
-export default async (ctx: any, _cfg: any, { strapi }: any) => {
+export default async (ctx: any, cfg: any, { strapi }: any) => {
   const user = ctx.state.user;
-  if (!user) return false;
-
-  const role = user.role?.type;
-  if (["cfp", "admin"].includes(role)) return true;
-  if (role !== "writer") return false;
+  if (user?.role?.type !== "writer") return false;
 
   const profile = await strapi
     .documents("api::writer-profile.writer-profile")
@@ -19,5 +15,5 @@ export default async (ctx: any, _cfg: any, { strapi }: any) => {
   if (!article || article.author?.documentId !== profile.documentId)
     return false;
 
-  return ["draft", "rejected"].includes(article.review_status);
+  return (cfg?.statuses ?? []).includes(article.review_status);
 };
