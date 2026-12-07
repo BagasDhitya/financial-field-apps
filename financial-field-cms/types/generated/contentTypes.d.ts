@@ -523,7 +523,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'api::category.category'
     >;
     publishedAt: Schema.Attribute.DateTime;
-    review_notes: Schema.Attribute.Text;
+    review_notes: Schema.Attribute.Text & Schema.Attribute.Private;
     review_status: Schema.Attribute.Enumeration<
       [
         'draft',

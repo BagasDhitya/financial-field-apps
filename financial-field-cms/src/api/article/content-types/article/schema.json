@@ -72,7 +72,7 @@
       ],
       "default": "draft"
     },
-    "review_notes": { "type": "text" },
+    "review_notes": { "type": "text", "private": true },
     "stocks_mentioned": {
       "type": "relation",
       "relation": "manyToMany",
