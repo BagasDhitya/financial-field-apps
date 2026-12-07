@@ -102,7 +102,6 @@ async function transition(
 
   const data = await docs().update({
     documentId: ctx.params.id,
-    status: "draft",
     data: {
       review_status: to,
       review_history: [...prevHistory, nextEntry],
