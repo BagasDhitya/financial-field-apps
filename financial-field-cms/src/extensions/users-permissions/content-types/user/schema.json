@@ -70,7 +70,7 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::writer-profile.writer-profile",
-      "mappedBy": "admin_user"
+      "mappedBy": "user"
     }
   }
 }

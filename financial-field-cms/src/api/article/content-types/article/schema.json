@@ -59,6 +59,12 @@
       "target": "api::writer-profile.writer-profile",
       "inversedBy": "article"
     },
+    "review_status": {
+      "type": "enumeration",
+      "enum": ["draft", "in_review", "approved", "rejected"],
+      "default": "draft"
+    },
+    "review_notes": { "type": "text" },
     "stocks_mentioned": {
       "type": "relation",
       "relation": "manyToMany",
