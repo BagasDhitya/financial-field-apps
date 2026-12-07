@@ -103,7 +103,7 @@ export default {
 
   async update(ctx: any) {
     const id = Number(ctx.params.id);
-    const { role, blocked } = ctx.request.body ?? {};
+    const { role, blocked, email, full_name } = ctx.request.body ?? {};
     const target = await load(id);
     if (!target) return ctx.notFound();
     if (!ASSIGNABLE.includes(target.role?.type)) {
@@ -112,15 +112,49 @@ export default {
 
     const data: any = {};
     if (role !== undefined) {
-      if (!ASSIGNABLE.includes(role))
+      if (!ASSIGNABLE.includes(role)) {
         return ctx.badRequest("role tidak diizinkan");
+      }
       data.role = await roleId(role);
     }
-    if (typeof blocked === "boolean") data.blocked = blocked;
-    if (!Object.keys(data).length) return ctx.badRequest("tidak ada perubahan");
+    if (typeof blocked === "boolean") {
+      data.blocked = blocked;
+    }
 
-    await strapi.db.query(USER).update({ where: { id }, data });
-    await ensureWriterProfile(strapi, id);
+    let normalizedEmail: string | undefined;
+    if (email !== undefined) {
+      normalizedEmail = String(email).trim().toLowerCase();
+      if (!normalizedEmail || !EMAIL_RE.test(normalizedEmail)) {
+        return ctx.badRequest("email tidak valid");
+      }
+      const dup = await strapi.db.query(USER).findOne({
+        where: { email: normalizedEmail, id: { $ne: id } },
+      });
+      if (dup) {
+        return ctx.badRequest("email sudah dipakai");
+      }
+      data.email = normalizedEmail;
+    }
+
+    const normalizedFullName =
+      full_name !== undefined ? String(full_name).trim() : undefined;
+
+    if (!Object.keys(data).length && normalizedFullName === undefined) {
+      return ctx.badRequest("tidak ada perubahan");
+    }
+
+    if (Object.keys(data).length) {
+      await strapi.db.query(USER).update({ where: { id }, data });
+    }
+
+    const profile = await ensureWriterProfile(strapi, id);
+    if (profile && normalizedFullName !== undefined) {
+      await strapi.documents(PROFILE).update({
+        documentId: profile.documentId,
+        data: { full_name: normalizedFullName },
+      });
+    }
+
     return { data: present(await load(id)) };
   },
 };
