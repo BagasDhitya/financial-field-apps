@@ -73,6 +73,7 @@
       "default": "draft"
     },
     "review_notes": { "type": "text", "private": true },
+    "review_history": { "type": "json", "private": true },
     "stocks_mentioned": {
       "type": "relation",
       "relation": "manyToMany",
