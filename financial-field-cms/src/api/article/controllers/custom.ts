@@ -16,7 +16,6 @@ const actorProfile = (ctx: any) =>
     filters: { user: { id: ctx.state.user.id } },
   });
 
-// Ubah status hanya jika status sekarang termasuk `from`
 async function transition(
   ctx: any,
   from: ReviewStatus[],
@@ -32,6 +31,9 @@ async function transition(
     return ctx.badRequest(
       `Status artikel harus ${from.join(" / ")}, sekarang ${article.review_status}`,
     );
+  }
+  if (to === "pending_review" && !String(article.title ?? "").trim()) {
+    return ctx.badRequest("Judul artikel wajib diisi sebelum submit");
   }
   const data = await docs().update({
     documentId: ctx.params.id,
