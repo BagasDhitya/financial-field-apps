@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laporan Pengujian E2E API CMS — Alur Editorial Artikel</title>
+  <title>Laporan Pengujian E2E API CMS — Alur Editorial & Manajemen User</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -211,11 +211,11 @@
     <div class="header">
       <div>
         <h1>Laporan Pengujian End-to-End (E2E) API CMS</h1>
-        <p>Validasi Hak Akses Role (Writer &amp; CFP), Proteksi Kepemilikan Artikel, dan Alur Publikasi</p>
+        <p>Validasi Hak Akses Role (Writer, CFP, Admin), Proteksi Kepemilikan Artikel, Alur Publikasi & Manajemen User</p>
         <div class="meta">
           <span><strong>Server Target:</strong> http://localhost:1337</span>
-          <span><strong>Waktu Eksekusi:</strong> Minggu, 06 Desember 2026 pukul 11.18.53</span>
-          <span><strong>Durasi:</strong> 10470 ms</span>
+          <span><strong>Waktu Eksekusi:</strong> Senin, 07 Desember 2026 pukul 09.04.20</span>
+          <span><strong>Durasi:</strong> 16077 ms</span>
         </div>
       </div>
       <div class="status-pill status-ok">
@@ -228,33 +228,34 @@
     <div class="grid-kpi">
       <div class="kpi">
         <div class="kpi-label">Total Skenario</div>
-        <div class="kpi-value">29</div>
+        <div class="kpi-value">54</div>
         <div class="kpi-sub">Titik pengujian otomatis</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Lulus (Passed)</div>
-        <div class="kpi-value" style="color: var(--pass-text);">29</div>
+        <div class="kpi-value" style="color: var(--pass-text);">54</div>
         <div class="kpi-sub">Berjalan sesuai aturan bisnis</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Gagal (Failed)</div>
         <div class="kpi-value" style="color: var(--text);">0</div>
-        <div class="kpi-sub">Memerlukan perbaikan jika &gt; 0</div>
+        <div class="kpi-sub">Memerlukan perbaikan jika > 0</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Tingkat Keberhasilan</div>
         <div class="kpi-value">100%</div>
-        <div class="kpi-sub">Kesiapan rilis alur editorial</div>
+        <div class="kpi-sub">Kesiapan rilis alur editorial & user</div>
       </div>
     </div>
 
     <div class="card">
       <h2>Ringkasan Eksekutif untuk Project Manager</h2>
       <p class="exec-summary">
-        Pengujian otomatis dilakukan untuk memastikan alur kerja editorial artikel di Strapi CMS berjalan aman sesuai pembagian peran:
+        Pengujian otomatis dilakukan untuk memastikan alur kerja editorial artikel serta manajemen pengguna di Strapi CMS berjalan aman sesuai pembagian peran:
         <strong>Writer</strong> hanya dapat membuat dan mengelola draf miliknya sendiri tanpa bisa memalsukan penulis atau menerbitkan artikel secara langsung,
-        sementara <strong>CFP (Reviewer)</strong> memiliki wewenang penuh untuk meninjau, menolak dengan catatan revisi, menyetujui, dan memublikasikan artikel ke API publik.
-        Hasil eksekusi terakhir menunjukkan <strong>29 dari 29 skenario (100%)</strong> lulus verifikasi.
+        <strong>CFP (Reviewer)</strong> berwenang meninjau, menolak dengan catatan revisi, menyetujui, dan memublikasikan artikel ke API publik,
+        dan <strong>Admin</strong> mengelola pembuatan/penonaktifan akun user tanpa eskalasi hak akses admin maupun registrasi publik liar.
+        Hasil eksekusi terakhir menunjukkan <strong>54 dari 54 skenario (100%)</strong> lulus verifikasi.
       </p>
     </div>
 
@@ -264,7 +265,7 @@
         
         <div class="module-item">
           <div>
-            <div class="module-title">Autentikasi &amp; Login</div>
+            <div class="module-title">Authentication & Login</div>
             <div class="module-sub">1 dari 1 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -273,7 +274,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Pembuatan Artikel &amp; Proteksi Spoofing</div>
+            <div class="module-title">Article Creation & Spoofing Protection</div>
             <div class="module-sub">4 dari 4 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -282,7 +283,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Isolasi Daftar Artikel (My Articles)</div>
+            <div class="module-title">My Articles Isolation</div>
             <div class="module-sub">3 dari 3 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -291,7 +292,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Proteksi Kepemilikan Antar-Writer</div>
+            <div class="module-title">Cross-Writer Ownership Protection</div>
             <div class="module-sub">3 dari 3 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -300,7 +301,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Pengajuan Review (Submit) &amp; Kunci Edit</div>
+            <div class="module-title">Submit & Edit Lock</div>
             <div class="module-sub">3 dari 3 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -309,7 +310,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Pembatasan Wewenang Review &amp; Publish bagi Writer</div>
+            <div class="module-title">Writer Review & Publish Restrictions</div>
             <div class="module-sub">2 dari 2 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -318,7 +319,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Proses Review &amp; Penolakan oleh CFP</div>
+            <div class="module-title">CFP Review & Rejection</div>
             <div class="module-sub">5 dari 5 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -327,7 +328,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Revisi &amp; Pengajuan Ulang oleh Writer</div>
+            <div class="module-title">Revision & Resubmission</div>
             <div class="module-sub">3 dari 3 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -336,7 +337,7 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Persetujuan (Approve) &amp; Publikasi</div>
+            <div class="module-title">Approval & Publishing</div>
             <div class="module-sub">3 dari 3 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -345,8 +346,17 @@
         </div>
         <div class="module-item">
           <div>
-            <div class="module-title">Proteksi Artikel Setelah Terbit</div>
+            <div class="module-title">Post-Publish Edit Protection</div>
             <div class="module-sub">2 dari 2 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Admin User Management</div>
+            <div class="module-sub">25 dari 25 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
             AMAN
@@ -373,20 +383,20 @@
             
       <tr>
         <td class="num">1</td>
-        <td><span class="tag">Autentikasi &amp; Login</span></td>
-        <td class="case-name">Ketiga akun (Writer A, Writer B, CFP) berhasil login</td>
+        <td><span class="tag">Authentication & Login</span></td>
+        <td class="case-name">All four test accounts (Writer A, Writer B, CFP, Admin) logged in</td>
         <td class="mono">POST /api/auth/local</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Token JWT diterima untuk semua akun uji</td>
+        <td class="detail">JWT tokens received for all accounts</td>
       </tr>
       <tr>
         <td class="num">2</td>
-        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
-        <td class="case-name">Pemalsuan author &amp; status pada payload diabaikan server</td>
+        <td><span class="tag">Article Creation & Spoofing Protection</span></td>
+        <td class="case-name">Server ignores spoofed author and review_status on create</td>
         <td class="mono">POST /api/articles</td>
         <td>
           <span class="badge badge-pass">
@@ -397,20 +407,20 @@
       </tr>
       <tr>
         <td class="num">3</td>
-        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
-        <td class="case-name">Status artikel spoof tetap dipaksa menjadi draft</td>
+        <td><span class="tag">Article Creation & Spoofing Protection</span></td>
+        <td class="case-name">Spoofed article still starts as draft</td>
         <td class="mono">POST /api/articles</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">review_status aktual: draft</td>
+        <td class="detail">Actual review_status: draft</td>
       </tr>
       <tr>
         <td class="num">4</td>
-        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
-        <td class="case-name">Writer A berhasil membuat artikel baru</td>
+        <td><span class="tag">Article Creation & Spoofing Protection</span></td>
+        <td class="case-name">Writer A creates an article</td>
         <td class="mono">POST /api/articles</td>
         <td>
           <span class="badge badge-pass">
@@ -421,56 +431,56 @@
       </tr>
       <tr>
         <td class="num">5</td>
-        <td><span class="tag">Pembuatan Artikel &amp; Proteksi Spoofing</span></td>
-        <td class="case-name">Status awal artikel baru otomatis draft</td>
+        <td><span class="tag">Article Creation & Spoofing Protection</span></td>
+        <td class="case-name">New article defaults to draft</td>
         <td class="mono">POST /api/articles</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">review_status aktual: draft</td>
+        <td class="detail">Actual review_status: draft</td>
       </tr>
       <tr>
         <td class="num">6</td>
-        <td><span class="tag">Isolasi Daftar Artikel (My Articles)</span></td>
-        <td class="case-name">Artikel muncul di daftar my-articles milik Writer A</td>
+        <td><span class="tag">My Articles Isolation</span></td>
+        <td class="case-name">Created article appears in Writer A's my-articles</td>
         <td class="mono">GET /api/my-articles</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Artikel ditemukan pada daftar milik pembuat</td>
+        <td class="detail">Found in creator's article list</td>
       </tr>
       <tr>
         <td class="num">7</td>
-        <td><span class="tag">Isolasi Daftar Artikel (My Articles)</span></td>
-        <td class="case-name">Artikel hasil spoof tetap tercatat milik Writer A</td>
+        <td><span class="tag">My Articles Isolation</span></td>
+        <td class="case-name">Spoofed article still belongs to Writer A</td>
         <td class="mono">GET /api/my-articles</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Kepemilikan tetap terikat ke akun pembuat</td>
+        <td class="detail">Ownership remains bound to authenticated creator</td>
       </tr>
       <tr>
         <td class="num">8</td>
-        <td><span class="tag">Isolasi Daftar Artikel (My Articles)</span></td>
-        <td class="case-name">Artikel Writer A tidak muncul di my-articles Writer B</td>
+        <td><span class="tag">My Articles Isolation</span></td>
+        <td class="case-name">Writer A's article does not appear in Writer B's my-articles</td>
         <td class="mono">GET /api/my-articles</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Isolasi daftar artikel antar-penulis terjaga</td>
+        <td class="detail">Cross-author list isolation verified</td>
       </tr>
       <tr>
         <td class="num">9</td>
-        <td><span class="tag">Proteksi Kepemilikan Antar-Writer</span></td>
-        <td class="case-name">Writer B ditolak saat mengubah artikel Writer A</td>
+        <td><span class="tag">Cross-Writer Ownership Protection</span></td>
+        <td class="case-name">Writer B cannot update Writer A's article</td>
         <td class="mono">PUT /api/articles/:id</td>
         <td>
           <span class="badge badge-pass">
@@ -481,8 +491,8 @@
       </tr>
       <tr>
         <td class="num">10</td>
-        <td><span class="tag">Proteksi Kepemilikan Antar-Writer</span></td>
-        <td class="case-name">Writer B ditolak saat mengirim (submit) artikel Writer A</td>
+        <td><span class="tag">Cross-Writer Ownership Protection</span></td>
+        <td class="case-name">Writer B cannot submit Writer A's article</td>
         <td class="mono">POST /api/articles/:id/submit</td>
         <td>
           <span class="badge badge-pass">
@@ -493,8 +503,8 @@
       </tr>
       <tr>
         <td class="num">11</td>
-        <td><span class="tag">Proteksi Kepemilikan Antar-Writer</span></td>
-        <td class="case-name">Writer B ditolak saat menghapus artikel Writer A</td>
+        <td><span class="tag">Cross-Writer Ownership Protection</span></td>
+        <td class="case-name">Writer B cannot delete Writer A's article</td>
         <td class="mono">DELETE /api/articles/:id</td>
         <td>
           <span class="badge badge-pass">
@@ -505,8 +515,8 @@
       </tr>
       <tr>
         <td class="num">12</td>
-        <td><span class="tag">Pengajuan Review (Submit) &amp; Kunci Edit</span></td>
-        <td class="case-name">Writer A berhasil mengajukan artikel untuk direview</td>
+        <td><span class="tag">Submit & Edit Lock</span></td>
+        <td class="case-name">Writer A submits own article for review</td>
         <td class="mono">POST /api/articles/:id/submit</td>
         <td>
           <span class="badge badge-pass">
@@ -517,20 +527,20 @@
       </tr>
       <tr>
         <td class="num">13</td>
-        <td><span class="tag">Pengajuan Review (Submit) &amp; Kunci Edit</span></td>
-        <td class="case-name">Status artikel berubah menjadi in_review</td>
+        <td><span class="tag">Submit & Edit Lock</span></td>
+        <td class="case-name">Article status transitions to in_review</td>
         <td class="mono">POST /api/articles/:id/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">review_status aktual: in_review</td>
+        <td class="detail">Actual review_status: in_review</td>
       </tr>
       <tr>
         <td class="num">14</td>
-        <td><span class="tag">Pengajuan Review (Submit) &amp; Kunci Edit</span></td>
-        <td class="case-name">Writer A ditolak mengedit artikel saat berstatus in_review</td>
+        <td><span class="tag">Submit & Edit Lock</span></td>
+        <td class="case-name">Writer A cannot edit article while in_review</td>
         <td class="mono">PUT /api/articles/:id</td>
         <td>
           <span class="badge badge-pass">
@@ -541,8 +551,8 @@
       </tr>
       <tr>
         <td class="num">15</td>
-        <td><span class="tag">Pembatasan Wewenang Review &amp; Publish bagi Writer</span></td>
-        <td class="case-name">Writer A ditolak memublikasikan artikel secara mandiri</td>
+        <td><span class="tag">Writer Review & Publish Restrictions</span></td>
+        <td class="case-name">Writer A cannot publish article</td>
         <td class="mono">POST /api/articles/:id/publish</td>
         <td>
           <span class="badge badge-pass">
@@ -553,8 +563,8 @@
       </tr>
       <tr>
         <td class="num">16</td>
-        <td><span class="tag">Pembatasan Wewenang Review &amp; Publish bagi Writer</span></td>
-        <td class="case-name">Writer A ditolak menyetujui (review) artikelnya sendiri</td>
+        <td><span class="tag">Writer Review & Publish Restrictions</span></td>
+        <td class="case-name">Writer A cannot review own article</td>
         <td class="mono">POST /api/articles/:id/review</td>
         <td>
           <span class="badge badge-pass">
@@ -565,8 +575,8 @@
       </tr>
       <tr>
         <td class="num">17</td>
-        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
-        <td class="case-name">Publish ditolak jika artikel belum berstatus approved</td>
+        <td><span class="tag">CFP Review & Rejection</span></td>
+        <td class="case-name">CFP cannot publish before article is approved</td>
         <td class="mono">POST /api/articles/:id/publish</td>
         <td>
           <span class="badge badge-pass">
@@ -577,8 +587,8 @@
       </tr>
       <tr>
         <td class="num">18</td>
-        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
-        <td class="case-name">CFP berhasil menolak (reject) artikel dengan catatan revisi</td>
+        <td><span class="tag">CFP Review & Rejection</span></td>
+        <td class="case-name">CFP rejects article with revision notes</td>
         <td class="mono">POST /api/articles/:id/review</td>
         <td>
           <span class="badge badge-pass">
@@ -589,44 +599,44 @@
       </tr>
       <tr>
         <td class="num">19</td>
-        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
-        <td class="case-name">Status artikel berubah menjadi rejected</td>
+        <td><span class="tag">CFP Review & Rejection</span></td>
+        <td class="case-name">Article status transitions to rejected</td>
         <td class="mono">POST /api/articles/:id/review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">review_status aktual: rejected</td>
+        <td class="detail">Actual review_status: rejected</td>
       </tr>
       <tr>
         <td class="num">20</td>
-        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
-        <td class="case-name">Catatan revisi (review_notes) tersimpan</td>
+        <td><span class="tag">CFP Review & Rejection</span></td>
+        <td class="case-name">Revision notes (review_notes) are saved</td>
         <td class="mono">POST /api/articles/:id/review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">review_notes: Revise lead text</td>
+        <td class="detail">Actual review_notes: Revise lead text</td>
       </tr>
       <tr>
         <td class="num">21</td>
-        <td><span class="tag">Proses Review &amp; Penolakan oleh CFP</span></td>
-        <td class="case-name">Profil reviewer (CFP) otomatis tercatat pada artikel</td>
+        <td><span class="tag">CFP Review & Rejection</span></td>
+        <td class="case-name">Reviewer relation is populated</td>
         <td class="mono">POST /api/articles/:id/review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Relasi reviewer terisi</td>
+        <td class="detail">Reviewer relation present</td>
       </tr>
       <tr>
         <td class="num">22</td>
-        <td><span class="tag">Revisi &amp; Pengajuan Ulang oleh Writer</span></td>
-        <td class="case-name">Writer A dapat mengedit kembali artikel yang berstatus rejected</td>
+        <td><span class="tag">Revision & Resubmission</span></td>
+        <td class="case-name">Writer A can edit rejected article</td>
         <td class="mono">PUT /api/articles/:id</td>
         <td>
           <span class="badge badge-pass">
@@ -637,8 +647,8 @@
       </tr>
       <tr>
         <td class="num">23</td>
-        <td><span class="tag">Revisi &amp; Pengajuan Ulang oleh Writer</span></td>
-        <td class="case-name">Writer A berhasil mengajukan ulang artikel hasil revisi</td>
+        <td><span class="tag">Revision & Resubmission</span></td>
+        <td class="case-name">Writer A resubmits revised article</td>
         <td class="mono">POST /api/articles/:id/submit</td>
         <td>
           <span class="badge badge-pass">
@@ -649,20 +659,20 @@
       </tr>
       <tr>
         <td class="num">24</td>
-        <td><span class="tag">Revisi &amp; Pengajuan Ulang oleh Writer</span></td>
-        <td class="case-name">Status artikel kembali menjadi in_review</td>
+        <td><span class="tag">Revision & Resubmission</span></td>
+        <td class="case-name">Article status returns to in_review</td>
         <td class="mono">POST /api/articles/:id/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">review_status aktual: in_review</td>
+        <td class="detail">Actual review_status: in_review</td>
       </tr>
       <tr>
         <td class="num">25</td>
-        <td><span class="tag">Persetujuan (Approve) &amp; Publikasi</span></td>
-        <td class="case-name">CFP menyetujui (approve) artikel</td>
+        <td><span class="tag">Approval & Publishing</span></td>
+        <td class="case-name">CFP approves article</td>
         <td class="mono">POST /api/articles/:id/review</td>
         <td>
           <span class="badge badge-pass">
@@ -673,8 +683,8 @@
       </tr>
       <tr>
         <td class="num">26</td>
-        <td><span class="tag">Persetujuan (Approve) &amp; Publikasi</span></td>
-        <td class="case-name">CFP memublikasikan artikel</td>
+        <td><span class="tag">Approval & Publishing</span></td>
+        <td class="case-name">CFP publishes article</td>
         <td class="mono">POST /api/articles/:id/publish</td>
         <td>
           <span class="badge badge-pass">
@@ -685,20 +695,20 @@
       </tr>
       <tr>
         <td class="num">27</td>
-        <td><span class="tag">Persetujuan (Approve) &amp; Publikasi</span></td>
-        <td class="case-name">Artikel terbit dapat diakses melalui API publik tanpa token</td>
+        <td><span class="tag">Approval & Publishing</span></td>
+        <td class="case-name">Published article is accessible on public API without token</td>
         <td class="mono">GET /api/articles</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Jumlah artikel ditemukan: 1</td>
+        <td class="detail">Articles found: 1</td>
       </tr>
       <tr>
         <td class="num">28</td>
-        <td><span class="tag">Proteksi Artikel Setelah Terbit</span></td>
-        <td class="case-name">Writer A ditolak mengedit artikel yang sudah terbit</td>
+        <td><span class="tag">Post-Publish Edit Protection</span></td>
+        <td class="case-name">Writer A cannot edit published article</td>
         <td class="mono">PUT /api/articles/:id</td>
         <td>
           <span class="badge badge-pass">
@@ -709,8 +719,8 @@
       </tr>
       <tr>
         <td class="num">29</td>
-        <td><span class="tag">Proteksi Artikel Setelah Terbit</span></td>
-        <td class="case-name">Writer A ditolak mengubah versi published secara langsung</td>
+        <td><span class="tag">Post-Publish Edit Protection</span></td>
+        <td class="case-name">Writer A cannot edit published version directly</td>
         <td class="mono">PUT /api/articles/:id?status=published</td>
         <td>
           <span class="badge badge-pass">
@@ -718,6 +728,306 @@
           </span>
         </td>
         <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">30</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Writer cannot create user</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">31</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">CFP cannot create user</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">32</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin cannot create a user with admin role</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">33</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Invalid email format is rejected</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">34</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Short password is rejected</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">35</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin creates a writer user</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">36</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Username is derived from email prefix</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual username: e2e-writer-1796609054799</td>
+      </tr>
+      <tr>
+        <td class="num">37</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Duplicate email is rejected</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">38</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Duplicate email with different casing is rejected</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">39</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Assigned role is writer</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual role: writer</td>
+      </tr>
+      <tr>
+        <td class="num">40</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Writer profile is created automatically</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">writer_profile relation present</td>
+      </tr>
+      <tr>
+        <td class="num">41</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Profile full_name matches request input</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual full_name: E2E Writer</td>
+      </tr>
+      <tr>
+        <td class="num">42</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Newly created user can log in</td>
+        <td class="mono">POST /api/auth/local</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">43</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Newly created user can access /api/my-articles</td>
+        <td class="mono">GET /api/my-articles</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">44</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin user list includes newly created user</td>
+        <td class="mono">GET /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Status 200, id 6</td>
+      </tr>
+      <tr>
+        <td class="num">45</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Writer cannot view user list</td>
+        <td class="mono">GET /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 403 OK</td>
+      </tr>
+      <tr>
+        <td class="num">46</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Unauthenticated request to user list is rejected (401/403)</td>
+        <td class="mono">GET /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual status: 403</td>
+      </tr>
+      <tr>
+        <td class="num">47</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin creates user without explicit role</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">48</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Default role falls back to writer</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual role: writer</td>
+      </tr>
+      <tr>
+        <td class="num">49</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Profile is created for default-role user</td>
+        <td class="mono">POST /api/manage/users</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">writer_profile relation present</td>
+      </tr>
+      <tr>
+        <td class="num">50</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin blocks default-role user</td>
+        <td class="mono">PATCH /api/manage/users/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">51</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Public registration endpoint is disabled</td>
+        <td class="mono">POST /api/auth/local/register</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual status: 403 (public sign-up may still be enabled if < 400)</td>
+      </tr>
+      <tr>
+        <td class="num">52</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin cannot promote user to admin role</td>
+        <td class="mono">PATCH /api/manage/users/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 400 OK</td>
+      </tr>
+      <tr>
+        <td class="num">53</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Admin blocks test user</td>
+        <td class="mono">PATCH /api/manage/users/:id</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">HTTP 200 OK</td>
+      </tr>
+      <tr>
+        <td class="num">54</td>
+        <td><span class="tag">Admin User Management</span></td>
+        <td class="case-name">Blocked user cannot log in</td>
+        <td class="mono">POST /api/auth/local</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">Actual status: 400</td>
       </tr>
           </tbody>
         </table>
