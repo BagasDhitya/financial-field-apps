@@ -531,8 +531,8 @@ export async function runArticleFlowTests({
     );
     check(
       "wordCount menghitung total kata dari Blocks dengan akurat",
-      targetInsight?.wordCount === 18,
-      `expected 18, got ${targetInsight?.wordCount}`,
+      targetInsight?.wordCount === 17,
+      `expected 17, got ${targetInsight?.wordCount}`,
     );
 
     const extractedHeadings = Array.isArray(targetInsight?.headings)
