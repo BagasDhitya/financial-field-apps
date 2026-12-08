@@ -14,6 +14,18 @@ export default {
       config: { policies: only("writer") },
     },
     {
+      method: "PATCH",
+      path: "/articles/:id/publication-properties",
+      handler: "custom.updatePublicationProperties",
+      config: { policies: only("admin") },
+    },
+    {
+      method: "POST",
+      path: "/articles/:id/schedule",
+      handler: "custom.schedule",
+      config: { policies: only("admin") },
+    },
+    {
       method: "POST",
       path: "/articles/:id/submit",
       handler: "custom.submit",
