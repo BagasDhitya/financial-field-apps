@@ -11,6 +11,7 @@ const CONTENT_FIELDS = [
   "title",
   "slug",
   "lead_text",
+  "source_reference",
   "content",
   "featured_image",
   "article_type",

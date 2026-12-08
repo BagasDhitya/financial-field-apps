@@ -109,11 +109,17 @@ export function extractHeadingsH2H3(content: unknown): ExtractedHeading[] {
 export function buildArticleInsights(article: Record<string, any>) {
   const content = article?.content;
   const headings = extractHeadingsH2H3(content);
+  const sourceReference =
+    typeof article?.source_reference === "string"
+      ? article.source_reference.trim()
+      : "";
 
   return {
     documentId: article?.documentId ?? null,
     title: article?.title ?? "",
     reviewStatus: article?.review_status ?? "draft",
+    sourceReference: sourceReference || null,
+    hasSourceReference: Boolean(sourceReference),
     wordCount: countWords(content),
     headings,
     headingCount: headings.length,

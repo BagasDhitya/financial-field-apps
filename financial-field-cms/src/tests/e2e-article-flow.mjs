@@ -550,6 +550,26 @@ export async function runArticleFlowTests({
       `headings: ${JSON.stringify(extractedHeadings.map((h) => ({ level: h.level, id: h.anchorId })))}`,
     );
 
+    const sourceRefText =
+      "Laporan Tahunan OJK 2026 - https://example.test/ojk-2026";
+    r = await call("PUT", `/api/articles/${insightDocId}`, jwtA, {
+      data: {
+        source_reference: sourceRefText,
+      },
+    });
+    expectStatus("Writer A menyimpan source_reference pada draf (200)", r, 200);
+
+    r = await call("GET", "/api/my-activities?includeInsights=true", jwtA);
+    const updatedInsight = (r.json?.data?.articleInsights ?? []).find(
+      (item) => item.documentId === insightDocId,
+    );
+    check(
+      "source_reference terbaca di insight artikel Writer A",
+      updatedInsight?.hasSourceReference === true &&
+        updatedInsight?.sourceReference === sourceRefText,
+      `sourceReference: ${updatedInsight?.sourceReference}`,
+    );
+
     r = await call("GET", "/api/my-activities?includeInsights=true", jwtB);
     const writerBLeaked = (r.json?.data?.articleInsights ?? []).some(
       (item) => item.documentId === insightDocId,

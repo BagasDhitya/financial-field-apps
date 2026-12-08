@@ -542,6 +542,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'api::writer-profile.writer-profile'
     >;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    source_reference: Schema.Attribute.Text;
     stocks_mentioned: Schema.Attribute.Relation<
       'manyToMany',
       'api::stock-ticker.stock-ticker'
