@@ -49,7 +49,7 @@ export default {
         author: { documentId: profile.documentId },
       },
       populate: { author: true, reviewer: true },
-      limit: 200,
+      limit: limit,
     });
 
     const list = Array.isArray(articles) ? articles : [];
