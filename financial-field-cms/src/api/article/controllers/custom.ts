@@ -2,6 +2,8 @@ const UID = "api::article.article";
 const PROFILE = "api::writer-profile.writer-profile";
 const docs = () => strapi.documents(UID);
 
+const ADMIN_PUBLICATION_FIELDS = ["categories", "primary_category"] as const;
+
 type ReviewStatus =
   | "draft"
   | "pending_review"
@@ -18,6 +20,8 @@ type ReviewAction =
   | "sent_back"
   | "approved"
   | "published";
+
+type AdminPublicationField = (typeof ADMIN_PUBLICATION_FIELDS)[number];
 
 interface ReviewHistoryEntry {
   action: ReviewAction;
@@ -112,6 +116,19 @@ async function transition(
   return { data };
 }
 
+const pickAdminFields = (
+  body: unknown,
+): Partial<Record<AdminPublicationField, unknown>> => {
+  if (!body || typeof body !== "object") return {};
+  const record = body as Record<string, unknown>;
+  return Object.fromEntries(
+    ADMIN_PUBLICATION_FIELDS.filter((k) => k in record).map((k) => [
+      k,
+      record[k],
+    ]),
+  ) as Partial<Record<AdminPublicationField, unknown>>;
+};
+
 export default {
   async myArticles(ctx: any) {
     const profile = await actorProfile(ctx);
@@ -122,6 +139,37 @@ export default {
       sort: "updatedAt:desc",
     });
     return { data };
+  },
+
+  async updatePublicationProperties(ctx: any) {
+    const data = pickAdminFields(ctx.request.body?.data);
+    if (!Object.keys(data).length) {
+      return ctx.badRequest("Tidak ada properti publikasi yang diubah");
+    }
+
+    const article: any = await docs().findOne({
+      documentId: ctx.params.id,
+      status: "draft",
+    });
+    if (!article) return ctx.notFound();
+
+    const updated = await docs().update({
+      documentId: ctx.params.id,
+      status: "draft",
+      data: data as any,
+      populate: {
+        author: true,
+        reviewer: true,
+        categories: true,
+        primary_category: true,
+      },
+    });
+
+    if (article.review_status === "published") {
+      await docs().publish({ documentId: ctx.params.id });
+    }
+
+    return { data: updated };
   },
 
   // Submit dan resubmit

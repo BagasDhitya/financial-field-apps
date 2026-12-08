@@ -15,6 +15,8 @@ const CONTENT_FIELDS = [
   "content",
   "featured_image",
   "article_type",
+  "categories",
+  "primary_category",
 ] as const;
 
 type ContentField = (typeof CONTENT_FIELDS)[number];
@@ -42,7 +44,11 @@ export default factories.createCoreController(UID, ({ strapi }) => ({
         author: profile.documentId,
         review_status: "draft",
       } as any,
-      populate: { author: true },
+      populate: {
+        author: true,
+        categories: true,
+        primary_category: true,
+      },
     });
     return { data };
   },
@@ -55,7 +61,11 @@ export default factories.createCoreController(UID, ({ strapi }) => ({
     const result = await strapi.documents(UID).update({
       documentId: ctx.params.id,
       data: data as any,
-      populate: { author: true },
+      populate: {
+        author: true,
+        categories: true,
+        primary_category: true,
+      },
     });
     return { data: result };
   },
