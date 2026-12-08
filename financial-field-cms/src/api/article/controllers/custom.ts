@@ -2,7 +2,19 @@ const UID = "api::article.article";
 const PROFILE = "api::writer-profile.writer-profile";
 const docs = () => strapi.documents(UID);
 
-const ADMIN_PUBLICATION_FIELDS = ["categories", "primary_category"] as const;
+const ADMIN_PUBLICATION_FIELDS = [
+  "slug",
+  "categories",
+  "primary_category",
+  "seo_title",
+  "meta_description",
+  "page_type",
+  "post_date",
+  "revision_date",
+  "latest_check_date",
+  "scheduled_at",
+  "related_articles",
+] as const;
 
 type ReviewStatus =
   | "draft"
@@ -19,6 +31,7 @@ type ReviewAction =
   | "review_started"
   | "sent_back"
   | "approved"
+  | "scheduled"
   | "published";
 
 type AdminPublicationField = (typeof ADMIN_PUBLICATION_FIELDS)[number];
@@ -66,7 +79,84 @@ function buildHistoryEntry(
   };
 }
 
-// Ubah status hanya jika status sekarang termasuk `from` dan catat riwayatnya
+function extractRelationIds(raw: unknown): string[] {
+  if (!raw) return [];
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === "object" && Array.isArray((raw as any).connect)
+      ? (raw as any).connect
+      : [];
+
+  return list
+    .map((item: any) =>
+      typeof item === "string"
+        ? item.trim()
+        : String(item?.documentId ?? item?.id ?? "").trim(),
+    )
+    .filter(Boolean);
+}
+
+async function validateRelatedArticles(
+  rawRelated: unknown,
+  currentDocId: string,
+): Promise<{ ok: true; ids: string[] } | { ok: false; message: string }> {
+  const ids = Array.from(new Set(extractRelationIds(rawRelated)));
+
+  if (ids.length > 7) {
+    return {
+      ok: false,
+      message: "Related articles maksimal 7 artikel",
+    };
+  }
+
+  for (const relId of ids) {
+    if (relId === currentDocId) {
+      return {
+        ok: false,
+        message:
+          "Artikel tidak boleh mereferensikan dirinya sendiri sebagai related article",
+      };
+    }
+
+    const candidate: any = await docs().findOne({
+      documentId: relId,
+      status: "published",
+    });
+
+    const isPublished =
+      Boolean(candidate) &&
+      (candidate.review_status === "published" ||
+        candidate.review_status == null);
+
+    if (!isPublished) {
+      return {
+        ok: false,
+        message: `Related article "${relId}" harus berstatus published`,
+      };
+    }
+  }
+
+  return { ok: true, ids };
+}
+
+async function isSlugTakenGlobally(
+  slugValue: unknown,
+  excludeDocumentId: string,
+): Promise<boolean> {
+  const normalizedSlug = String(slugValue ?? "").trim();
+  if (!normalizedSlug) return false;
+
+  const existing: any[] = await docs().findMany({
+    filters: {
+      slug: { $eq: normalizedSlug },
+      documentId: { $ne: excludeDocumentId },
+    },
+    limit: 1,
+  });
+
+  return Array.isArray(existing) && existing.length > 0;
+}
+
 async function transition(
   ctx: any,
   from: ReviewStatus[],
@@ -142,8 +232,8 @@ export default {
   },
 
   async updatePublicationProperties(ctx: any) {
-    const data = pickAdminFields(ctx.request.body?.data);
-    if (!Object.keys(data).length) {
+    const rawData = pickAdminFields(ctx.request.body?.data);
+    if (!Object.keys(rawData).length) {
       return ctx.badRequest("Tidak ada properti publikasi yang diubah");
     }
 
@@ -153,15 +243,41 @@ export default {
     });
     if (!article) return ctx.notFound();
 
+    const updatePayload: Record<string, any> = { ...rawData };
+
+    if ("slug" in rawData) {
+      const nextSlug = String(rawData.slug ?? "").trim();
+      if (!nextSlug) {
+        return ctx.badRequest("Slug tidak boleh kosong");
+      }
+      const taken = await isSlugTakenGlobally(nextSlug, ctx.params.id);
+      if (taken) {
+        return ctx.badRequest("Slug sudah digunakan secara global");
+      }
+      updatePayload.slug = nextSlug;
+    }
+
+    if ("related_articles" in rawData) {
+      const relCheck = await validateRelatedArticles(
+        rawData.related_articles,
+        ctx.params.id,
+      );
+      if (!relCheck.ok) {
+        return ctx.badRequest(relCheck.message);
+      }
+      updatePayload.related_articles = relCheck.ids;
+    }
+
     const updated = await docs().update({
       documentId: ctx.params.id,
       status: "draft",
-      data: data as any,
+      data: updatePayload as any,
       populate: {
         author: true,
         reviewer: true,
         categories: true,
         primary_category: true,
+        related_articles: true,
       },
     });
 
@@ -170,6 +286,32 @@ export default {
     }
 
     return { data: updated };
+  },
+
+  async schedule(ctx: any) {
+    const scheduledAtRaw =
+      ctx.request.body?.scheduled_at ?? ctx.request.body?.data?.scheduled_at;
+    const scheduledDate = scheduledAtRaw
+      ? new Date(String(scheduledAtRaw))
+      : null;
+
+    if (!scheduledDate || Number.isNaN(scheduledDate.getTime())) {
+      return ctx.badRequest(
+        "scheduled_at wajib diisi dengan tanggal & waktu valid",
+      );
+    }
+    if (scheduledDate.getTime() <= Date.now()) {
+      return ctx.badRequest("scheduled_at harus di masa depan");
+    }
+
+    const profile = await actorProfile(ctx);
+    return transition(ctx, ["approved", "scheduled"], "scheduled", {
+      action: "scheduled",
+      profile,
+      extra: {
+        scheduled_at: scheduledDate.toISOString(),
+      },
+    });
   },
 
   // Submit dan resubmit
@@ -230,35 +372,48 @@ export default {
     });
   },
 
+  // Mendukung publikasi dari status approved maupun impromptu dari scheduled
   async publish(ctx: any) {
     const article: any = await docs().findOne({
       documentId: ctx.params.id,
       status: "draft",
     });
     if (!article) return ctx.notFound();
-    if (article.review_status !== "approved") {
-      return ctx.badRequest("Artikel belum approved");
+    if (!["approved", "scheduled"].includes(article.review_status)) {
+      return ctx.badRequest(
+        "Artikel harus berstatus approved atau scheduled untuk dipublikasikan",
+      );
     }
 
+    const profile = await actorProfile(ctx);
     const prevHistory = Array.isArray(article.review_history)
       ? article.review_history
       : [];
-    const publishEntry = buildHistoryEntry(ctx, null, {
+    const publishEntry = buildHistoryEntry(ctx, profile, {
       action: "published",
       from_status: article.review_status,
       to_status: "published",
-      comment: null,
+      comment:
+        article.review_status === "scheduled" ? "Impromptu publication" : null,
     });
 
+    const nowIso = new Date().toISOString();
     await docs().update({
       documentId: ctx.params.id,
       status: "draft",
       data: {
         review_status: "published",
+        post_date: article.post_date ?? nowIso,
         review_history: [...prevHistory, publishEntry],
       } as any,
     });
     await docs().publish({ documentId: ctx.params.id });
-    return { data: { documentId: ctx.params.id, review_status: "published" } };
+    return {
+      data: {
+        documentId: ctx.params.id,
+        review_status: "published",
+        post_date: article.post_date ?? nowIso,
+      },
+    };
   },
 };

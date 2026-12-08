@@ -511,6 +511,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'article.chat-bubble',
       true
     >;
+    latest_check_date: Schema.Attribute.DateTime;
     lead_text: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -518,11 +519,19 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'api::article.article'
     > &
       Schema.Attribute.Private;
+    meta_description: Schema.Attribute.Text;
+    page_type: Schema.Attribute.Enumeration<['seo_page', 'non_seo_page']> &
+      Schema.Attribute.DefaultTo<'non_seo_page'>;
+    post_date: Schema.Attribute.DateTime;
     primary_category: Schema.Attribute.Relation<
       'manyToOne',
       'api::category.category'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    related_articles: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::article.article'
+    >;
     review_history: Schema.Attribute.JSON & Schema.Attribute.Private;
     review_notes: Schema.Attribute.Text & Schema.Attribute.Private;
     review_status: Schema.Attribute.Enumeration<
@@ -541,6 +550,9 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::writer-profile.writer-profile'
     >;
+    revision_date: Schema.Attribute.DateTime;
+    scheduled_at: Schema.Attribute.DateTime;
+    seo_title: Schema.Attribute.String;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     source_reference: Schema.Attribute.Text;
     stocks_mentioned: Schema.Attribute.Relation<

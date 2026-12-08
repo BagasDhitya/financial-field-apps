@@ -98,6 +98,34 @@
       "type": "component",
       "component": "article.video",
       "repeatable": false
+    },
+    "seo_title": {
+      "type": "string"
+    },
+    "meta_description": {
+      "type": "text"
+    },
+    "page_type": {
+      "type": "enumeration",
+      "enum": ["seo_page", "non_seo_page"],
+      "default": "non_seo_page"
+    },
+    "post_date": {
+      "type": "datetime"
+    },
+    "revision_date": {
+      "type": "datetime"
+    },
+    "latest_check_date": {
+      "type": "datetime"
+    },
+    "scheduled_at": {
+      "type": "datetime"
+    },
+    "related_articles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::article.article"
     }
   }
 }

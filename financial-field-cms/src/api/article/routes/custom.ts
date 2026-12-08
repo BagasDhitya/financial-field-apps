@@ -21,6 +21,12 @@ export default {
     },
     {
       method: "POST",
+      path: "/articles/:id/schedule",
+      handler: "custom.schedule",
+      config: { policies: only("admin") },
+    },
+    {
+      method: "POST",
       path: "/articles/:id/submit",
       handler: "custom.submit",
       config: { policies: owns("draft", "revision_required") },

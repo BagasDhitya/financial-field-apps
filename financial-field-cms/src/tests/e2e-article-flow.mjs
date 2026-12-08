@@ -744,6 +744,191 @@ export async function runArticleFlowTests({
       }
     }
 
+    setSection("Artikel: SEO, Tanggal Editorial & Related Articles");
+    {
+      const seoTitle = "Panduan Lengkap SEO Artikel 2026";
+      const metaDesc = "Ringkasan strategi SEO dan jadwal tayang editorial.";
+      const customSlug = `e2e-seo-slug-${Date.now()}`;
+      const postDateIso = "2026-12-08T10:00:00.000Z";
+      const revisionDateIso = "2026-12-08T12:00:00.000Z";
+      const latestCheckIso = "2026-12-08T14:00:00.000Z";
+
+      // 1. Admin mengupdate SEO, tanggal editorial, dan slug unik lewat endpoint khusus
+      r = await call(
+        "PATCH",
+        `/api/articles/${catArticleId}/publication-properties`,
+        jwtAdmin,
+        {
+          data: {
+            slug: customSlug,
+            seo_title: seoTitle,
+            meta_description: metaDesc,
+            page_type: "seo_page",
+            post_date: postDateIso,
+            revision_date: revisionDateIso,
+            latest_check_date: latestCheckIso,
+          },
+        },
+      );
+      expectStatus(
+        "Admin mengupdate properti SEO, slug & tanggal editorial (200)",
+        r,
+        200,
+      );
+      check(
+        "Field SEO & tanggal editorial tersimpan dengan benar",
+        r.json?.data?.seo_title === seoTitle &&
+          r.json?.data?.meta_description === metaDesc &&
+          r.json?.data?.page_type === "seo_page" &&
+          r.json?.data?.slug === customSlug &&
+          Boolean(r.json?.data?.post_date),
+        `page_type: ${r.json?.data?.page_type}, slug: ${r.json?.data?.slug}`,
+      );
+
+      // 2. Slug duplikat secara global ditolak (400)
+      r = await call(
+        "PATCH",
+        `/api/articles/${catArticleId}/publication-properties`,
+        jwtAdmin,
+        {
+          data: { slug },
+        },
+      );
+      expectStatus("Slug duplikat secara global ditolak (400)", r, 400);
+
+      // 3. Validasi related_articles: artikel draft/non-published ditolak (400)
+      r = await call(
+        "PATCH",
+        `/api/articles/${catArticleId}/publication-properties`,
+        jwtAdmin,
+        {
+          data: { related_articles: [insightDocId] },
+        },
+      );
+      expectStatus(
+        "Related article yang belum published ditolak (400)",
+        r,
+        400,
+      );
+
+      // 4. Validasi related_articles: maksimal 7 artikel ditolak jika > 7 (400)
+      const pubListRes = await call(
+        "GET",
+        "/api/articles?pagination[pageSize]=10",
+        null,
+      );
+      const publishedDocs = Array.isArray(pubListRes.json?.data)
+        ? pubListRes.json.data.map((item) => item?.documentId).filter(Boolean)
+        : [];
+      const basePublishedId = publishedDocs[0] ?? id;
+
+      if (basePublishedId) {
+        const tooManyRelated = Array.from({ length: 8 }, (_, idx) =>
+          idx === 0 ? basePublishedId : `${basePublishedId}-extra-${idx}`,
+        );
+        r = await call(
+          "PATCH",
+          `/api/articles/${catArticleId}/publication-properties`,
+          jwtAdmin,
+          {
+            data: { related_articles: tooManyRelated },
+          },
+        );
+        expectStatus(
+          "Related articles lebih dari 7 item ditolak (400)",
+          r,
+          400,
+        );
+
+        // 5. Related article berstatus published diterima (200)
+        r = await call(
+          "PATCH",
+          `/api/articles/${catArticleId}/publication-properties`,
+          jwtAdmin,
+          {
+            data: { related_articles: [basePublishedId] },
+          },
+        );
+        expectStatus(
+          "Related article berstatus published diterima (200)",
+          r,
+          200,
+        );
+      }
+    }
+
+    setSection("Artikel: Scheduled & Impromptu Publication");
+    {
+      // Siapkan artikel terpisah agar alur approved -> scheduled -> impromptu publish teruji bersih
+      const schedSlug = `e2e-sched-${Date.now()}`;
+      let schedRes = await call("POST", "/api/articles", jwtA, {
+        data: {
+          title: "Artikel Uji Scheduled & Impromptu",
+          slug: schedSlug,
+          lead_text: "Tes penjadwalan publikasi",
+          article_type: "standard",
+        },
+      });
+      const schedDocId = schedRes.json?.data?.documentId;
+      check(
+        "Writer A membuat draf untuk tes scheduled publication (200)",
+        schedRes.status === 200 && Boolean(schedDocId),
+        `status ${schedRes.status}`,
+      );
+
+      if (schedDocId) {
+        await call("POST", `/api/articles/${schedDocId}/submit`, jwtA);
+        await call("POST", `/api/articles/${schedDocId}/start-review`, jwtCfp);
+        await call("POST", `/api/articles/${schedDocId}/approve`, jwtCfp, {
+          notes: "Siap dijadwalkan",
+        });
+
+        // Writer dilarang menjadwalkan artikel (403)
+        const futureDate = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+        r = await call("POST", `/api/articles/${schedDocId}/schedule`, jwtA, {
+          scheduled_at: futureDate,
+        });
+        expectStatus("Writer ditolak menjadwalkan artikel (403)", r, 403);
+
+        // Waktu jadwal di masa lalu ditolak (400)
+        const pastDate = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+        r = await call(
+          "POST",
+          `/api/articles/${schedDocId}/schedule`,
+          jwtAdmin,
+          { scheduled_at: pastDate },
+        );
+        expectStatus("scheduled_at di masa lalu ditolak (400)", r, 400);
+
+        // Admin menjadwalkan artikel approved menjadi scheduled (200)
+        r = await call(
+          "POST",
+          `/api/articles/${schedDocId}/schedule`,
+          jwtAdmin,
+          { scheduled_at: futureDate },
+        );
+        expectStatus("Admin menjadwalkan artikel approved (200)", r, 200);
+        check(
+          "Status artikel berubah menjadi scheduled",
+          r.json?.data?.review_status === "scheduled",
+          `Actual review_status: ${r.json?.data?.review_status}`,
+        );
+
+        // Impromptu publication: Admin memublikasikan langsung artikel scheduled (200)
+        r = await call("POST", `/api/articles/${schedDocId}/publish`, jwtAdmin);
+        expectStatus(
+          "Admin melakukan impromptu publish dari status scheduled (200)",
+          r,
+          200,
+        );
+        check(
+          "Status artikel berubah menjadi published setelah impromptu publish",
+          r.json?.data?.review_status === "published",
+          `Actual review_status: ${r.json?.data?.review_status}`,
+        );
+      }
+    }
+
     setSection("Artikel: Setelah Terbit");
     r = await call("PUT", `/api/articles/${id}`, jwtA, {
       data: { title: "Edit setelah terbit" },
