@@ -23,6 +23,9 @@
     "lead_text": {
       "type": "text"
     },
+    "source_reference": {
+      "type": "text"
+    },
     "content": {
       "type": "blocks"
     },

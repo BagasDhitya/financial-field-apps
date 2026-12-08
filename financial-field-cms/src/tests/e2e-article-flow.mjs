@@ -443,6 +443,169 @@ export async function runArticleFlowTests({
       `review_history: ${pubItem?.review_history}, review_notes: ${pubItem?.review_notes}`,
     );
 
+    setSection("Artikel: Aktivitas & Insight Konten");
+    const insightContent = [
+      {
+        type: "heading",
+        level: 1,
+        children: [{ type: "text", text: "Judul Utama H1" }],
+      },
+      {
+        type: "heading",
+        level: 2,
+        children: [{ type: "text", text: "Bab Pertama" }],
+      },
+      {
+        type: "paragraph",
+        children: [
+          {
+            type: "text",
+            text: "Ini adalah paragraf contoh dengan delapan kata.",
+          },
+        ],
+      },
+      {
+        type: "heading",
+        level: 3,
+        children: [{ type: "text", text: "Sub Bab Detail" }],
+      },
+      {
+        type: "heading",
+        level: 2,
+        children: [{ type: "text", text: "Bab Pertama" }],
+      },
+    ];
+
+    r = await call("POST", "/api/articles", jwtA, {
+      data: {
+        title: `E2E Insight Artikel ${Date.now()}`,
+        slug: `${slug}-insight`,
+        lead_text: "Tes hitung kata dan heading",
+        article_type: "standard",
+        content: insightContent,
+      },
+    });
+    const insightDocId = r.json?.data?.documentId;
+    check(
+      "Writer A membuat draf terstruktur H2/H3 (200)",
+      r.status === 200 && !!insightDocId,
+      `status ${r.status}`,
+    );
+
+    r = await call("GET", "/api/my-activities", null);
+    check(
+      "Akses /api/my-activities tanpa token ditolak (401/403)",
+      r.status === 401 || r.status === 403,
+      `Actual status: ${r.status}`,
+    );
+
+    r = await call("GET", "/api/my-activities", jwtCfp);
+    expectStatus("CFP ditolak akses /api/my-activities (403)", r, 403);
+
+    r = await call("GET", "/api/my-activities", jwtAdmin);
+    expectStatus("Admin ditolak akses /api/my-activities (403)", r, 403);
+
+    r = await call("GET", "/api/my-activities?includeInsights=true", jwtA);
+    expectStatus("Writer A mengakses /api/my-activities (200)", r, 200);
+    const actDataA = r.json?.data ?? {};
+    const activitiesA = Array.isArray(actDataA.activities)
+      ? actDataA.activities
+      : [];
+    const insightsA = Array.isArray(actDataA.articleInsights)
+      ? actDataA.articleInsights
+      : [];
+    const targetInsight = insightsA.find(
+      (item) => item.documentId === insightDocId,
+    );
+
+    check(
+      "Summary status memuat jumlah artikel published Writer A",
+      typeof actDataA.summary?.published === "number" &&
+        actDataA.summary.published >= 1,
+      `published count: ${actDataA.summary?.published}`,
+    );
+    check(
+      "Activities diurutkan dari yang terbaru (published paling atas)",
+      activitiesA.length >= 7 && activitiesA[0]?.action === "published",
+      `total activities: ${activitiesA.length}, latest: ${activitiesA[0]?.action}`,
+    );
+    check(
+      "wordCount menghitung total kata dari Blocks dengan akurat",
+      targetInsight?.wordCount === 17,
+      `expected 17, got ${targetInsight?.wordCount}`,
+    );
+
+    const extractedHeadings = Array.isArray(targetInsight?.headings)
+      ? targetInsight.headings
+      : [];
+    check(
+      "Ekstraksi heading hanya mengambil H2/H3 dan membuat anchorId unik",
+      extractedHeadings.length === 3 &&
+        extractedHeadings[0]?.level === 2 &&
+        extractedHeadings[0]?.anchorId === "bab-pertama" &&
+        extractedHeadings[1]?.level === 3 &&
+        extractedHeadings[1]?.anchorId === "sub-bab-detail" &&
+        extractedHeadings[2]?.level === 2 &&
+        extractedHeadings[2]?.anchorId === "bab-pertama-2",
+      `headings: ${JSON.stringify(extractedHeadings.map((h) => ({ level: h.level, id: h.anchorId })))}`,
+    );
+
+    const sourceRefText =
+      "Laporan Tahunan OJK 2026 - https://example.test/ojk-2026";
+    r = await call("PUT", `/api/articles/${insightDocId}`, jwtA, {
+      data: {
+        source_reference: sourceRefText,
+      },
+    });
+    expectStatus("Writer A menyimpan source_reference pada draf (200)", r, 200);
+
+    r = await call("GET", "/api/my-activities?includeInsights=true", jwtA);
+    const updatedInsight = (r.json?.data?.articleInsights ?? []).find(
+      (item) => item.documentId === insightDocId,
+    );
+    check(
+      "source_reference terbaca di insight artikel Writer A",
+      updatedInsight?.hasSourceReference === true &&
+        updatedInsight?.sourceReference === sourceRefText,
+      `sourceReference: ${updatedInsight?.sourceReference}`,
+    );
+
+    r = await call("GET", "/api/my-activities?includeInsights=true", jwtB);
+    const writerBLeaked = (r.json?.data?.articleInsights ?? []).some(
+      (item) => item.documentId === insightDocId,
+    );
+    check(
+      "Artikel Writer A tidak muncul di /api/my-activities Writer B",
+      r.status === 200 && !writerBLeaked,
+      `status ${r.status}, leaked: ${writerBLeaked}`,
+    );
+
+    r = await call("GET", "/api/review-activities", jwtCfp);
+    check(
+      "CFP mengakses /api/review-activities (200)",
+      r.status === 200 && r.json?.data?.role === "cfp",
+      `status ${r.status}`,
+    );
+    r = await call("GET", "/api/review-activities", jwtA);
+    expectStatus("Writer ditolak akses /api/review-activities (403)", r, 403);
+    r = await call("GET", "/api/review-activities", jwtAdmin);
+    expectStatus("Admin ditolak akses /api/review-activities (403)", r, 403);
+
+    r = await call("GET", "/api/publication-activities", jwtAdmin);
+    check(
+      "Admin mengakses /api/publication-activities (200)",
+      r.status === 200 && r.json?.data?.role === "admin",
+      `status ${r.status}`,
+    );
+    r = await call("GET", "/api/publication-activities", jwtA);
+    expectStatus(
+      "Writer ditolak akses /api/publication-activities (403)",
+      r,
+      403,
+    );
+    r = await call("GET", "/api/publication-activities", jwtCfp);
+    expectStatus("CFP ditolak akses /api/publication-activities (403)", r, 403);
+
     setSection("Artikel: Setelah Terbit");
     r = await call("PUT", `/api/articles/${id}`, jwtA, {
       data: { title: "Edit setelah terbit" },
@@ -466,6 +629,12 @@ export async function runArticleFlowTests({
       r = await call("DELETE", `/api/articles/${noTitleId}`, jwtA);
       console.log(
         `  info  hapus artikel tanpa judul (draft) oleh Writer A: ${r.status}`,
+      );
+    }
+    if (insightDocId) {
+      r = await call("DELETE", `/api/articles/${insightDocId}`, jwtA);
+      console.log(
+        `  info  hapus artikel insight (draft) oleh Writer A: ${r.status}`,
       );
     }
     console.log(
