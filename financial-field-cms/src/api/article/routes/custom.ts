@@ -20,6 +20,24 @@ export default {
       config: { policies: only("admin") },
     },
     {
+      method: "GET",
+      path: "/archived-articles",
+      handler: "custom.archivedArticles",
+      config: { policies: only("admin") },
+    },
+    {
+      method: "GET",
+      path: "/articles/:id/history",
+      handler: "custom.articleHistory",
+      config: { policies: only("cfp", "admin") },
+    },
+    {
+      method: "POST",
+      path: "/articles/:id/archive",
+      handler: "custom.archive",
+      config: { policies: only("admin") },
+    },
+    {
       method: "POST",
       path: "/articles/:id/schedule",
       handler: "custom.schedule",
