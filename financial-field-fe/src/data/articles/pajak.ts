@@ -13,18 +13,18 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Keringanan PPh 21 Diperluas & PTKP Dikaji Naik',
 			channel: 'CNN Indonesia',
-			uploadedAt: '2026-10-07T06:45:32.000Z',
+			uploaded_at: '2026-10-07T06:45:32.000Z',
 			duration: 'PT6M31S',
 			caption:
 				'Berita CNN Indonesia: pemerintah berencana melanjutkan keringanan PPh 21 bagi pekerja bergaji di bawah Rp10 juta per bulan pada 2027, sambil mengkaji penyesuaian batas Penghasilan Tidak Kena Pajak (PTKP), salah satu pengurang utama dalam pajak karyawan.',
-			embedUrl: 'https://www.youtube.com/embed/lwNXYFoSjxU',
+			embed_url: 'https://www.youtube.com/embed/lwNXYFoSjxU',
 		},
 		primary_category: 'pajak-pengurang',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['pajak-karyawan', 'gaji'],
-		first_published_at: '2026-11-09T00:00:00.000Z',
-		last_reviewed_at: '2026-11-09T01:00:00.000Z',
+		post_date: '2026-11-09T00:00:00.000Z',
+		latest_check_date: '2026-11-09T01:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Pengurang penghasilan kena pajak adalah pos yang mengurangi dasar pengenaan pajak sebelum tarif dihitung.',
@@ -147,18 +147,18 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Heboh Hitungan Pajak Baru TER PPh 21 bikin Gaji Turun, Benarkah?',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2024-01-29T06:07:49.000Z',
+			uploaded_at: '2024-01-29T06:07:49.000Z',
 			duration: 'PT5M18S',
 			caption:
 				'Liputan CNBC Indonesia tentang skema tarif efektif rata-rata (TER) PPh 21 yang mulai berlaku Januari 2024, saat sebagian pegawai mendapati gaji bersihnya turun. Konteks yang berguna sebelum membaca angka PPh 21 di slip gaji Anda.',
-			embedUrl: 'https://www.youtube.com/embed/gqHcGFd0FNg',
+			embed_url: 'https://www.youtube.com/embed/gqHcGFd0FNg',
 		},
 		primary_category: 'pajak-pph21',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['pajak-karyawan', 'gaji'],
-		first_published_at: '2026-11-07T14:00:00.000Z',
-		last_reviewed_at: '2026-11-08T14:00:00.000Z',
+		post_date: '2026-11-07T14:00:00.000Z',
+		latest_check_date: '2026-11-08T14:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Angka PPh 21 di slip gaji berasal dari penghasilan bruto yang dikurangi pengurang tertentu, lalu dikenai tarif.',
@@ -281,19 +281,19 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Tutorial Coretax Resmi : Panduan SPT Tahunan Wajib Pajak Orang Pribadi - Karyawan',
 			channel: 'Direktorat Jenderal Pajak',
-			uploadedAt: '2025-09-29T07:52:49.000Z',
+			uploaded_at: '2025-09-29T07:52:49.000Z',
 			duration: 'PT16M46S',
 			caption:
 				'Tutorial resmi Direktorat Jenderal Pajak untuk melaporkan SPT Tahunan karyawan dengan satu pemberi kerja melalui Coretax: dari menyiapkan dokumen dan membuat konsep SPT hingga mengisi dan menyampaikannya.',
-			embedUrl: 'https://www.youtube.com/embed/vfXixW3BNqM',
+			embed_url: 'https://www.youtube.com/embed/vfXixW3BNqM',
 		},
 		primary_category: 'pajak-spt-tahunan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['spt'],
-		first_published_at: '2026-11-06T04:00:00.000Z',
-		content_updated_at: '2026-11-09T01:00:00.000Z',
-		last_reviewed_at: '2026-11-07T04:00:00.000Z',
+		post_date: '2026-11-06T04:00:00.000Z',
+		revision_date: '2026-11-09T01:00:00.000Z',
+		latest_check_date: '2026-11-07T04:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Mengisi SPT Tahunan pertama kali dimulai dari menyiapkan bukti potong dan daftar harta, lalu mengisi formulir secara berurutan.',
@@ -422,18 +422,18 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Ngobrolin Zakat Pengurang Pajak?',
 			channel: 'KPP Pratama Yogyakarta',
-			uploadedAt: '2025-08-20T06:23:52.000Z',
+			uploaded_at: '2025-08-20T06:23:52.000Z',
 			duration: 'PT20M16S',
 			caption:
 				'Siniar KPP Pratama Yogyakarta, kantor Direktorat Jenderal Pajak, tentang zakat yang dibayarkan melalui BAZNAS sebagai pengurang dalam penghitungan Pajak Penghasilan dan cara memanfaatkannya.',
-			embedUrl: 'https://www.youtube.com/embed/BEwz-GpVvWA',
+			embed_url: 'https://www.youtube.com/embed/BEwz-GpVvWA',
 		},
 		primary_category: 'pajak-zakat-donasi',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['spt'],
-		first_published_at: '2026-11-04T18:00:00.000Z',
-		last_reviewed_at: '2026-11-05T18:00:00.000Z',
+		post_date: '2026-11-04T18:00:00.000Z',
+		latest_check_date: '2026-11-05T18:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Zakat dan sumbangan tertentu dapat diperhitungkan sebagai pengurang jika dibayarkan melalui lembaga yang memenuhi syarat.',
@@ -557,16 +557,16 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: '2 Pajak Baru Kendaraan Bermotor Berlaku Mulai 5 Januari 2025',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2025-01-06T03:12:51.000Z',
+			uploaded_at: '2025-01-06T03:12:51.000Z',
 			duration: 'PT1M28S',
 			caption:
 				'Berita CNBC Indonesia saat dua pajak baru kendaraan bermotor mulai berlaku pada 5 Januari 2025. Rinciannya tercantum pada tagihan pajak kendaraan Anda.',
-			embedUrl: 'https://www.youtube.com/embed/IgavgIkqpqw',
+			embed_url: 'https://www.youtube.com/embed/IgavgIkqpqw',
 		},
 		primary_category: 'pajak-lainnya',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
-		first_published_at: '2026-11-03T08:00:00.000Z',
+		post_date: '2026-11-03T08:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Tanggal jatuh tempo pajak kendaraan tercantum di dokumen kendaraan dan sebaiknya dicatat di kalender keluarga.',
@@ -674,19 +674,19 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'DJP Jamin Tak Ada Tambahan Pajak Baru di TER PPh 21 Hanya Permudah Perhitungan',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2024-01-29T07:49:29.000Z',
+			uploaded_at: '2024-01-29T07:49:29.000Z',
 			duration: 'PT10M36S',
 			caption:
 				'Direktur Penyuluhan, Pelayanan, dan Hubungan Masyarakat DJP menjelaskan di CNBC Indonesia bahwa TER PPh 21 hanya mempermudah penghitungan bulanan oleh pemberi kerja dan tidak menambah total pajak yang dibayar.',
-			embedUrl: 'https://www.youtube.com/embed/DFWIrR_te-M',
+			embed_url: 'https://www.youtube.com/embed/DFWIrR_te-M',
 		},
 		primary_category: 'pajak-pph21',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['pajak-karyawan', 'gaji'],
-		first_published_at: '2026-11-01T22:00:00.000Z',
-		content_updated_at: '2026-11-04T22:00:00.000Z',
-		last_reviewed_at: '2026-11-02T22:00:00.000Z',
+		post_date: '2026-11-01T22:00:00.000Z',
+		revision_date: '2026-11-04T22:00:00.000Z',
+		latest_check_date: '2026-11-02T22:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Ketika gaji naik, potongan pajak biasanya ikut naik, tetapi kenaikannya tidak selalu sebanding dengan kenaikan gaji.',
@@ -794,18 +794,18 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'DJP Hapus Denda Telat Lapor SPT Orang Pribadi Hingga 30 April 2026',
 			channel: 'CNN Indonesia',
-			uploadedAt: '2026-03-30T08:30:01.000Z',
+			uploaded_at: '2026-03-30T08:30:01.000Z',
 			duration: 'PT1M56S',
 			caption:
 				'Berita CNN Indonesia: DJP memperpanjang batas pelaporan SPT Tahunan orang pribadi tahun pajak 2025 hingga 30 April 2026 tanpa denda keterlambatan. Terlambat melapor termasuk kesalahan yang paling sering terjadi.',
-			embedUrl: 'https://www.youtube.com/embed/2UZan2cIl8M',
+			embed_url: 'https://www.youtube.com/embed/2UZan2cIl8M',
 		},
 		primary_category: 'pajak-spt-tahunan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['spt'],
-		first_published_at: '2026-10-31T12:00:00.000Z',
-		last_reviewed_at: '2026-11-01T12:00:00.000Z',
+		post_date: '2026-10-31T12:00:00.000Z',
+		latest_check_date: '2026-11-01T12:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Kesalahan lapor SPT yang paling sering adalah data harta yang tidak lengkap dan bukti potong yang terlewat.',
@@ -928,7 +928,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		primary_category: 'pajak-pengurang',
 		author: 'tim-redaksi',
 		tags: ['pajak-karyawan'],
-		first_published_at: '2026-10-30T02:00:00.000Z',
+		post_date: '2026-10-30T02:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Bukti potong, bukti pembayaran, dan dokumen harta sebaiknya disimpan rapi selama beberapa tahun.',
@@ -1037,8 +1037,8 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['gaji'],
-		first_published_at: '2026-10-28T16:00:00.000Z',
-		last_reviewed_at: '2026-10-29T16:00:00.000Z',
+		post_date: '2026-10-28T16:00:00.000Z',
+		latest_check_date: '2026-10-29T16:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Hadiah undian dan bonus umumnya tetap dikenai pajak, sehingga jumlah yang diterima bisa lebih kecil dari yang diumumkan.',
@@ -1151,7 +1151,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		primary_category: 'pajak',
 		author: 'tim-redaksi',
 		tags: ['spt', 'anggaran-bulanan'],
-		first_published_at: '2026-10-27T06:00:00.000Z',
+		post_date: '2026-10-27T06:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Kalender pajak pribadi membantu mengingat tanggal lapor dan bayar sehingga tidak ada denda yang tidak perlu.',
@@ -1251,18 +1251,18 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Panduan Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)',
 			channel: 'Direktorat Jenderal Pajak',
-			uploadedAt: '2026-02-04T08:25:47.000Z',
+			uploaded_at: '2026-02-04T08:25:47.000Z',
 			duration: 'PT9M25S',
 			caption:
 				'Panduan resmi Direktorat Jenderal Pajak tentang Norma Penghitungan Penghasilan Neto (NPPN): syarat penggunaannya bagi pekerja bebas yang tidak menyelenggarakan pembukuan, dan cara menyampaikan pemberitahuannya melalui Coretax.',
-			embedUrl: 'https://www.youtube.com/embed/XAfcjOiVcX0',
+			embed_url: 'https://www.youtube.com/embed/XAfcjOiVcX0',
 		},
 		primary_category: 'pajak-pph21',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['gaji'],
-		first_published_at: '2026-10-25T20:00:00.000Z',
-		last_reviewed_at: '2026-10-26T20:00:00.000Z',
+		post_date: '2026-10-25T20:00:00.000Z',
+		latest_check_date: '2026-10-26T20:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Pekerja lepas biasanya lebih banyak mengurus pencatatan pajaknya sendiri dibandingkan karyawan tetap.',
@@ -1386,8 +1386,8 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['spt'],
-		first_published_at: '2026-10-24T10:00:00.000Z',
-		last_reviewed_at: '2026-10-25T10:00:00.000Z',
+		post_date: '2026-10-24T10:00:00.000Z',
+		latest_check_date: '2026-10-25T10:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Status SPT menunjukkan selisih antara pajak terutang dan pajak yang sudah dipotong atau dibayar.',
@@ -1512,8 +1512,8 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['spt'],
-		first_published_at: '2026-10-23T00:00:00.000Z',
-		last_reviewed_at: '2026-10-24T00:00:00.000Z',
+		post_date: '2026-10-23T00:00:00.000Z',
+		latest_check_date: '2026-10-24T00:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Bukti setor zakat perlu memuat identitas pembayar, jumlah, tanggal, dan nama lembaga penerima.',
@@ -1625,8 +1625,8 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['pajak-karyawan'],
-		first_published_at: '2026-10-21T14:00:00.000Z',
-		last_reviewed_at: '2026-10-22T14:00:00.000Z',
+		post_date: '2026-10-21T14:00:00.000Z',
+		latest_check_date: '2026-10-22T14:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Istilah pajak menjadi lebih mudah dipahami jika dikelompokkan menurut tahap: penghasilan, pengurang, tarif, dan pelaporan.',
@@ -1725,7 +1725,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		primary_category: 'pajak-spt-tahunan',
 		author: 'tim-redaksi',
 		tags: ['spt', 'pajak-karyawan'],
-		first_published_at: '2026-10-22T09:00:00.000Z',
+		post_date: '2026-10-22T09:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Minta bukti potong tahunan dari setiap pemberi kerja sebelum mulai mengisi SPT.',

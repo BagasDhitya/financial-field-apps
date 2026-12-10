@@ -35,7 +35,7 @@ export type SeoEntry = {
 /**
  * `article.video` component (CMS-30, built by the CMS developer as Article
  * `video`): a YouTube video shown at the top of the article. Everything but
- * `embedUrl` is copied from the video's YouTube page, so the credit and the
+ * `embed_url` is copied from the video's YouTube page, so the credit and the
  * structured data match what readers see there.
  */
 export type VideoEntry = {
@@ -44,13 +44,13 @@ export type VideoEntry = {
 	/** The channel that published it: the credit line. */
 	channel: string;
 	/** ISO 8601 in UTC, YouTube's publish time; shown in WIB. */
-	uploadedAt: string;
+	uploaded_at: string;
 	/** ISO 8601 duration, e.g. `PT10M26S`. */
 	duration: string;
 	/** One or two sentences from the editor: what the video shows and why it is here. */
 	caption: string;
 	/** The embed link, `https://www.youtube.com/embed/<id>`. */
-	embedUrl: string;
+	embed_url: string;
 };
 
 /**
@@ -86,18 +86,25 @@ export type ArticleEntry = {
 	categories?: string[];
 	/** Writer profile slug. */
 	author: string;
-	/** Writer profile slug. Shown only together with `last_reviewed_at` (REQ-ART-002). */
+	/** Writer profile slug. Shown only together with `latest_check_date` (REQ-ART-002). */
 	reviewer?: string;
 	/** Tag slugs. */
 	tags: string[];
 	/** Ticker symbols (src/data/stock-tickers.ts). */
 	stocks_mentioned?: string[];
-	/** ISO 8601, first publication (planned CMS-09). Also the entry's `publishedAt`. */
-	first_published_at: string;
-	/** ISO 8601, last substantive update (planned CMS-09). */
-	content_updated_at?: string;
-	/** ISO 8601, when the reviewer's fact-check was recorded (planned CMS-09). */
-	last_reviewed_at?: string;
+	/**
+	 * ISO 8601, first publication (CMS-09, built as `post_date`: the CMS sets
+	 * it on the first publish when empty). Also the entry's `publishedAt`.
+	 */
+	post_date: string;
+	/** ISO 8601, last substantive update (CMS-09, built as `revision_date`, set by an admin). */
+	revision_date?: string;
+	/** ISO 8601, when the reviewer's check was recorded (CMS-09, built as `latest_check_date`). */
+	latest_check_date?: string;
+	/** The article's own meta title (CMS-01 for articles, built as a plain field). */
+	seo_title?: string;
+	/** The article's own meta description (CMS-01 for articles, built as a plain field). */
+	meta_description?: string;
 	/** PR articles only (planned CMS-06). */
 	sponsor_name?: string;
 	sponsor_url?: string;

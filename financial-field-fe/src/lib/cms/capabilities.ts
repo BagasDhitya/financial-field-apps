@@ -8,12 +8,12 @@ import { env } from '@/lib/env';
  * `CMS_CAPABILITIES` once its change is merged and deployed.
  */
 export const CMS_CAPABILITIES = [
-	'seo', // CMS-01
+	'seo', // CMS-01: the `seo` component (articles have `seo_title`/`meta_description` without it)
 	'editorial', // CMS-05
 	'sponsor', // CMS-06
 	'faq', // CMS-07
 	'sources', // CMS-08
-	'dates', // CMS-09
+	'dates', // CMS-09, built as `post_date`, `revision_date`, `latest_check_date`
 	'takeaways', // CMS-10
 	'corrections', // CMS-10
 	'author-profile', // CMS-11

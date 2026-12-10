@@ -13,18 +13,18 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Tips Memulai Investasi Reksa Dana Bagi Pemula',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2023-10-28T04:00:09.000Z',
+			uploaded_at: '2023-10-28T04:00:09.000Z',
 			duration: 'PT10M26S',
 			caption:
 				'Liputan CNBC Indonesia tentang cara kerja reksa dana, yang dikelola oleh manajer investasi, dan tips memulai investasi reksa dana bagi pemula.',
-			embedUrl: 'https://www.youtube.com/embed/FIAXLR8eiEo',
+			embed_url: 'https://www.youtube.com/embed/FIAXLR8eiEo',
 		},
 		primary_category: 'investasi-reksa-dana',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['reksa-dana', 'investasi-pemula'],
-		first_published_at: '2026-09-23T06:00:00.000Z',
-		last_reviewed_at: '2026-09-24T06:00:00.000Z',
+		post_date: '2026-09-23T06:00:00.000Z',
+		latest_check_date: '2026-09-24T06:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Investasi rutin bulanan membantu pemula membangun kebiasaan dan mengurangi tekanan untuk menebak waktu terbaik membeli.',
@@ -150,7 +150,7 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		primary_category: 'investasi-properti',
 		author: 'tim-redaksi',
 		tags: ['investasi-pemula'],
-		first_published_at: '2026-09-21T20:00:00.000Z',
+		post_date: '2026-09-21T20:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Imbal hasil properti sewa dihitung dari pendapatan sewa bersih dibandingkan harga dan biaya kepemilikan properti.',
@@ -258,7 +258,7 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		primary_category: 'investasi-saham-valas',
 		author: 'tim-redaksi',
 		tags: ['saham', 'investasi-pemula'],
-		first_published_at: '2026-09-20T10:00:00.000Z',
+		post_date: '2026-09-20T10:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Mulailah dengan dana yang tidak dibutuhkan dalam lima tahun ke depan, setelah dana darurat terkumpul.',
@@ -379,18 +379,18 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Mana lebih Profit, Investasi di Obligasi, Deposito Vs Emas?',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2025-04-15T11:45:01.000Z',
+			uploaded_at: '2025-04-15T11:45:01.000Z',
 			duration: 'PT10M46S',
 			caption:
 				'Equity Analyst CNBC Indonesia membandingkan investasi emas dengan obligasi dan deposito, di tengah kenaikan harga emas yang tajam pada awal 2025.',
-			embedUrl: 'https://www.youtube.com/embed/4gIY5d5nE8E',
+			embed_url: 'https://www.youtube.com/embed/4gIY5d5nE8E',
 		},
 		primary_category: 'investasi-lainnya',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['investasi-pemula', 'reksa-dana'],
-		first_published_at: '2026-09-19T00:00:00.000Z',
-		last_reviewed_at: '2026-09-20T00:00:00.000Z',
+		post_date: '2026-09-19T00:00:00.000Z',
+		latest_check_date: '2026-09-20T00:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Emas, deposito, dan obligasi ritel memiliki profil risiko dan likuiditas berbeda sehingga cocok untuk tujuan yang berbeda.',
@@ -515,8 +515,8 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['warisan-keluarga'],
-		first_published_at: '2026-09-17T14:00:00.000Z',
-		last_reviewed_at: '2026-09-18T14:00:00.000Z',
+		post_date: '2026-09-17T14:00:00.000Z',
+		latest_check_date: '2026-09-18T14:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Menjual tanah warisan memerlukan kesepakatan ahli waris dan kelengkapan dokumen sebelum transaksi dilakukan.',

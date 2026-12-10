@@ -13,19 +13,19 @@ export const BISNIS_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Isu UMKM Sulit Dapat KUR, Menkeu Purbaya Bakal Investigasi',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2025-11-05T08:30:12.000Z',
+			uploaded_at: '2025-11-05T08:30:12.000Z',
 			duration: 'PT2M48S',
 			caption:
 				'Berita CNBC Indonesia: Menteri Keuangan akan menyelidiki keluhan UMKM yang sulit mengakses Kredit Usaha Rakyat (KUR), salah satunya karena persyaratan agunan.',
-			embedUrl: 'https://www.youtube.com/embed/PHAuC9Jq6AA',
+			embed_url: 'https://www.youtube.com/embed/PHAuC9Jq6AA',
 		},
 		primary_category: 'bisnis-pembiayaan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['umkm'],
-		first_published_at: '2026-08-20T06:00:00.000Z',
-		content_updated_at: '2026-08-23T06:00:00.000Z',
-		last_reviewed_at: '2026-08-21T06:00:00.000Z',
+		post_date: '2026-08-20T06:00:00.000Z',
+		revision_date: '2026-08-23T06:00:00.000Z',
+		latest_check_date: '2026-08-21T06:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Pilihan modal usaha kecil bergantung pada besar kebutuhan, kecepatan, dan seberapa besar kendali yang ingin dipertahankan.',
@@ -148,7 +148,7 @@ export const BISNIS_ARTICLES: ArticleEntry[] = [
 		primary_category: 'bisnis-pemasaran',
 		author: 'tim-redaksi',
 		tags: ['umkm'],
-		first_published_at: '2026-08-18T20:00:00.000Z',
+		post_date: '2026-08-18T20:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Usaha rumahan dapat dipasarkan dengan anggaran minim melalui pelanggan pertama, ulasan, dan konsistensi konten.',
@@ -261,7 +261,7 @@ export const BISNIS_ARTICLES: ArticleEntry[] = [
 		primary_category: 'bisnis-lainnya',
 		author: 'tim-redaksi',
 		tags: ['umkm'],
-		first_published_at: '2026-08-17T10:00:00.000Z',
+		post_date: '2026-08-17T10:00:00.000Z',
 		key_takeaways: [
 			{ text: 'Buka rekening khusus usaha dan arahkan semua pembayaran pelanggan ke sana.' },
 			{

@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
 test.describe('local API (Strapi REST shape)', () => {
 	test('lists with filters, fields, populate and page meta', async ({ request }) => {
 		const response = await request.get(
-			'/api/articles?filters[primary_category][slug][$in][0]=pajak-pph21&fields[0]=slug&fields[1]=first_published_at&populate[author][fields][0]=full_name&sort[0]=first_published_at:desc&pagination[page]=1&pagination[pageSize]=2',
+			'/api/articles?filters[primary_category][slug][$in][0]=pajak-pph21&fields[0]=slug&fields[1]=post_date&populate[author][fields][0]=full_name&sort[0]=post_date:desc&pagination[page]=1&pagination[pageSize]=2',
 		);
 		expect(response.status()).toBe(200);
 		expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow');
@@ -18,12 +18,12 @@ test.describe('local API (Strapi REST shape)', () => {
 			'id',
 			'documentId',
 			'slug',
-			'first_published_at',
+			'post_date',
 			'author',
 		]);
 		expect(body.data[0].documentId).toMatch(/^[a-z0-9]{24}$/);
 		expect(Object.keys(body.data[0].author)).toEqual(['id', 'documentId', 'full_name']);
-		expect(body.data[0].first_published_at >= body.data[1].first_published_at).toBe(true);
+		expect(body.data[0].post_date >= body.data[1].post_date).toBe(true);
 	});
 
 	test('limit pagination, single types and documentId reads', async ({ request }) => {
@@ -47,32 +47,52 @@ test.describe('local API (Strapi REST shape)', () => {
 
 	test('filters and populates a component (the article video, CMS-30)', async ({ request }) => {
 		const response = await request.get(
-			'/api/articles?filters[video][embedUrl][$notNull]=true&fields[0]=slug&populate[video][fields][0]=embedUrl&pagination[pageSize]=1',
+			'/api/articles?filters[video][embed_url][$notNull]=true&fields[0]=slug&populate[video][fields][0]=embed_url&pagination[pageSize]=1',
 		);
 		const body = await response.json();
 		expect(body.meta.pagination.total).toBe(25);
-		expect(Object.keys(body.data[0].video)).toEqual(['id', 'embedUrl']);
-		expect(body.data[0].video.embedUrl).toMatch(
+		expect(Object.keys(body.data[0].video)).toEqual(['id', 'embed_url']);
+		expect(body.data[0].video.embed_url).toMatch(
 			/^https:\/\/www\.youtube\.com\/embed\/[\w-]{11}$/,
 		);
 		// The CMS developer's component, field for field and in his order.
 		const full = await (
 			await request.get(
-				'/api/articles?filters[video][embedUrl][$notNull]=true&populate[video]=true',
+				'/api/articles?filters[video][embed_url][$notNull]=true&populate[video]=true',
 			)
 		).json();
 		expect(Object.keys(full.data[0].video)).toEqual([
 			'id',
 			'title',
 			'channel',
-			'uploadedAt',
+			'uploaded_at',
 			'duration',
 			'caption',
-			'embedUrl',
+			'embed_url',
 		]);
 		expect(full.data[0].video.duration).toMatch(/^PT(\d+H)?(\d+M)?(\d+S)?$/);
 		const invalid = await request.get('/api/articles?filters[video][bogus]=1');
 		expect(invalid.status()).toBe(400);
+	});
+
+	test('serves the CMS article fields from development, never the private ones', async ({
+		request,
+	}) => {
+		const response = await request.get(
+			'/api/articles?fields[0]=slug&fields[1]=review_status&fields[2]=page_type&fields[3]=scheduled_at&populate[related_articles][fields][0]=slug&pagination[pageSize]=1',
+		);
+		expect(response.status()).toBe(200);
+		const body = await response.json();
+		expect(body.data[0]).toMatchObject({
+			review_status: 'published',
+			page_type: 'non_seo_page',
+			scheduled_at: null,
+			related_articles: [],
+		});
+		// Private in the CMS: Strapi refuses them as unknown keys.
+		for (const field of ['review_notes', 'review_history']) {
+			expect((await request.get(`/api/articles?fields[0]=${field}`)).status()).toBe(400);
+		}
 	});
 
 	test('refuses unknown keys like strictParams, and unknown paths', async ({ request }) => {

@@ -13,18 +13,18 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Cara Cerdas Atur Keuangan Dengan Gaji UMR',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2022-12-27T02:46:14.000Z',
+			uploaded_at: '2022-12-27T02:46:14.000Z',
 			duration: 'PT5M54S',
 			caption:
 				'Financial Expert CNBC Indonesia berbagi cara mengatur anggaran dengan gaji UMR agar kebutuhan terpenuhi dan masih ada yang disisihkan untuk tabungan dan investasi.',
-			embedUrl: 'https://www.youtube.com/embed/484cz-fWPWc',
+			embed_url: 'https://www.youtube.com/embed/484cz-fWPWc',
 		},
 		primary_category: 'keluarga-anggaran',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['anggaran-bulanan', 'gaji'],
-		first_published_at: '2026-09-03T10:00:00.000Z',
-		last_reviewed_at: '2026-09-04T10:00:00.000Z',
+		post_date: '2026-09-03T10:00:00.000Z',
+		latest_check_date: '2026-09-04T10:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Metode 50/30/20 bisa dipakai sebagai titik awal, tetapi proporsinya sering perlu disesuaikan untuk penghasilan terbatas.',
@@ -147,19 +147,19 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Berapa Idealnya Dana Darurat? Cek Jawabannya Disini',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2022-11-28T12:52:33.000Z',
+			uploaded_at: '2022-11-28T12:52:33.000Z',
 			duration: 'PT4M37S',
 			caption:
 				'Program Investime CNBC Indonesia membahas berapa idealnya dana darurat sebagai bagian dari perencanaan keuangan, bersama asuransi, investasi, dan rencana pensiun.',
-			embedUrl: 'https://www.youtube.com/embed/Ybx3FNSIlBY',
+			embed_url: 'https://www.youtube.com/embed/Ybx3FNSIlBY',
 		},
 		primary_category: 'keluarga-menabung',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['dana-darurat'],
-		first_published_at: '2026-09-02T00:00:00.000Z',
-		content_updated_at: '2026-09-05T00:00:00.000Z',
-		last_reviewed_at: '2026-09-03T00:00:00.000Z',
+		post_date: '2026-09-02T00:00:00.000Z',
+		revision_date: '2026-09-05T00:00:00.000Z',
+		latest_check_date: '2026-09-03T00:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Dana darurat umumnya disiapkan beberapa kali pengeluaran bulanan dan disimpan di tempat yang mudah dicairkan.',
@@ -288,7 +288,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-rencana-hidup',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda'],
-		first_published_at: '2026-08-31T14:00:00.000Z',
+		post_date: '2026-08-31T14:00:00.000Z',
 		content: [
 			p(
 				'Kolom ini mengajak keluarga merangkum rencana keuangan dalam satu halaman yang mudah dibaca bersama. Saya menulis kolom ini sebagai catatan pribadi, untuk mengajak pembaca berhenti sejenak dan memikirkan rencana keuangan keluarga satu halaman. Topik ini jarang dibicarakan di meja makan, padahal hampir semua keluarga berhadapan dengannya. Kita lebih sering membicarakan harga barang atau rencana liburan daripada keputusan yang dampaknya terasa bertahun-tahun ke depan. Melalui tulisan singkat ini, saya ingin berbagi beberapa pengamatan sederhana yang mungkin berguna. Tidak ada rumus khusus di sini, hanya pengalaman sehari-hari yang barangkali terasa akrab bagi banyak pembaca, terutama mereka yang baru mulai mengatur keuangan keluarga sendiri.',
@@ -331,7 +331,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-cara-bekerja',
 		author: 'tim-redaksi',
 		tags: ['gaji', 'umkm'],
-		first_published_at: '2026-08-30T04:00:00.000Z',
+		post_date: '2026-08-30T04:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Penghasilan kerja sampingan sebaiknya dicatat terpisah agar mudah dipantau dan dilaporkan.',
@@ -444,7 +444,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-lainnya',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
-		first_published_at: '2026-08-28T18:00:00.000Z',
+		post_date: '2026-08-28T18:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Pengeluaran sosial seperti arisan dan kondangan lebih terkendali jika diberi pos anggaran tersendiri.',
@@ -546,7 +546,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-tagihan-ponsel',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
-		first_published_at: '2026-08-27T08:00:00.000Z',
+		post_date: '2026-08-27T08:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Tagihan ponsel dan internet dapat ditekan dengan meninjau pemakaian nyata dan memilih paket yang sesuai.',
@@ -672,8 +672,8 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-menabung',
 		author: 'tim-redaksi',
 		tags: ['dana-darurat'],
-		first_published_at: '2026-08-25T22:00:00.000Z',
-		content_updated_at: '2026-08-28T22:00:00.000Z',
+		post_date: '2026-08-25T22:00:00.000Z',
+		revision_date: '2026-08-28T22:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Rekening terpisah membantu memisahkan tujuan tabungan sehingga dana tidak mudah terpakai untuk keperluan lain.',
@@ -781,7 +781,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-menabung',
 		author: 'tim-redaksi',
 		tags: ['dana-darurat'],
-		first_published_at: '2026-08-24T12:00:00.000Z',
+		post_date: '2026-08-24T12:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Tantangan menabung 52 minggu menaikkan jumlah tabungan sedikit demi sedikit setiap minggu selama setahun.',
@@ -881,7 +881,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'keluarga-anggaran',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda', 'anggaran-bulanan'],
-		first_published_at: '2026-09-12T17:00:00.000Z',
+		post_date: '2026-09-12T17:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Mulailah dengan saling membuka angka: gaji, utang, dan kiriman rutin untuk keluarga besar.',
