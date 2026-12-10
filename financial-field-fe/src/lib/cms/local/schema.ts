@@ -93,10 +93,10 @@ export const COMPONENTS: Record<ComponentName, Record<string, Attribute>> = {
 	'article.video': {
 		title: scalar(),
 		channel: scalar(),
-		uploadedAt: scalar(),
+		uploaded_at: scalar(),
 		duration: scalar(),
 		caption: scalar(),
-		embedUrl: scalar(),
+		embed_url: scalar(),
 	},
 	// financial-field-cms src/components/article/chat-bubble.json (CMS-31).
 	'article.chat-bubble': {
@@ -138,9 +138,19 @@ export const CONTENT_TYPES: Record<ContentTypeName, ContentType> = {
 			lead_text: scalar(),
 			content: scalar(),
 			article_type: scalar(),
-			first_published_at: scalar('dates'),
-			content_updated_at: scalar('dates'),
-			last_reviewed_at: scalar('dates'),
+			source_reference: scalar(),
+			// The CMS's review workflow (CMS-05 as built). `review_notes` and
+			// `review_history` are private in the CMS, so they are not served.
+			review_status: scalar(),
+			// CMS-09 as built: the publication dates, set by the CMS and its admins.
+			post_date: scalar('dates'),
+			revision_date: scalar('dates'),
+			latest_check_date: scalar('dates'),
+			scheduled_at: scalar(),
+			// CMS-01 for articles as built: plain fields, not the `seo` component.
+			seo_title: scalar(),
+			meta_description: scalar(),
+			page_type: scalar(),
 			sponsor_name: scalar('sponsor'),
 			sponsor_url: scalar('sponsor'),
 			sponsor_disclosure: scalar('sponsor'),
@@ -151,6 +161,7 @@ export const CONTENT_TYPES: Record<ContentTypeName, ContentType> = {
 			reviewer: one('writer-profiles'),
 			stocks_mentioned: many('stock-tickers'),
 			tags: many('tags'),
+			related_articles: many('articles'),
 			seo: component('shared.seo', false, 'seo'),
 			faq: component('article.faq-item', true, 'faq'),
 			sources: component('article.source', true, 'sources'),

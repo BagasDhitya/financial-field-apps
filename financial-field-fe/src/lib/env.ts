@@ -17,6 +17,8 @@ export const env = {
 	/** Strapi origin, no trailing slash. Empty = the local API. */
 	cmsUrl: (process.env.CMS_URL ?? '').trim().replace(/\/+$/, ''),
 	cmsApiToken: process.env.CMS_API_TOKEN ?? '',
+	/** The CMS's media origin (R2), parsed by src/lib/cms/media-origin.ts. Empty = none. */
+	cmsMediaUrl: process.env.CMS_MEDIA_URL ?? '',
 	cmsCapabilities: process.env.CMS_CAPABILITIES ?? '',
 	siteEnv: readSiteEnv(process.env.SITE_ENV),
 	gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '',

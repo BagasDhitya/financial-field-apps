@@ -80,12 +80,12 @@ export type StrapiVideo = {
 	title?: string | null;
 	channel?: string | null;
 	/** Datetime, stored in UTC. */
-	uploadedAt?: string | null;
+	uploaded_at?: string | null;
 	/** ISO 8601 duration, e.g. `PT1M30S`. */
 	duration?: string | null;
 	caption?: string | null;
 	/** `https://www.youtube.com/embed/<id>`. */
-	embedUrl?: string | null;
+	embed_url?: string | null;
 };
 
 /** `article.chat-bubble` (CMS-31). */
@@ -106,10 +106,17 @@ export type StrapiArticle = {
 	article_type?: string | null;
 	publishedAt?: string | null;
 	updatedAt?: string | null;
-	first_published_at?: string | null;
-	content_updated_at?: string | null;
-	last_reviewed_at?: string | null;
-	editorial_status?: string | null;
+	/** CMS-09 as built: the first publication, set on the first publish when empty. */
+	post_date?: string | null;
+	/** CMS-09 as built: the last substantive update. */
+	revision_date?: string | null;
+	/** CMS-09 as built: when the reviewer's check was recorded. */
+	latest_check_date?: string | null;
+	/** CMS-05 as built: public; a published article reads `published`. */
+	review_status?: string | null;
+	/** CMS-01 for articles as built: plain fields beside the planned `seo` component. */
+	seo_title?: string | null;
+	meta_description?: string | null;
 	featured_image?: StrapiMedia | null;
 	primary_category?: StrapiCategory | null;
 	author?: StrapiAuthor | null;

@@ -13,7 +13,7 @@ export const KARTU_KREDIT_ARTICLES: ArticleEntry[] = [
 		primary_category: 'kartu-kredit',
 		author: 'tim-redaksi',
 		tags: ['kartu-kredit'],
-		first_published_at: '2026-08-21T16:00:00.000Z',
+		post_date: '2026-08-21T16:00:00.000Z',
 		sponsor_name: 'Sponsor Contoh',
 		sponsor_url: 'https://example.com',
 		sponsor_disclosure: 'Artikel ini dibuat atas kerja sama dengan Sponsor Contoh.',

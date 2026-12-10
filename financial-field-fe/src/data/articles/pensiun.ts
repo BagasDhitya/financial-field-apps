@@ -13,18 +13,18 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Jaminan Pensiun Cair di Usia 59 Tahun, Pekerja Rugi atau Untung? | Liputan 6',
 			channel: 'Liputan6',
-			uploadedAt: '2025-01-09T06:54:41.000Z',
+			uploaded_at: '2025-01-09T06:54:41.000Z',
 			duration: 'PT2M50S',
 			caption:
 				'Liputan 6 SCTV: sejak Januari 2025 usia pensiun pekerja menjadi 59 tahun, yang memengaruhi kapan peserta BPJS Ketenagakerjaan dapat mencairkan Jaminan Pensiun.',
-			embedUrl: 'https://www.youtube.com/embed/MuYDRq4tw5I',
+			embed_url: 'https://www.youtube.com/embed/MuYDRq4tw5I',
 		},
 		primary_category: 'pensiun-pemerintah',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['pensiun'],
-		first_published_at: '2026-10-11T16:00:00.000Z',
-		last_reviewed_at: '2026-10-12T16:00:00.000Z',
+		post_date: '2026-10-11T16:00:00.000Z',
+		latest_check_date: '2026-10-12T16:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Program pensiun pemerintah memberi dasar perlindungan di hari tua, tetapi biasanya perlu dilengkapi tabungan pribadi.',
@@ -148,8 +148,8 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['pensiun', 'karier-awal'],
-		first_published_at: '2026-10-10T06:00:00.000Z',
-		last_reviewed_at: '2026-10-11T06:00:00.000Z',
+		post_date: '2026-10-10T06:00:00.000Z',
+		latest_check_date: '2026-10-11T06:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Saat pindah kerja, dana pensiun dari kantor lama perlu dicek statusnya agar tidak terlupakan.',
@@ -257,18 +257,18 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Jurus DPLK Tambah Perserta Dana Pensiunan & Tingkatkan Aset',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2023-10-17T07:22:21.000Z',
+			uploaded_at: '2023-10-17T07:22:21.000Z',
 			duration: 'PT6M23S',
 			caption:
 				'Ketua Umum Perkumpulan DPLK menjelaskan di CNBC Indonesia bahwa peserta DPLK memilih sendiri instrumen investasinya dari pilihan yang disediakan, serta upaya industri menambah jumlah peserta.',
-			embedUrl: 'https://www.youtube.com/embed/IMOkRUu_Iag',
+			embed_url: 'https://www.youtube.com/embed/IMOkRUu_Iag',
 		},
 		primary_category: 'pensiun-dplk',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['pensiun'],
-		first_published_at: '2026-10-08T20:00:00.000Z',
-		last_reviewed_at: '2026-10-09T20:00:00.000Z',
+		post_date: '2026-10-08T20:00:00.000Z',
+		latest_check_date: '2026-10-09T20:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'DPLK memungkinkan pekerja mandiri menyisihkan dana pensiun secara rutin dengan aturan penarikan tertentu.',
@@ -381,19 +381,19 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Cara Mempersiapkan Dana Pensiun, Simak Perhitungannya!',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2024-09-16T09:00:40.000Z',
+			uploaded_at: '2024-09-16T09:00:40.000Z',
 			duration: 'PT14M38S',
 			caption:
 				'Financial Expert CNBC Indonesia membahas cara mempersiapkan dana pensiun dan menghitung kebutuhannya dalam program Investime.',
-			embedUrl: 'https://www.youtube.com/embed/fXuVH71b0-4',
+			embed_url: 'https://www.youtube.com/embed/fXuVH71b0-4',
 		},
 		primary_category: 'pensiun-lainnya',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['pensiun', 'investasi-pemula'],
-		first_published_at: '2026-10-07T10:00:00.000Z',
-		content_updated_at: '2026-10-10T10:00:00.000Z',
-		last_reviewed_at: '2026-10-08T10:00:00.000Z',
+		post_date: '2026-10-07T10:00:00.000Z',
+		revision_date: '2026-10-10T10:00:00.000Z',
+		latest_check_date: '2026-10-08T10:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Kebutuhan dana pensiun dapat diperkirakan dari pengeluaran bulanan saat ini, perkiraan inflasi, dan lama masa pensiun.',
@@ -515,7 +515,7 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'pensiun-lainnya',
 		author: 'tim-redaksi',
 		tags: ['pensiun', 'lansia'],
-		first_published_at: '2026-10-02T13:00:00.000Z',
+		post_date: '2026-10-02T13:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Petakan semua sumber dana pensiun, dari program pemerintah, kantor, hingga tabungan pribadi, beserta kapan masing-masing cair.',

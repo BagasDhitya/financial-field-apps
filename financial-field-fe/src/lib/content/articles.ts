@@ -281,7 +281,7 @@ export type ArticleIndexEntry = {
  */
 export async function getArticleIndex(): Promise<ArticleIndexEntry[]> {
 	const entries: ArticleIndexEntry[] = [];
-	const dateFields = hasCapability('dates') ? ['first_published_at', 'content_updated_at'] : [];
+	const dateFields = hasCapability('dates') ? ['post_date', 'revision_date'] : [];
 
 	for (let page = 1; page <= 200; page++) {
 		const result = await cmsFetch<CmsCollection<StrapiArticle>>({
@@ -294,7 +294,7 @@ export async function getArticleIndex(): Promise<ArticleIndexEntry[]> {
 					author: { fields: ['slug'] },
 					reviewer: { fields: ['slug'] },
 					...(hasCapability('seo') ? { seo: { fields: ['no_index'] } } : {}),
-					...(hasCapability('video') ? { video: { fields: ['embedUrl'] } } : {}),
+					...(hasCapability('video') ? { video: { fields: ['embed_url'] } } : {}),
 				},
 				sort: articleSort(),
 				pagination: { page, pageSize: 100 },
@@ -307,12 +307,12 @@ export async function getArticleIndex(): Promise<ArticleIndexEntry[]> {
 			if (!entry.slug) {
 				continue;
 			}
-			const publishedAt = entry.first_published_at ?? entry.publishedAt ?? null;
+			const publishedAt = entry.post_date ?? entry.publishedAt ?? null;
 			entries.push({
 				slug: entry.slug,
 				articleType: entry.article_type ?? 'standard',
 				publishedAt,
-				modifiedAt: entry.content_updated_at ?? publishedAt,
+				modifiedAt: entry.revision_date ?? publishedAt,
 				noIndex: entry.seo?.no_index === true,
 				hasVideo: mapVideoRef(entry.video) !== null,
 				tagSlugs: mapTagSlugs(entry.tags),

@@ -13,7 +13,7 @@ describe('article queries', () => {
 	});
 
 	it('requests only schema-1 keys when no capability is on (strictParams)', () => {
-		expect(articleSummaryFields(none)).not.toContain('first_published_at');
+		expect(articleSummaryFields(none)).not.toContain('post_date');
 		expect(articleSort(none)).toEqual(['publishedAt:desc']);
 		const populate = articleDetailPopulate(none);
 		for (const key of ['seo', 'faq', 'sources', 'key_takeaways', 'corrections']) {
@@ -22,8 +22,8 @@ describe('article queries', () => {
 	});
 
 	it('adds gated keys once the CMS has them', () => {
-		expect(articleSummaryFields(all)).toContain('first_published_at');
-		expect(articleSort(all)[0]).toBe('first_published_at:desc');
+		expect(articleSummaryFields(all)).toContain('post_date');
+		expect(articleSort(all)[0]).toBe('post_date:desc');
 		const populate = articleDetailPopulate(all);
 		for (const key of ['seo', 'faq', 'sources', 'key_takeaways', 'corrections']) {
 			expect(populate).toHaveProperty(key);

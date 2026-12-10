@@ -17,7 +17,7 @@ import { WARISAN_ARTICLES } from './warisan';
 
 /**
  * Every published article (PRP-0002.p1 §S4.4), grouped by top-level category.
- * Order here doesn't matter: listings sort by `first_published_at`.
+ * Order here doesn't matter: listings sort by `post_date`.
  */
 export const ARTICLES: ArticleEntry[] = [
 	...PENGHASILAN_ARTICLES,

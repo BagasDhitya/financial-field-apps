@@ -14,13 +14,13 @@ function nonEmpty(value: string | null | undefined): string | null {
  * never embedded (REQ-SEC-010): only the parsed id reaches a URL.
  */
 export function mapVideoRef(entry: StrapiVideo | null | undefined): VideoRef | null {
-	if (!entry?.embedUrl) {
+	if (!entry?.embed_url) {
 		return null;
 	}
-	const id = parseYouTubeId(entry.embedUrl);
+	const id = parseYouTubeId(entry.embed_url);
 	if (!id) {
 		log.warn('cms::mapVideoRef', 'video dropped: not a YouTube link', {
-			length: entry.embedUrl.length,
+			length: entry.embed_url.length,
 		});
 		return null;
 	}
@@ -45,7 +45,7 @@ export function mapVideo(
 		...ref,
 		title,
 		channelName: nonEmpty(entry?.channel),
-		uploadedAt: nonEmpty(entry?.uploadedAt),
+		uploadedAt: nonEmpty(entry?.uploaded_at),
 		durationSeconds: parseIsoDuration(entry?.duration),
 		caption: nonEmpty(entry?.caption),
 	};
