@@ -36,6 +36,26 @@ describe('config check (W13)', () => {
 		).toEqual(['CMS_CAPABILITIES set but ignored: the local API has every field']);
 	});
 
+	it('reports an invalid CMS_MEDIA_URL by name, never by value', () => {
+		const problems = findConfigProblems({
+			...cms,
+			cmsMediaUrl: 'https://key:secret@pub-abc123.r2.dev',
+			featureFlags: {},
+		});
+		expect(problems).toEqual([
+			"CMS_MEDIA_URL must not contain credentials: images from the CMS's storage will not load",
+		]);
+		expect(problems.join()).not.toContain('secret');
+	});
+
+	it('accepts a valid CMS_MEDIA_URL with a CMS, and reports it unused without one', () => {
+		const media = { cmsMediaUrl: 'https://pub-abc123.r2.dev', featureFlags: {} };
+		expect(findConfigProblems({ ...cms, ...media })).toEqual([]);
+		expect(findConfigProblems({ cmsUrl: '', cmsCapabilities: '', ...media })).toEqual([
+			'CMS_MEDIA_URL set but unused: the local API serves its images from this site',
+		]);
+	});
+
 	it('reports a flag value that is not on/off, by its env name', () => {
 		expect(
 			findConfigProblems({
