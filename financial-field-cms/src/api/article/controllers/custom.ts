@@ -198,7 +198,11 @@ async function enforceEditorialPickLimit(
       documentId: { $ne: currentDocumentId },
     },
     status: "draft",
-    sort: ["updatedAt:asc", "publishedAt:asc", "documentId:asc"],
+    sort: [
+      { updatedAt: "asc" },
+      { publishedAt: "asc" },
+      { documentId: "asc" },
+    ] as any,
   });
 
   const overflowCount = activePicks.length - (MAX_EDITORIAL_PICKS - 1);
@@ -216,7 +220,6 @@ async function enforceEditorialPickLimit(
     }
   }
 }
-
 async function transition(
   ctx: any,
   from: ReviewStatus[],
