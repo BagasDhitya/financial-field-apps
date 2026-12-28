@@ -34,6 +34,25 @@
       "multiple": false,
       "allowedTypes": ["images"]
     },
+    "is_editorial_pick": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_main_banner": {
+      "type": "boolean",
+      "default": false
+    },
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_lead_text": {
+      "type": "text"
+    },
+    "banner_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "article_type": {
       "type": "enumeration",
       "enum": ["standard", "pr_article", "interview", "column"]
