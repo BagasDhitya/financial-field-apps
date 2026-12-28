@@ -65,8 +65,8 @@
         <p>Validasi Hak Akses Role (Writer, CFP, Admin), Proteksi Kepemilikan Artikel, Alur Publikasi & Manajemen User</p>
         <div class="meta">
           <span><strong>Server Target:</strong> http://localhost:1337</span>
-          <span><strong>Waktu Eksekusi:</strong> Senin, 28 Desember 2026 pukul 12.50.12</span>
-          <span><strong>Durasi:</strong> 76371 ms</span>
+          <span><strong>Waktu Eksekusi:</strong> Senin, 28 Desember 2026 pukul 13.25.30</span>
+          <span><strong>Durasi:</strong> 83199 ms</span>
         </div>
       </div>
       <div class="status-pill status-err">
@@ -77,8 +77,8 @@
     
 
     <div class="grid-kpi">
-      <div class="kpi"><div class="kpi-label">Total Skenario</div><div class="kpi-value">103</div><div class="kpi-sub">Titik pengujian otomatis</div></div>
-      <div class="kpi"><div class="kpi-label">Lulus (Passed)</div><div class="kpi-value" style="color: var(--pass-text);">102</div><div class="kpi-sub">Berjalan sesuai aturan bisnis</div></div>
+      <div class="kpi"><div class="kpi-label">Total Skenario</div><div class="kpi-value">133</div><div class="kpi-sub">Titik pengujian otomatis</div></div>
+      <div class="kpi"><div class="kpi-label">Lulus (Passed)</div><div class="kpi-value" style="color: var(--pass-text);">132</div><div class="kpi-sub">Berjalan sesuai aturan bisnis</div></div>
       <div class="kpi"><div class="kpi-label">Gagal (Failed)</div><div class="kpi-value" style="color: var(--fail-text);">1</div><div class="kpi-sub">Memerlukan perbaikan jika > 0</div></div>
       <div class="kpi"><div class="kpi-label">Tingkat Keberhasilan</div><div class="kpi-value">99%</div><div class="kpi-sub">Kesiapan rilis alur editorial & user</div></div>
     </div>
@@ -86,7 +86,7 @@
     <div class="card">
       <h2>Ringkasan Eksekutif untuk Project Manager</h2>
       <p class="exec-summary">
-        Hasil eksekusi terakhir menunjukkan <strong>102 dari 103 skenario (99%)</strong> lulus verifikasi.
+        Hasil eksekusi terakhir menunjukkan <strong>132 dari 133 skenario (99%)</strong> lulus verifikasi.
       </p>
     </div>
 
@@ -115,7 +115,7 @@
         <div class="module-item">
           <div>
             <div class="module-title">Artikel: Proteksi Kepemilikan & Read-Only</div>
-            <div class="module-sub">5 dari 5 skenario lulus</div>
+            <div class="module-sub">7 dari 7 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
             AMAN
@@ -133,7 +133,7 @@
         <div class="module-item">
           <div>
             <div class="module-title">Artikel: Submit</div>
-            <div class="module-sub">5 dari 5 skenario lulus</div>
+            <div class="module-sub">6 dari 6 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
             AMAN
@@ -151,15 +151,6 @@
         <div class="module-item">
           <div>
             <div class="module-title">Artikel: CFP Review & Send Back</div>
-            <div class="module-sub">4 dari 4 skenario lulus</div>
-          </div>
-          <span class="badge badge-pass">
-            AMAN
-          </span>
-        </div>
-        <div class="module-item">
-          <div>
-            <div class="module-title">Artikel: Revisi, Approve & Publish</div>
             <div class="module-sub">7 dari 7 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
@@ -168,8 +159,17 @@
         </div>
         <div class="module-item">
           <div>
+            <div class="module-title">Artikel: Revisi, Approve & Publish</div>
+            <div class="module-sub">8 dari 8 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
             <div class="module-title">Artikel: Riwayat Review & Proteksi Pasca-Terbit</div>
-            <div class="module-sub">3 dari 3 skenario lulus</div>
+            <div class="module-sub">7 dari 7 skenario lulus</div>
           </div>
           <span class="badge badge-pass">
             AMAN
@@ -178,10 +178,19 @@
         <div class="module-item">
           <div>
             <div class="module-title">Artikel: Aktivitas & Insight Konten</div>
-            <div class="module-sub">8 dari 9 skenario lulus</div>
+            <div class="module-sub">12 dari 13 skenario lulus</div>
           </div>
           <span class="badge badge-fail">
             1 GAGAL
+          </span>
+        </div>
+        <div class="module-item">
+          <div>
+            <div class="module-title">Artikel: Kategori, SEO & Related</div>
+            <div class="module-sub">15 dari 15 skenario lulus</div>
+          </div>
+          <span class="badge badge-pass">
+            AMAN
           </span>
         </div>
         <div class="module-item">
@@ -403,7 +412,7 @@
         <td class="num">11</td>
         <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
         <td class="case-name">B update artikel A (403)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -415,7 +424,7 @@
         <td class="num">12</td>
         <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
         <td class="case-name">B submit artikel A (403)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/submit</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -427,7 +436,7 @@
         <td class="num">13</td>
         <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
         <td class="case-name">B delete artikel A (403)</td>
-        <td class="mono">DELETE /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">DELETE /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -439,7 +448,7 @@
         <td class="num">14</td>
         <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
         <td class="case-name">CFP edit konten draft (403)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -451,7 +460,7 @@
         <td class="num">15</td>
         <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
         <td class="case-name">Admin edit konten draft (403)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -461,9 +470,33 @@
       </tr>
       <tr>
         <td class="num">16</td>
+        <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
+        <td class="case-name">CFP hapus artikel draft (403)</td>
+        <td class="mono">DELETE /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Forbidden"</td>
+      </tr>
+      <tr>
+        <td class="num">17</td>
+        <td><span class="tag">Artikel: Proteksi Kepemilikan & Read-Only</span></td>
+        <td class="case-name">Admin hapus artikel draft (403)</td>
+        <td class="mono">DELETE /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Policy Failed"</td>
+      </tr>
+      <tr>
+        <td class="num">18</td>
         <td><span class="tag">Artikel: Edit oleh Writer</span></td>
         <td class="case-name">A edit artikel draft (200)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -472,10 +505,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">17</td>
+        <td class="num">19</td>
         <td><span class="tag">Artikel: Edit oleh Writer</span></td>
         <td class="case-name">review_status tidak bisa diubah lewat PUT</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -484,10 +517,10 @@
         <td class="detail">OK</td>
       </tr>
       <tr>
-        <td class="num">18</td>
+        <td class="num">20</td>
         <td><span class="tag">Artikel: Edit oleh Writer</span></td>
         <td class="case-name">Artikel draft tidak terbit lewat PUT ?status=published</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -496,10 +529,10 @@
         <td class="detail">OK</td>
       </tr>
       <tr>
-        <td class="num">19</td>
+        <td class="num">21</td>
         <td><span class="tag">Artikel: Submit</span></td>
         <td class="case-name">Submit artikel dengan judul kosong ditolak (400)</td>
-        <td class="mono">POST /api/articles/gxnq54k6l2ioy6dkn45rsw9d/submit</td>
+        <td class="mono">POST /api/articles/oq3zq4cfbtex7z7prljg8z6w/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -508,10 +541,10 @@
         <td class="detail">expected 400, got 400 "Judul artikel wajib diisi sebelum submit"</td>
       </tr>
       <tr>
-        <td class="num">20</td>
+        <td class="num">22</td>
         <td><span class="tag">Artikel: Submit</span></td>
         <td class="case-name">A submit artikel sendiri (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/submit</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -520,10 +553,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">21</td>
+        <td class="num">23</td>
         <td><span class="tag">Artikel: Submit</span></td>
         <td class="case-name">Status jadi pending_review</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/submit</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -532,58 +565,34 @@
         <td class="detail">OK</td>
       </tr>
       <tr>
-        <td class="num">22</td>
+        <td class="num">24</td>
         <td><span class="tag">Artikel: Submit</span></td>
         <td class="case-name">A submit ulang saat pending_review (403)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/submit</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/submit</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
         <td class="detail">expected 403, got 403 "Policy Failed"</td>
-      </tr>
-      <tr>
-        <td class="num">23</td>
-        <td><span class="tag">Artikel: Submit</span></td>
-        <td class="case-name">A edit saat pending_review (403)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
-        <td>
-          <span class="badge badge-pass">
-            LULUS
-          </span>
-        </td>
-        <td class="detail">expected 403, got 403 "Policy Failed"</td>
-      </tr>
-      <tr>
-        <td class="num">24</td>
-        <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
-        <td class="case-name">A start-review (403)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/start-review</td>
-        <td>
-          <span class="badge badge-pass">
-            LULUS
-          </span>
-        </td>
-        <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
         <td class="num">25</td>
-        <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
-        <td class="case-name">A approve (403)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/approve</td>
+        <td><span class="tag">Artikel: Submit</span></td>
+        <td class="case-name">A edit saat pending_review (403)</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">expected 403, got 403 "Forbidden"</td>
+        <td class="detail">expected 403, got 403 "Policy Failed"</td>
       </tr>
       <tr>
         <td class="num">26</td>
-        <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
-        <td class="case-name">A send-back (403)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/send-back</td>
+        <td><span class="tag">Artikel: Submit</span></td>
+        <td class="case-name">A hapus artikel non-draft (403)</td>
+        <td class="mono">DELETE /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -594,8 +603,8 @@
       <tr>
         <td class="num">27</td>
         <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
-        <td class="case-name">A publish (403)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/publish</td>
+        <td class="case-name">A start-review (403)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/start-review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -605,9 +614,45 @@
       </tr>
       <tr>
         <td class="num">28</td>
+        <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
+        <td class="case-name">A approve (403)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/approve</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Forbidden"</td>
+      </tr>
+      <tr>
+        <td class="num">29</td>
+        <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
+        <td class="case-name">A send-back (403)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/send-back</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Forbidden"</td>
+      </tr>
+      <tr>
+        <td class="num">30</td>
+        <td><span class="tag">Artikel: Writer Dilarang Aksi Staff</span></td>
+        <td class="case-name">A publish (403)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Forbidden"</td>
+      </tr>
+      <tr>
+        <td class="num">31</td>
         <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
         <td class="case-name">Approve sebelum start-review (400)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/approve</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/approve</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -616,46 +661,10 @@
         <td class="detail">expected 400, got 400 "Status artikel harus in_review, sekarang pending_review"</td>
       </tr>
       <tr>
-        <td class="num">29</td>
+        <td class="num">32</td>
         <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
         <td class="case-name">CFP start-review (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/start-review</td>
-        <td>
-          <span class="badge badge-pass">
-            LULUS
-          </span>
-        </td>
-        <td class="detail">expected 200, got 200 ""</td>
-      </tr>
-      <tr>
-        <td class="num">30</td>
-        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
-        <td class="case-name">Send-back tanpa feedback (400)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/send-back</td>
-        <td>
-          <span class="badge badge-pass">
-            LULUS
-          </span>
-        </td>
-        <td class="detail">expected 400, got 400 "feedback wajib diisi"</td>
-      </tr>
-      <tr>
-        <td class="num">31</td>
-        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
-        <td class="case-name">CFP send-back (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/send-back</td>
-        <td>
-          <span class="badge badge-pass">
-            LULUS
-          </span>
-        </td>
-        <td class="detail">expected 200, got 200 ""</td>
-      </tr>
-      <tr>
-        <td class="num">32</td>
-        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">A edit artikel revision_required (200)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/start-review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -665,45 +674,45 @@
       </tr>
       <tr>
         <td class="num">33</td>
-        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">A resubmit (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/submit</td>
+        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
+        <td class="case-name">Status jadi in_review</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/start-review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">expected 200, got 200 ""</td>
+        <td class="detail">OK</td>
       </tr>
       <tr>
         <td class="num">34</td>
-        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">CFP start-review lagi (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/start-review</td>
+        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
+        <td class="case-name">reviewer terisi saat start-review</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/start-review</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">expected 200, got 200 ""</td>
+        <td class="detail">OK</td>
       </tr>
       <tr>
         <td class="num">35</td>
-        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">CFP approve (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/approve</td>
+        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
+        <td class="case-name">Send-back tanpa feedback (400)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/send-back</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">expected 200, got 200 ""</td>
+        <td class="detail">expected 400, got 400 "feedback wajib diisi"</td>
       </tr>
       <tr>
         <td class="num">36</td>
-        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">Admin publish (200)</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/publish</td>
+        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
+        <td class="case-name">CFP send-back (200)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/send-back</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -713,21 +722,81 @@
       </tr>
       <tr>
         <td class="num">37</td>
-        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">Status published</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/publish</td>
+        <td><span class="tag">Artikel: CFP Review & Send Back</span></td>
+        <td class="case-name">review_notes terisi</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/send-back</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">OK</td>
+        <td class="detail">Actual review_notes: Revisi lead text</td>
       </tr>
       <tr>
         <td class="num">38</td>
         <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
-        <td class="case-name">Artikel muncul di API publik</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/publish</td>
+        <td class="case-name">A edit artikel revision_required (200)</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">39</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">A resubmit (200)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/submit</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">40</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">CFP start-review lagi (200)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/start-review</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">41</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">CFP approve (200)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/approve</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">42</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">Admin publish (200)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">43</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">Status published</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -736,10 +805,46 @@
         <td class="detail">OK</td>
       </tr>
       <tr>
-        <td class="num">39</td>
+        <td class="num">44</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">Artikel muncul di API publik</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">OK</td>
+      </tr>
+      <tr>
+        <td class="num">45</td>
+        <td><span class="tag">Artikel: Revisi, Approve & Publish</span></td>
+        <td class="case-name">review_history & review_notes tidak bocor di publik</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">OK</td>
+      </tr>
+      <tr>
+        <td class="num">46</td>
+        <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
+        <td class="case-name">Panjang review_history >= 7</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">length: 7</td>
+      </tr>
+      <tr>
+        <td class="num">47</td>
         <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
         <td class="case-name">Urutan aksi review_history sesuai</td>
-        <td class="mono">POST /api/articles/wptd11kyp7v5kgza2jln12on/publish</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -748,10 +853,34 @@
         <td class="detail">submitted -> review_started -> sent_back -> resubmitted -> review_started -> approved -> published</td>
       </tr>
       <tr>
-        <td class="num">40</td>
+        <td class="num">48</td>
+        <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
+        <td class="case-name">Metadata sent_back lengkap (comment, actor_role, occurred_at)</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">{"action":"sent_back","comment":"Revisi lead text","decision":"revision_required","to_status":"revision_required","actor_name":"cfp1","actor_role":"cfp","from_status":"in_review","occurred_at":"2026-12-28T06:24:17.647Z","actor_profile_id":"myezt38xnq5tk1201i6j7mnl"}</td>
+      </tr>
+      <tr>
+        <td class="num">49</td>
+        <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
+        <td class="case-name">Metadata approved memuat comment</td>
+        <td class="mono">POST /api/articles/qigcs7qcqqzbgmkvufbd0wh2/publish</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">{"action":"approved","comment":"OK terbit","decision":"approved","to_status":"approved","actor_name":"cfp1","actor_role":"cfp","from_status":"in_review","occurred_at":"2026-12-28T06:24:20.213Z","actor_profile_id":"myezt38xnq5tk1201i6j7mnl"}</td>
+      </tr>
+      <tr>
+        <td class="num">50</td>
         <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
         <td class="case-name">A edit artikel terbit (403)</td>
-        <td class="mono">PUT /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -760,10 +889,22 @@
         <td class="detail">expected 403, got 403 "Policy Failed"</td>
       </tr>
       <tr>
-        <td class="num">41</td>
+        <td class="num">51</td>
+        <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
+        <td class="case-name">A edit versi published langsung (403)</td>
+        <td class="mono">PUT /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Policy Failed"</td>
+      </tr>
+      <tr>
+        <td class="num">52</td>
         <td><span class="tag">Artikel: Riwayat Review & Proteksi Pasca-Terbit</span></td>
         <td class="case-name">A hapus artikel terbit (403)</td>
-        <td class="mono">DELETE /api/articles/wptd11kyp7v5kgza2jln12on</td>
+        <td class="mono">DELETE /api/articles/qigcs7qcqqzbgmkvufbd0wh2</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -772,7 +913,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">42</td>
+        <td class="num">53</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">Writer A membuat draf H2/H3 (200)</td>
         <td class="mono">-</td>
@@ -784,7 +925,7 @@
         <td class="detail">OK</td>
       </tr>
       <tr>
-        <td class="num">43</td>
+        <td class="num">54</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">Akses /api/my-activities tanpa token ditolak</td>
         <td class="mono">-</td>
@@ -796,7 +937,7 @@
         <td class="detail">OK</td>
       </tr>
       <tr>
-        <td class="num">44</td>
+        <td class="num">55</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">CFP ditolak /api/my-activities (403)</td>
         <td class="mono">GET /api/my-activities</td>
@@ -808,7 +949,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">45</td>
+        <td class="num">56</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">Admin ditolak /api/my-activities (403)</td>
         <td class="mono">GET /api/my-activities</td>
@@ -820,7 +961,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">46</td>
+        <td class="num">57</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">Writer A akses /api/my-activities (200)</td>
         <td class="mono">GET /api/my-activities</td>
@@ -832,7 +973,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">47</td>
+        <td class="num">58</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">wordCount akurat (17)</td>
         <td class="mono">GET /api/my-activities</td>
@@ -844,7 +985,19 @@
         <td class="detail">got 16</td>
       </tr>
       <tr>
-        <td class="num">48</td>
+        <td class="num">59</td>
+        <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
+        <td class="case-name">Level heading H2/H3 sesuai</td>
+        <td class="mono">GET /api/my-activities</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">got [{"level":2,"text":"Bab Pertama","anchorId":"bab-pertama","order":1},{"level":3,"text":"Sub Bab Detail","anchorId":"sub-bab-detail","order":2},{"level":2,"text":"Bab Pertama","anchorId":"bab-pertama-2","order":3}]</td>
+      </tr>
+      <tr>
+        <td class="num">60</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">Anchor ID H2/H3 unik</td>
         <td class="mono">GET /api/my-activities</td>
@@ -853,10 +1006,46 @@
             LULUS
           </span>
         </td>
-        <td class="detail">OK</td>
+        <td class="detail">got [{"level":2,"text":"Bab Pertama","anchorId":"bab-pertama","order":1},{"level":3,"text":"Sub Bab Detail","anchorId":"sub-bab-detail","order":2},{"level":2,"text":"Bab Pertama","anchorId":"bab-pertama-2","order":3}]</td>
       </tr>
       <tr>
-        <td class="num">49</td>
+        <td class="num">61</td>
+        <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
+        <td class="case-name">Writer A menyimpan source_reference (200)</td>
+        <td class="mono">PUT /api/articles/losvnmcl8auqiabbmgw0girw</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">62</td>
+        <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
+        <td class="case-name">source_reference terbaca di insight Writer A</td>
+        <td class="mono">PUT /api/articles/losvnmcl8auqiabbmgw0girw</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">got Laporan Tahunan OJK 2026 - https://example.test/ojk-2026</td>
+      </tr>
+      <tr>
+        <td class="num">63</td>
+        <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
+        <td class="case-name">Artikel Writer A tidak muncul di /api/my-activities Writer B</td>
+        <td class="mono">PUT /api/articles/losvnmcl8auqiabbmgw0girw</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">status 200, leaked: false</td>
+      </tr>
+      <tr>
+        <td class="num">64</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">CFP akses /api/review-activities (200)</td>
         <td class="mono">GET /api/review-activities</td>
@@ -868,7 +1057,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">50</td>
+        <td class="num">65</td>
         <td><span class="tag">Artikel: Aktivitas & Insight Konten</span></td>
         <td class="case-name">Admin akses /api/publication-activities (200)</td>
         <td class="mono">GET /api/publication-activities</td>
@@ -880,10 +1069,190 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">51</td>
+        <td class="num">66</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Kategori tersedia untuk uji taksonomi</td>
+        <td class="mono">-</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">count: 2</td>
+      </tr>
+      <tr>
+        <td class="num">67</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Create artikel dengan categories & primary_category (200)</td>
+        <td class="mono">-</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">status 200</td>
+      </tr>
+      <tr>
+        <td class="num">68</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">categories & primary_category tersimpan saat create</td>
+        <td class="mono">-</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">cats=["nu5uco9lfqeljw95xufwq5so"], primary=nu5uco9lfqeljw95xufwq5so</td>
+      </tr>
+      <tr>
+        <td class="num">69</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Writer A edit categories & primary_category draft (200)</td>
+        <td class="mono">PUT /api/articles/vpg1svxniadpnas3kh2yuw8z</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">70</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Edit categories & primary_category oleh Writer A terupdate</td>
+        <td class="mono">PUT /api/articles/vpg1svxniadpnas3kh2yuw8z</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">cats=["nu5uco9lfqeljw95xufwq5so","ovvekb1dg3nv6vf2nb95l9lv"], primary=ovvekb1dg3nv6vf2nb95l9lv</td>
+      </tr>
+      <tr>
+        <td class="num">71</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Writer ditolak publication-properties (403)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Forbidden"</td>
+      </tr>
+      <tr>
+        <td class="num">72</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">CFP ditolak publication-properties (403)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 403, got 403 "Forbidden"</td>
+      </tr>
+      <tr>
+        <td class="num">73</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Update properti publikasi kosong ditolak (400)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 400, got 400 "Tidak ada properti publikasi yang diubah"</td>
+      </tr>
+      <tr>
+        <td class="num">74</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Admin update SEO, slug & tanggal editorial (200)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">75</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Title tidak berubah saat admin update properti</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">OK</td>
+      </tr>
+      <tr>
+        <td class="num">76</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Tanggal editorial tersimpan (post_date, revision_date, latest_check_date)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">{"post_date":"2026-12-28T06:00:00.000Z","revision_date":"2026-12-28T07:00:00.000Z","latest_check_date":"2026-12-28T08:00:00.000Z"}</td>
+      </tr>
+      <tr>
+        <td class="num">77</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Slug duplikat ditolak (400)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 400, got 400 "Slug sudah digunakan secara global"</td>
+      </tr>
+      <tr>
+        <td class="num">78</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Related article non-published ditolak (400)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 400, got 400 "Related article \"losvnmcl8auqiabbmgw0girw\" harus berstatus published"</td>
+      </tr>
+      <tr>
+        <td class="num">79</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Related articles > 7 ditolak (400)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 400, got 400 "Related articles maksimal 7 artikel"</td>
+      </tr>
+      <tr>
+        <td class="num">80</td>
+        <td><span class="tag">Artikel: Kategori, SEO & Related</span></td>
+        <td class="case-name">Related article published diterima (200)</td>
+        <td class="mono">PATCH /api/articles/vpg1svxniadpnas3kh2yuw8z/publication-properties</td>
+        <td>
+          <span class="badge badge-pass">
+            LULUS
+          </span>
+        </td>
+        <td class="detail">expected 200, got 200 ""</td>
+      </tr>
+      <tr>
+        <td class="num">81</td>
         <td><span class="tag">Artikel: Scheduled & Impromptu</span></td>
         <td class="case-name">Admin schedule artikel (200)</td>
-        <td class="mono">POST /api/articles/lw1wh1c7dd9dx43f0tf8h7dm/schedule</td>
+        <td class="mono">POST /api/articles/bwhcnmp315f9vop1wz52cebn/schedule</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -892,10 +1261,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">52</td>
+        <td class="num">82</td>
         <td><span class="tag">Artikel: Scheduled & Impromptu</span></td>
         <td class="case-name">Impromptu publish dari scheduled (200)</td>
-        <td class="mono">POST /api/articles/lw1wh1c7dd9dx43f0tf8h7dm/publish</td>
+        <td class="mono">POST /api/articles/bwhcnmp315f9vop1wz52cebn/publish</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -904,10 +1273,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">53</td>
+        <td class="num">83</td>
         <td><span class="tag">Artikel: Gate Banner & Sorotan Redaksi (Belum Published)</span></td>
         <td class="case-name">Set main banner pada draft ditolak (400)</td>
-        <td class="mono">PATCH /api/articles/styoys7ku2ol0mrzvjdn1942/publication-properties</td>
+        <td class="mono">PATCH /api/articles/fsrgvkacrfrt2as3brfep7gx/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -916,10 +1285,10 @@
         <td class="detail">expected 400, got 400 "Hanya artikel yang berstatus Published yang bisa dijadikan main banner atau sorotan redaksi"</td>
       </tr>
       <tr>
-        <td class="num">54</td>
+        <td class="num">84</td>
         <td><span class="tag">Artikel: Gate Banner & Sorotan Redaksi (Belum Published)</span></td>
         <td class="case-name">Set sorotan redaksi pada draft ditolak (400)</td>
-        <td class="mono">PATCH /api/articles/styoys7ku2ol0mrzvjdn1942/publication-properties</td>
+        <td class="mono">PATCH /api/articles/fsrgvkacrfrt2as3brfep7gx/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -928,10 +1297,10 @@
         <td class="detail">expected 400, got 400 "Hanya artikel yang berstatus Published yang bisa dijadikan main banner atau sorotan redaksi"</td>
       </tr>
       <tr>
-        <td class="num">55</td>
+        <td class="num">85</td>
         <td><span class="tag">Artikel: Gate Banner & Sorotan Redaksi (Belum Published)</span></td>
         <td class="case-name">Toggle false banner pada draft ditolak (400)</td>
-        <td class="mono">PATCH /api/articles/styoys7ku2ol0mrzvjdn1942/publication-properties</td>
+        <td class="mono">PATCH /api/articles/fsrgvkacrfrt2as3brfep7gx/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -940,10 +1309,10 @@
         <td class="detail">expected 400, got 400 "Hanya artikel yang berstatus Published yang bisa dijadikan main banner atau sorotan redaksi"</td>
       </tr>
       <tr>
-        <td class="num">56</td>
+        <td class="num">86</td>
         <td><span class="tag">Artikel: Gate Banner & Sorotan Redaksi (Belum Published)</span></td>
         <td class="case-name">Override banner pada draft ditolak (400)</td>
-        <td class="mono">PATCH /api/articles/styoys7ku2ol0mrzvjdn1942/publication-properties</td>
+        <td class="mono">PATCH /api/articles/fsrgvkacrfrt2as3brfep7gx/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -952,10 +1321,10 @@
         <td class="detail">expected 400, got 400 "Hanya artikel yang berstatus Published yang bisa dijadikan main banner atau sorotan redaksi"</td>
       </tr>
       <tr>
-        <td class="num">57</td>
+        <td class="num">87</td>
         <td><span class="tag">Artikel: Main Banner (Single Active & Auto-Replace)</span></td>
         <td class="case-name">Aktifkan main banner A (200)</td>
-        <td class="mono">PATCH /api/articles/sve593xo7vr5lr1vrzfkf3s2/publication-properties</td>
+        <td class="mono">PATCH /api/articles/cv1iavn08t34qakc1clsamy3/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -964,10 +1333,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">58</td>
+        <td class="num">88</td>
         <td><span class="tag">Artikel: Main Banner (Single Active & Auto-Replace)</span></td>
         <td class="case-name">Aktifkan main banner B (200)</td>
-        <td class="mono">PATCH /api/articles/nnaqxcsrhxvxbhl1l7q355vu/publication-properties</td>
+        <td class="mono">PATCH /api/articles/uy1bg96v70fbgs0u973ux1qt/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -976,22 +1345,22 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">59</td>
+        <td class="num">89</td>
         <td><span class="tag">Artikel: Main Banner (Single Active & Auto-Replace)</span></td>
         <td class="case-name">Hanya 1 main banner aktif & auto-replace ke B</td>
-        <td class="mono">PATCH /api/articles/nnaqxcsrhxvxbhl1l7q355vu/publication-properties</td>
+        <td class="mono">PATCH /api/articles/uy1bg96v70fbgs0u973ux1qt/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">active: ["nnaqxcsrhxvxbhl1l7q355vu"]</td>
+        <td class="detail">active: ["uy1bg96v70fbgs0u973ux1qt"]</td>
       </tr>
       <tr>
-        <td class="num">60</td>
+        <td class="num">90</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Set sorotan redaksi #1 (200)</td>
-        <td class="mono">PATCH /api/articles/qcx8gznu6tk854rjt6a6u5gg/publication-properties</td>
+        <td class="mono">PATCH /api/articles/hz9fyuoaktuhbemadqe1rxvy/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1000,10 +1369,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">61</td>
+        <td class="num">91</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Set sorotan redaksi #2 (200)</td>
-        <td class="mono">PATCH /api/articles/zt0clwqd3shgx4690v6ffnzr/publication-properties</td>
+        <td class="mono">PATCH /api/articles/ztl5qfrmxxrjvjfx5xag4yp9/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1012,10 +1381,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">62</td>
+        <td class="num">92</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Set sorotan redaksi #3 (200)</td>
-        <td class="mono">PATCH /api/articles/w7l3c25722l2rtzg0ln240uh/publication-properties</td>
+        <td class="mono">PATCH /api/articles/wxzrpzhek0msaa4h7csfg4v3/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1024,10 +1393,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">63</td>
+        <td class="num">93</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Set sorotan redaksi #4 (200)</td>
-        <td class="mono">PATCH /api/articles/xsx98nkqud2w4m13df3f2idt/publication-properties</td>
+        <td class="mono">PATCH /api/articles/fz6b3c56ovforyzuesvuuklp/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1036,10 +1405,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">64</td>
+        <td class="num">94</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Set sorotan redaksi #5 (200)</td>
-        <td class="mono">PATCH /api/articles/eh6rz2ubv4ip8shduj8tv7w2/publication-properties</td>
+        <td class="mono">PATCH /api/articles/ej2t0lsmac2ldvwwj9lv935b/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1048,10 +1417,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">65</td>
+        <td class="num">95</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Set sorotan redaksi #6 (200)</td>
-        <td class="mono">PATCH /api/articles/j7ym6k7cqtoq87lf7sbs9ta5/publication-properties</td>
+        <td class="mono">PATCH /api/articles/l2o9waqsmq6q7e3765au32o1/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1060,10 +1429,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">66</td>
+        <td class="num">96</td>
         <td><span class="tag">Artikel: Sorotan Redaksi (Maks 5 & Auto-Copot)</span></td>
         <td class="case-name">Sorotan redaksi maksimal 5 & pick #1 tercopot</td>
-        <td class="mono">PATCH /api/articles/j7ym6k7cqtoq87lf7sbs9ta5/publication-properties</td>
+        <td class="mono">PATCH /api/articles/l2o9waqsmq6q7e3765au32o1/publication-properties</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1072,7 +1441,7 @@
         <td class="detail">count: 5</td>
       </tr>
       <tr>
-        <td class="num">67</td>
+        <td class="num">97</td>
         <td><span class="tag">User Management: RBAC & Proteksi Role Admin</span></td>
         <td class="case-name">Writer membuat user (403)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1084,7 +1453,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">68</td>
+        <td class="num">98</td>
         <td><span class="tag">User Management: RBAC & Proteksi Role Admin</span></td>
         <td class="case-name">CFP membuat user (403)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1096,7 +1465,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">69</td>
+        <td class="num">99</td>
         <td><span class="tag">User Management: RBAC & Proteksi Role Admin</span></td>
         <td class="case-name">Admin membuat user ber-role admin (400)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1108,7 +1477,7 @@
         <td class="detail">expected 400, got 400 "role harus salah satu dari: writer, cfp"</td>
       </tr>
       <tr>
-        <td class="num">70</td>
+        <td class="num">100</td>
         <td><span class="tag">User Management: RBAC & Proteksi Role Admin</span></td>
         <td class="case-name">Writer melihat list user (403)</td>
         <td class="mono">GET /api/manage/users</td>
@@ -1120,7 +1489,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">71</td>
+        <td class="num">101</td>
         <td><span class="tag">User Management: RBAC & Proteksi Role Admin</span></td>
         <td class="case-name">CFP melihat list user (403)</td>
         <td class="mono">GET /api/manage/users</td>
@@ -1132,7 +1501,7 @@
         <td class="detail">expected 403, got 403 "Forbidden"</td>
       </tr>
       <tr>
-        <td class="num">72</td>
+        <td class="num">102</td>
         <td><span class="tag">User Management: RBAC & Proteksi Role Admin</span></td>
         <td class="case-name">List user tanpa token ditolak (401/403)</td>
         <td class="mono">GET /api/manage/users</td>
@@ -1144,7 +1513,7 @@
         <td class="detail">Actual status: 403</td>
       </tr>
       <tr>
-        <td class="num">73</td>
+        <td class="num">103</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Admin membuat writer (200)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1156,7 +1525,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">74</td>
+        <td class="num">104</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Role writer</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1168,7 +1537,7 @@
         <td class="detail">Actual role: writer</td>
       </tr>
       <tr>
-        <td class="num">75</td>
+        <td class="num">105</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Writer Profile terbentuk otomatis</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1180,7 +1549,7 @@
         <td class="detail">writer_profile relation present</td>
       </tr>
       <tr>
-        <td class="num">76</td>
+        <td class="num">106</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">full_name profile sesuai input</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1192,7 +1561,7 @@
         <td class="detail">Actual full_name: E2E Writer</td>
       </tr>
       <tr>
-        <td class="num">77</td>
+        <td class="num">107</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Admin membuat CFP (200)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1204,7 +1573,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">78</td>
+        <td class="num">108</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Role cfp</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1216,7 +1585,7 @@
         <td class="detail">Actual role: cfp</td>
       </tr>
       <tr>
-        <td class="num">79</td>
+        <td class="num">109</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Profile CFP terbentuk otomatis</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1228,7 +1597,7 @@
         <td class="detail">writer_profile relation present</td>
       </tr>
       <tr>
-        <td class="num">80</td>
+        <td class="num">110</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">full_name CFP sesuai input</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1240,7 +1609,7 @@
         <td class="detail">Actual full_name: E2E CFP</td>
       </tr>
       <tr>
-        <td class="num">81</td>
+        <td class="num">111</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">User CFP baru bisa login (200)</td>
         <td class="mono">POST /api/auth/local</td>
@@ -1252,10 +1621,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">82</td>
+        <td class="num">112</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">Nonaktifkan user CFP tes (200)</td>
-        <td class="mono">PATCH /api/manage/users/12</td>
+        <td class="mono">PATCH /api/manage/users/24</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1264,7 +1633,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">83</td>
+        <td class="num">113</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">User writer baru bisa login (200)</td>
         <td class="mono">POST /api/auth/local</td>
@@ -1276,7 +1645,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">84</td>
+        <td class="num">114</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">User writer baru bisa akses my-articles (200)</td>
         <td class="mono">GET /api/my-articles</td>
@@ -1288,7 +1657,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">85</td>
+        <td class="num">115</td>
         <td><span class="tag">User Management: Create Writer & CFP</span></td>
         <td class="case-name">List user memuat user baru</td>
         <td class="mono">GET /api/manage/users</td>
@@ -1297,13 +1666,13 @@
             LULUS
           </span>
         </td>
-        <td class="detail">status 200, id 11</td>
+        <td class="detail">status 200, id 23</td>
       </tr>
       <tr>
-        <td class="num">86</td>
+        <td class="num">116</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">Admin edit full_name, email, dan role user (200)</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1312,10 +1681,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">87</td>
+        <td class="num">117</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">full_name terupdate</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1324,22 +1693,22 @@
         <td class="detail">Actual full_name: E2E Writer Updated</td>
       </tr>
       <tr>
-        <td class="num">88</td>
+        <td class="num">118</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">email terupdate</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
           </span>
         </td>
-        <td class="detail">Actual email: e2e-writer-updated-1798437003337@example.test</td>
+        <td class="detail">Actual email: e2e-writer-updated-1798439121975@example.test</td>
       </tr>
       <tr>
-        <td class="num">89</td>
+        <td class="num">119</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">role terupdate ke cfp</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1348,10 +1717,10 @@
         <td class="detail">Actual role: cfp</td>
       </tr>
       <tr>
-        <td class="num">90</td>
+        <td class="num">120</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">Admin kembalikan role ke writer (200)</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1360,10 +1729,10 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">91</td>
+        <td class="num">121</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">Edit email tidak valid ditolak (400)</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1372,10 +1741,10 @@
         <td class="detail">expected 400, got 400 "email tidak valid"</td>
       </tr>
       <tr>
-        <td class="num">92</td>
+        <td class="num">122</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">Edit email duplikat ditolak (400)</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1384,10 +1753,10 @@
         <td class="detail">expected 400, got 400 "email sudah dipakai"</td>
       </tr>
       <tr>
-        <td class="num">93</td>
+        <td class="num">123</td>
         <td><span class="tag">User Management: Edit Data Akun</span></td>
         <td class="case-name">Admin menaikkan user ke admin (400)</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1396,7 +1765,7 @@
         <td class="detail">expected 400, got 400 "role tidak diizinkan"</td>
       </tr>
       <tr>
-        <td class="num">94</td>
+        <td class="num">124</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Email duplikat ditolak (400)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1408,7 +1777,7 @@
         <td class="detail">expected 400, got 400 "email sudah dipakai"</td>
       </tr>
       <tr>
-        <td class="num">95</td>
+        <td class="num">125</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Email tidak valid ditolak (400)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1420,7 +1789,7 @@
         <td class="detail">expected 400, got 400 "email tidak valid"</td>
       </tr>
       <tr>
-        <td class="num">96</td>
+        <td class="num">126</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Password terlalu pendek ditolak (400)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1432,7 +1801,7 @@
         <td class="detail">expected 400, got 400 "password wajib, minimal 8 karakter"</td>
       </tr>
       <tr>
-        <td class="num">97</td>
+        <td class="num">127</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Buat user tanpa role (200)</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1444,7 +1813,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">98</td>
+        <td class="num">128</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Role default writer</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1456,7 +1825,7 @@
         <td class="detail">Actual role: writer</td>
       </tr>
       <tr>
-        <td class="num">99</td>
+        <td class="num">129</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Profile terbentuk untuk user tanpa role eksplisit</td>
         <td class="mono">POST /api/manage/users</td>
@@ -1468,10 +1837,10 @@
         <td class="detail">writer_profile relation present</td>
       </tr>
       <tr>
-        <td class="num">100</td>
+        <td class="num">130</td>
         <td><span class="tag">User Management: Validasi Input & Default Role</span></td>
         <td class="case-name">Nonaktifkan user default-role (200)</td>
-        <td class="mono">PATCH /api/manage/users/13</td>
+        <td class="mono">PATCH /api/manage/users/25</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1480,7 +1849,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">101</td>
+        <td class="num">131</td>
         <td><span class="tag">User Management: Aktivasi & Registrasi Publik</span></td>
         <td class="case-name">Registrasi publik ditutup</td>
         <td class="mono">POST /api/auth/local/register</td>
@@ -1492,10 +1861,10 @@
         <td class="detail">Actual status: 400</td>
       </tr>
       <tr>
-        <td class="num">102</td>
+        <td class="num">132</td>
         <td><span class="tag">User Management: Aktivasi & Registrasi Publik</span></td>
         <td class="case-name">Admin menonaktifkan user (200)</td>
-        <td class="mono">PATCH /api/manage/users/11</td>
+        <td class="mono">PATCH /api/manage/users/23</td>
         <td>
           <span class="badge badge-pass">
             LULUS
@@ -1504,7 +1873,7 @@
         <td class="detail">expected 200, got 200 ""</td>
       </tr>
       <tr>
-        <td class="num">103</td>
+        <td class="num">133</td>
         <td><span class="tag">User Management: Aktivasi & Registrasi Publik</span></td>
         <td class="case-name">User nonaktif tidak bisa login</td>
         <td class="mono">POST /api/auth/local</td>

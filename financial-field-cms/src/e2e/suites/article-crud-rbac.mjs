@@ -104,6 +104,11 @@ export async function runArticleCrudRbac({ client, state }) {
         });
         t.expectStatus("Admin edit konten draft (403)", r, 403);
 
+        r = await client.call("DELETE", `/api/articles/${id}`, "CFP");
+        t.expectStatus("CFP hapus artikel draft (403)", r, 403);
+        r = await client.call("DELETE", `/api/articles/${id}`, "ADMIN");
+        t.expectStatus("Admin hapus artikel draft (403)", r, 403);
+
         t.setSection("Artikel: Edit oleh Writer");
         r = await client.call("PUT", `/api/articles/${id}`, "A", {
             data: {

@@ -49,10 +49,44 @@ export async function runArticleInsights({ client, state }) {
         const target = insights.find((item) => item.documentId === insightDocId);
         t.check("wordCount akurat (17)", target?.wordCount === 17, `got ${target?.wordCount}`);
         t.check(
+            "Level heading H2/H3 sesuai",
+            target?.headings?.map((h) => h.level).join(",") === "2,3,2",
+            `got ${JSON.stringify(target?.headings ?? [])}`,
+        );
+        t.check(
             "Anchor ID H2/H3 unik",
             target?.headings?.map((h) => h.anchorId).join(",") ===
             "bab-pertama,sub-bab-detail,bab-pertama-2",
+            `got ${JSON.stringify(target?.headings ?? [])}`,
         );
+
+        if (insightDocId) {
+            const sourceRefText = "Laporan Tahunan OJK 2026 - https://example.test/ojk-2026";
+            r = await client.call("PUT", `/api/articles/${insightDocId}`, "A", {
+                data: { source_reference: sourceRefText },
+            });
+            t.expectStatus("Writer A menyimpan source_reference (200)", r, 200);
+
+            r = await client.call("GET", "/api/my-activities?includeInsights=true", "A");
+            const updatedInsight = (r.json?.data?.articleInsights ?? []).find(
+                (item) => item.documentId === insightDocId,
+            );
+            t.check(
+                "source_reference terbaca di insight Writer A",
+                updatedInsight?.sourceReference === sourceRefText,
+                `got ${updatedInsight?.sourceReference}`,
+            );
+
+            r = await client.call("GET", "/api/my-activities?includeInsights=true", "B");
+            const leaked = (r.json?.data?.articleInsights ?? []).some(
+                (item) => item.documentId === insightDocId,
+            );
+            t.check(
+                "Artikel Writer A tidak muncul di /api/my-activities Writer B",
+                r.status === 200 && !leaked,
+                `status ${r.status}, leaked: ${leaked}`,
+            );
+        }
 
         r = await client.call("GET", "/api/review-activities", "CFP");
         t.expectStatus("CFP akses /api/review-activities (200)", r, 200);

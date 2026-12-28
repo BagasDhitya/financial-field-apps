@@ -37,12 +37,14 @@ export async function runArticlePublication({ client, state }) {
             if (Array.isArray(adminCat.json?.data)) rawCats = adminCat.json.data;
         }
         const catIds = rawCats.map((c) => c?.documentId ?? c?.id).filter(Boolean);
+        t.check("Kategori tersedia untuk uji taksonomi", catIds.length > 0, `count: ${catIds.length}`);
 
         let catArticleId = null;
         if (catIds.length) {
+            const originalTitle = "Artikel Uji Kategori & Properti Admin";
             const created = await client.call("POST", "/api/articles", "A", {
                 data: {
-                    title: "Artikel Uji Kategori & Properti Admin",
+                    title: originalTitle,
                     slug: `e2e-cat-${stamp}`,
                     lead_text: "Lead awal",
                     categories: [catIds[0]],
@@ -51,6 +53,42 @@ export async function runArticlePublication({ client, state }) {
             });
             catArticleId = created.json?.data?.documentId;
             if (catArticleId) state.createdDrafts.push(catArticleId);
+            t.check(
+                "Create artikel dengan categories & primary_category (200)",
+                created.status === 200 && Boolean(catArticleId),
+                `status ${created.status}`,
+            );
+
+            const createdCats = (created.json?.data?.categories ?? []).map((c) => c?.documentId ?? c?.id);
+            const createdPrimary =
+                created.json?.data?.primary_category?.documentId ??
+                created.json?.data?.primary_category?.id ??
+                created.json?.data?.primary_category;
+            t.check(
+                "categories & primary_category tersimpan saat create",
+                createdCats.includes(catIds[0]) && createdPrimary === catIds[0],
+                `cats=${JSON.stringify(createdCats)}, primary=${createdPrimary}`,
+            );
+
+            if (catIds.length > 1) {
+                r = await client.call("PUT", `/api/articles/${catArticleId}`, "A", {
+                    data: {
+                        categories: [catIds[0], catIds[1]],
+                        primary_category: catIds[1],
+                    },
+                });
+                t.expectStatus("Writer A edit categories & primary_category draft (200)", r, 200);
+                const updatedCats = (r.json?.data?.categories ?? []).map((c) => c?.documentId ?? c?.id);
+                const updatedPrimary =
+                    r.json?.data?.primary_category?.documentId ??
+                    r.json?.data?.primary_category?.id ??
+                    r.json?.data?.primary_category;
+                t.check(
+                    "Edit categories & primary_category oleh Writer A terupdate",
+                    updatedCats.includes(catIds[1]) && updatedPrimary === catIds[1],
+                    `cats=${JSON.stringify(updatedCats)}, primary=${updatedPrimary}`,
+                );
+            }
 
             r = await client.call(
                 "PATCH",
@@ -63,15 +101,69 @@ export async function runArticlePublication({ client, state }) {
             r = await client.call(
                 "PATCH",
                 `/api/articles/${catArticleId}/publication-properties`,
+                "CFP",
+                { data: { seo_title: "Spoof CFP" } },
+            );
+            t.expectStatus("CFP ditolak publication-properties (403)", r, 403);
+
+            r = await client.call(
+                "PATCH",
+                `/api/articles/${catArticleId}/publication-properties`,
+                "ADMIN",
+                { data: {} },
+            );
+            t.expectStatus("Update properti publikasi kosong ditolak (400)", r, 400);
+
+            const customSlug = `e2e-seo-slug-${stamp}`;
+            const postDate = "2026-12-28T06:00:00.000Z";
+            const revisionDate = "2026-12-28T07:00:00.000Z";
+            const latestCheckDate = "2026-12-28T08:00:00.000Z";
+
+            r = await client.call(
+                "PATCH",
+                `/api/articles/${catArticleId}/publication-properties`,
                 "ADMIN",
                 {
                     data: {
+                        title: "Judul Spoof Oleh Admin",
+                        slug: customSlug,
                         seo_title: "SEO 2026",
+                        meta_description: "Ringkasan SEO editorial.",
                         page_type: "seo_page",
+                        post_date: postDate,
+                        revision_date: revisionDate,
+                        latest_check_date: latestCheckDate,
                     },
                 },
             );
-            t.expectStatus("Admin update SEO draft (200)", r, 200);
+            t.expectStatus("Admin update SEO, slug & tanggal editorial (200)", r, 200);
+            t.check(
+                "Title tidak berubah saat admin update properti",
+                r.json?.data?.title === originalTitle,
+            );
+            t.check(
+                "Tanggal editorial tersimpan (post_date, revision_date, latest_check_date)",
+                Boolean(
+                    r.json?.data?.post_date &&
+                        r.json?.data?.revision_date &&
+                        r.json?.data?.latest_check_date,
+                ),
+                JSON.stringify({
+                    post_date: r.json?.data?.post_date,
+                    revision_date: r.json?.data?.revision_date,
+                    latest_check_date: r.json?.data?.latest_check_date,
+                }),
+            );
+
+            if (state.mainArticle?.slug) {
+                r = await client.call(
+                    "PATCH",
+                    `/api/articles/${catArticleId}/publication-properties`,
+                    "ADMIN",
+                    { data: { slug: state.mainArticle.slug } },
+                );
+                t.expectStatus("Slug duplikat ditolak (400)", r, 400);
+            }
 
             if (state.insightDocId) {
                 r = await client.call(
@@ -81,6 +173,29 @@ export async function runArticlePublication({ client, state }) {
                     { data: { related_articles: [state.insightDocId] } },
                 );
                 t.expectStatus("Related article non-published ditolak (400)", r, 400);
+            }
+
+            const basePublishedId = state.createdPublished[0] ?? state.mainArticle?.id;
+            if (basePublishedId) {
+                const tooManyRelated = Array.from(
+                    { length: 8 },
+                    (_, idx) => `${basePublishedId}-extra-${idx}`,
+                );
+                r = await client.call(
+                    "PATCH",
+                    `/api/articles/${catArticleId}/publication-properties`,
+                    "ADMIN",
+                    { data: { related_articles: tooManyRelated } },
+                );
+                t.expectStatus("Related articles > 7 ditolak (400)", r, 400);
+
+                r = await client.call(
+                    "PATCH",
+                    `/api/articles/${catArticleId}/publication-properties`,
+                    "ADMIN",
+                    { data: { related_articles: [basePublishedId] } },
+                );
+                t.expectStatus("Related article published diterima (200)", r, 200);
             }
         }
 
