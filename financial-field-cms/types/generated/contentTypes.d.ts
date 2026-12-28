@@ -498,6 +498,9 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::writer-profile.writer-profile'
     >;
+    banner_image: Schema.Attribute.Media<'images'>;
+    banner_lead_text: Schema.Attribute.Text;
+    banner_title: Schema.Attribute.String;
     categories: Schema.Attribute.Relation<
       'manyToMany',
       'api::category.category'
@@ -511,6 +514,10 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'article.chat-bubble',
       true
     >;
+    is_editorial_pick: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    is_main_banner: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     latest_check_date: Schema.Attribute.DateTime;
     lead_text: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
