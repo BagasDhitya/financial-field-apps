@@ -23,7 +23,8 @@ type ReviewStatus =
   | "revision_required"
   | "approved"
   | "scheduled"
-  | "published";
+  | "published"
+  | "archived";
 
 type ReviewAction =
   | "submitted"
@@ -32,7 +33,8 @@ type ReviewAction =
   | "sent_back"
   | "approved"
   | "scheduled"
-  | "published";
+  | "published"
+  | "archived";
 
 type AdminPublicationField = (typeof ADMIN_PUBLICATION_FIELDS)[number];
 
@@ -231,6 +233,79 @@ export default {
     return { data };
   },
 
+  async archivedArticles(ctx: any) {
+    const articles: any[] = await docs().findMany({
+      filters: {
+        review_status: { $eq: "archived" },
+      },
+      status: "draft",
+      sort: "updatedAt:desc",
+      populate: {
+        author: true,
+        reviewer: true,
+        categories: true,
+        primary_category: true,
+      },
+      limit: 200,
+    });
+
+    const list = (Array.isArray(articles) ? articles : []).map((article) => {
+      const history = Array.isArray(article.review_history)
+        ? article.review_history
+        : [];
+      const lastArchiveEntry = [...history]
+        .reverse()
+        .find((entry) => entry?.action === "archived");
+
+      return {
+        ...article,
+        archive_info: lastArchiveEntry
+          ? {
+              archived_from: lastArchiveEntry.from_status,
+              archived_by: lastArchiveEntry.actor_name,
+              archived_role: lastArchiveEntry.actor_role,
+              archived_reason: lastArchiveEntry.comment,
+              archived_at: lastArchiveEntry.occurred_at,
+            }
+          : null,
+      };
+    });
+
+    return {
+      data: list,
+      meta: {
+        total: list.length,
+      },
+    };
+  },
+
+  async articleHistory(ctx: any) {
+    const article: any = await docs().findOne({
+      documentId: ctx.params.id,
+      status: "draft",
+      populate: {
+        author: true,
+        reviewer: true,
+        categories: true,
+        primary_category: true,
+      },
+    });
+    if (!article) return ctx.notFound();
+
+    return {
+      data: {
+        documentId: article.documentId,
+        title: article.title,
+        slug: article.slug,
+        review_status: article.review_status,
+        review_notes: article.review_notes ?? null,
+        review_history: Array.isArray(article.review_history)
+          ? article.review_history
+          : [],
+      },
+    };
+  },
+
   async updatePublicationProperties(ctx: any) {
     const rawData = pickAdminFields(ctx.request.body?.data);
     if (!Object.keys(rawData).length) {
@@ -242,6 +317,11 @@ export default {
       status: "draft",
     });
     if (!article) return ctx.notFound();
+    if (article.review_status === "archived") {
+      return ctx.badRequest(
+        "Artikel yang sudah diarsipkan tidak dapat diubah properti publikasinya",
+      );
+    }
 
     const updatePayload: Record<string, any> = { ...rawData };
 
@@ -314,6 +394,43 @@ export default {
     });
   },
 
+  async archive(ctx: any) {
+    const article: any = await docs().findOne({
+      documentId: ctx.params.id,
+      status: "draft",
+    });
+    if (!article) return ctx.notFound();
+    if (!["approved", "scheduled"].includes(article.review_status)) {
+      return ctx.badRequest(
+        `Hanya artikel berstatus approved atau scheduled yang dapat diarsipkan, sekarang ${article.review_status}`,
+      );
+    }
+
+    const reason = String(ctx.request.body?.reason ?? "").trim() || null;
+    const profile = await actorProfile(ctx);
+    const result = await transition(
+      ctx,
+      ["approved", "scheduled"],
+      "archived",
+      {
+        action: "archived",
+        comment: reason,
+        profile,
+        extra: {
+          scheduled_at: null,
+        },
+      },
+    );
+
+    try {
+      await docs().unpublish({ documentId: ctx.params.id });
+    } catch {
+      // Abaikan jika dokumen belum pernah dipublikasikan ke status published
+    }
+
+    return result;
+  },
+
   // Submit dan resubmit
   async submit(ctx: any) {
     const article: any = await docs().findOne({
@@ -372,7 +489,7 @@ export default {
     });
   },
 
-  // Mendukung publikasi dari status approved maupun impromptu dari scheduled
+  // Mendukung publikasi dari status approved maupun impromptu dari scheduled; menolak archived
   async publish(ctx: any) {
     const article: any = await docs().findOne({
       documentId: ctx.params.id,

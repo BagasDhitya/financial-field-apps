@@ -71,7 +71,8 @@
         "revision_required",
         "approved",
         "scheduled",
-        "published"
+        "published",
+        "archived"
       ],
       "default": "draft"
     },

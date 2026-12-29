@@ -172,10 +172,8 @@ export function aggregateRecentActivities(
   return limit > 0 ? items.slice(0, limit) : items;
 }
 
-export function summarizeArticleStatuses(
-  articles: Array<Record<string, any>>,
-): Record<string, number> {
-  const counts: Record<string, number> = {
+export function summarizeArticleStatuses(articles: any[]) {
+  const summary: Record<string, number> = {
     draft: 0,
     pending_review: 0,
     in_review: 0,
@@ -183,14 +181,13 @@ export function summarizeArticleStatuses(
     approved: 0,
     scheduled: 0,
     published: 0,
+    archived: 0,
   };
 
-  if (!Array.isArray(articles)) return counts;
-
-  for (const article of articles) {
+  for (const article of articles ?? []) {
     const status = String(article?.review_status ?? "draft");
-    counts[status] = (counts[status] ?? 0) + 1;
+    summary[status] = (summary[status] ?? 0) + 1;
   }
 
-  return counts;
+  return summary;
 }

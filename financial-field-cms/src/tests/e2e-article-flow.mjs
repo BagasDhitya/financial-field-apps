@@ -753,7 +753,6 @@ export async function runArticleFlowTests({
       const revisionDateIso = "2026-12-08T12:00:00.000Z";
       const latestCheckIso = "2026-12-08T14:00:00.000Z";
 
-      // 1. Admin mengupdate SEO, tanggal editorial, dan slug unik lewat endpoint khusus
       r = await call(
         "PATCH",
         `/api/articles/${catArticleId}/publication-properties`,
@@ -785,7 +784,6 @@ export async function runArticleFlowTests({
         `page_type: ${r.json?.data?.page_type}, slug: ${r.json?.data?.slug}`,
       );
 
-      // 2. Slug duplikat secara global ditolak (400)
       r = await call(
         "PATCH",
         `/api/articles/${catArticleId}/publication-properties`,
@@ -796,7 +794,6 @@ export async function runArticleFlowTests({
       );
       expectStatus("Slug duplikat secara global ditolak (400)", r, 400);
 
-      // 3. Validasi related_articles: artikel draft/non-published ditolak (400)
       r = await call(
         "PATCH",
         `/api/articles/${catArticleId}/publication-properties`,
@@ -811,7 +808,6 @@ export async function runArticleFlowTests({
         400,
       );
 
-      // 4. Validasi related_articles: maksimal 7 artikel ditolak jika > 7 (400)
       const pubListRes = await call(
         "GET",
         "/api/articles?pagination[pageSize]=10",
@@ -840,7 +836,6 @@ export async function runArticleFlowTests({
           400,
         );
 
-        // 5. Related article berstatus published diterima (200)
         r = await call(
           "PATCH",
           `/api/articles/${catArticleId}/publication-properties`,
@@ -859,9 +854,8 @@ export async function runArticleFlowTests({
 
     setSection("Artikel: Scheduled & Impromptu Publication");
     {
-      // Siapkan artikel terpisah agar alur approved -> scheduled -> impromptu publish teruji bersih
       const schedSlug = `e2e-sched-${Date.now()}`;
-      let schedRes = await call("POST", "/api/articles", jwtA, {
+      const schedRes = await call("POST", "/api/articles", jwtA, {
         data: {
           title: "Artikel Uji Scheduled & Impromptu",
           slug: schedSlug,
@@ -883,14 +877,12 @@ export async function runArticleFlowTests({
           notes: "Siap dijadwalkan",
         });
 
-        // Writer dilarang menjadwalkan artikel (403)
         const futureDate = new Date(Date.now() + 60 * 60 * 1000).toISOString();
         r = await call("POST", `/api/articles/${schedDocId}/schedule`, jwtA, {
           scheduled_at: futureDate,
         });
         expectStatus("Writer ditolak menjadwalkan artikel (403)", r, 403);
 
-        // Waktu jadwal di masa lalu ditolak (400)
         const pastDate = new Date(Date.now() - 60 * 60 * 1000).toISOString();
         r = await call(
           "POST",
@@ -900,7 +892,6 @@ export async function runArticleFlowTests({
         );
         expectStatus("scheduled_at di masa lalu ditolak (400)", r, 400);
 
-        // Admin menjadwalkan artikel approved menjadi scheduled (200)
         r = await call(
           "POST",
           `/api/articles/${schedDocId}/schedule`,
@@ -914,7 +905,6 @@ export async function runArticleFlowTests({
           `Actual review_status: ${r.json?.data?.review_status}`,
         );
 
-        // Impromptu publication: Admin memublikasikan langsung artikel scheduled (200)
         r = await call("POST", `/api/articles/${schedDocId}/publish`, jwtAdmin);
         expectStatus(
           "Admin melakukan impromptu publish dari status scheduled (200)",
@@ -925,6 +915,99 @@ export async function runArticleFlowTests({
           "Status artikel berubah menjadi published setelah impromptu publish",
           r.json?.data?.review_status === "published",
           `Actual review_status: ${r.json?.data?.review_status}`,
+        );
+      }
+    }
+
+    setSection("Artikel: Archive & Riwayat Arsip");
+    {
+      const archSlug = `e2e-archive-${Date.now()}`;
+      const archRes = await call("POST", "/api/articles", jwtA, {
+        data: {
+          title: "Artikel Uji Archive Admin",
+          slug: archSlug,
+          lead_text: "Tes arsip artikel sebelum terbit",
+          article_type: "standard",
+        },
+      });
+      const archDocId = archRes.json?.data?.documentId;
+      check(
+        "Writer A membuat draf untuk tes archive (200)",
+        archRes.status === 200 && Boolean(archDocId),
+        `status ${archRes.status}`,
+      );
+
+      if (archDocId) {
+        await call("POST", `/api/articles/${archDocId}/submit`, jwtA);
+        await call("POST", `/api/articles/${archDocId}/start-review`, jwtCfp);
+        await call("POST", `/api/articles/${archDocId}/approve`, jwtCfp, {
+          notes: "Approved sebelum archive",
+        });
+
+        r = await call("POST", `/api/articles/${archDocId}/archive`, jwtA);
+        expectStatus("Writer ditolak mengarsipkan artikel (403)", r, 403);
+
+        r = await call("POST", `/api/articles/${archDocId}/archive`, jwtCfp);
+        expectStatus("CFP ditolak mengarsipkan artikel (403)", r, 403);
+
+        r = await call("POST", `/api/articles/${archDocId}/archive`, jwtAdmin, {
+          reason: "Ditunda sementara",
+        });
+        expectStatus("Admin mengarsipkan artikel approved (200)", r, 200);
+        check(
+          "Status artikel berubah menjadi archived",
+          r.json?.data?.review_status === "archived",
+          `Actual review_status: ${r.json?.data?.review_status}`,
+        );
+
+        const futureDate = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+        r = await call(
+          "POST",
+          `/api/articles/${archDocId}/schedule`,
+          jwtAdmin,
+          { scheduled_at: futureDate },
+        );
+        expectStatus(
+          "Artikel archived ditolak untuk di-schedule (400)",
+          r,
+          400,
+        );
+
+        r = await call("POST", `/api/articles/${archDocId}/publish`, jwtAdmin);
+        expectStatus("Artikel archived ditolak untuk di-publish (400)", r, 400);
+
+        r = await call("GET", "/api/archived-articles", jwtA);
+        expectStatus(
+          "Writer ditolak akses /api/archived-articles (403)",
+          r,
+          403,
+        );
+
+        r = await call("GET", "/api/archived-articles", jwtCfp);
+        expectStatus("CFP ditolak akses /api/archived-articles (403)", r, 403);
+
+        r = await call("GET", "/api/archived-articles", jwtAdmin);
+        expectStatus("Admin mengakses /api/archived-articles (200)", r, 200);
+        const archivedItem = (r.json?.data ?? []).find(
+          (item) => item.documentId === archDocId,
+        );
+        check(
+          "Artikel archived muncul di daftar dengan archive_info & review_history",
+          Boolean(archivedItem) &&
+            archivedItem.archive_info?.archived_reason ===
+              "Ditunda sementara" &&
+            Array.isArray(archivedItem.review_history) &&
+            archivedItem.review_history.some((h) => h.action === "archived"),
+          `reason: ${archivedItem?.archive_info?.archived_reason}`,
+        );
+
+        r = await call("GET", `/api/articles/${archDocId}/history`, jwtAdmin);
+        expectStatus("Admin mengakses riwayat detail artikel (200)", r, 200);
+        check(
+          "Riwayat detail memuat aksi archived",
+          Array.isArray(r.json?.data?.review_history) &&
+            r.json.data.review_history.some((h) => h.action === "archived"),
+          `total history: ${r.json?.data?.review_history?.length ?? 0}`,
         );
       }
     }
