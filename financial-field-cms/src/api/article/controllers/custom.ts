@@ -2,6 +2,16 @@ const UID = "api::article.article";
 const PROFILE = "api::writer-profile.writer-profile";
 const docs = () => strapi.documents(UID);
 
+const MAX_EDITORIAL_PICKS = 5;
+
+const HIGHLIGHT_FIELDS = [
+  "is_editorial_pick",
+  "is_main_banner",
+  "banner_title",
+  "banner_lead_text",
+  "banner_image",
+] as const;
+
 const ADMIN_PUBLICATION_FIELDS = [
   "slug",
   "categories",
@@ -14,6 +24,7 @@ const ADMIN_PUBLICATION_FIELDS = [
   "latest_check_date",
   "scheduled_at",
   "related_articles",
+  ...HIGHLIGHT_FIELDS,
 ] as const;
 
 type ReviewStatus =
@@ -159,6 +170,58 @@ async function isSlugTakenGlobally(
   return Array.isArray(existing) && existing.length > 0;
 }
 
+async function unsetOtherMainBanners(excludeDocumentId: string): Promise<void> {
+  const activeBanners: any[] = await docs().findMany({
+    filters: {
+      is_main_banner: { $eq: true },
+      documentId: { $ne: excludeDocumentId },
+    },
+    status: "draft",
+  });
+
+  for (const banner of activeBanners) {
+    await docs().update({
+      documentId: banner.documentId,
+      status: "draft",
+      data: { is_main_banner: false } as any,
+    });
+    if (banner.review_status === "published") {
+      await docs().publish({ documentId: banner.documentId });
+    }
+  }
+}
+
+async function enforceEditorialPickLimit(
+  currentDocumentId: string,
+): Promise<void> {
+  const activePicks: any[] = await docs().findMany({
+    filters: {
+      is_editorial_pick: { $eq: true },
+      documentId: { $ne: currentDocumentId },
+    },
+    status: "draft",
+    sort: [
+      { updatedAt: "asc" },
+      { publishedAt: "asc" },
+      { documentId: "asc" },
+    ] as any,
+  });
+
+  const overflowCount = activePicks.length - (MAX_EDITORIAL_PICKS - 1);
+  if (overflowCount <= 0) return;
+
+  const picksToRemove = activePicks.slice(0, overflowCount);
+  for (const item of picksToRemove) {
+    await docs().update({
+      documentId: item.documentId,
+      status: "draft",
+      data: { is_editorial_pick: false } as any,
+    });
+    if (item.review_status === "published") {
+      await docs().publish({ documentId: item.documentId });
+    }
+  }
+}
 async function transition(
   ctx: any,
   from: ReviewStatus[],
@@ -323,6 +386,15 @@ export default {
       );
     }
 
+    const touchesHighlightFields = HIGHLIGHT_FIELDS.some(
+      (field) => field in rawData,
+    );
+    if (touchesHighlightFields && article.review_status !== "published") {
+      return ctx.badRequest(
+        "Hanya artikel yang berstatus Published yang bisa dijadikan main banner atau sorotan redaksi",
+      );
+    }
+
     const updatePayload: Record<string, any> = { ...rawData };
 
     if ("slug" in rawData) {
@@ -348,6 +420,14 @@ export default {
       updatePayload.related_articles = relCheck.ids;
     }
 
+    if (rawData.is_main_banner === true) {
+      await unsetOtherMainBanners(ctx.params.id);
+    }
+
+    if (rawData.is_editorial_pick === true) {
+      await enforceEditorialPickLimit(ctx.params.id);
+    }
+
     const updated = await docs().update({
       documentId: ctx.params.id,
       status: "draft",
@@ -358,6 +438,7 @@ export default {
         categories: true,
         primary_category: true,
         related_articles: true,
+        banner_image: true,
       },
     });
 
