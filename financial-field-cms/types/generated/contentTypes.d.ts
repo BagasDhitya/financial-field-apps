@@ -550,6 +550,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
         'approved',
         'scheduled',
         'published',
+        'archived',
       ]
     > &
       Schema.Attribute.DefaultTo<'draft'>;
