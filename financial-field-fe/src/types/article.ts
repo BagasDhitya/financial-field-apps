@@ -53,7 +53,7 @@ export type ArticleSummary = {
 	author: AuthorSummary | null;
 	/** A reviewer (peninjau) checked it: the "Terverifikasi" mark (ADR-0022). */
 	verified: boolean;
-	/** First publication (CMS-09 `first_published_at`, else Strapi `publishedAt`). */
+	/** First publication (CMS-09 `post_date`, else Strapi `publishedAt`). */
 	publishedAt: string | null;
 };
 
@@ -85,7 +85,7 @@ export type Article = Omit<ArticleSummary, 'video'> & {
 	categories: CategorySummary[];
 	tags: TagSummary[];
 	stocksMentioned: StockMention[];
-	/** Last substantive update (CMS-09 `content_updated_at`); null when never updated. */
+	/** Last substantive update (CMS-09 `revision_date`); null when never updated. */
 	contentUpdatedAt: string | null;
 	/** When the reviewer's check was recorded (CMS-09); null when the CMS has no date. */
 	lastReviewedAt: string | null;

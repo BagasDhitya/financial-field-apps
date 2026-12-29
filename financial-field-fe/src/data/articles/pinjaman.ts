@@ -13,7 +13,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'pinjaman-kpr',
 		author: 'tim-redaksi',
 		tags: ['kpr'],
-		first_published_at: '2026-09-27T12:00:00.000Z',
+		post_date: '2026-09-27T12:00:00.000Z',
 		sponsor_name: 'Sponsor Contoh',
 		sponsor_url: 'https://example.com',
 		sponsor_disclosure: 'Artikel ini dibuat atas kerja sama dengan Sponsor Contoh.',
@@ -78,8 +78,8 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['pinjaman-pendidikan'],
-		first_published_at: '2026-09-26T02:00:00.000Z',
-		last_reviewed_at: '2026-09-27T02:00:00.000Z',
+		post_date: '2026-09-26T02:00:00.000Z',
+		latest_check_date: '2026-09-27T02:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Kemampuan bayar pinjaman pendidikan sebaiknya dihitung dari perkiraan gaji awal, bukan dari harapan gaji di masa depan.',
@@ -187,18 +187,18 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Jangan Asal Pinjam! Banyak Pinjol Ilegal, Ini Daftar yang Resmi dari OJK',
 			channel: 'Kompas.com',
-			uploadedAt: '2026-02-26T13:52:18.000Z',
+			uploaded_at: '2026-02-26T13:52:18.000Z',
 			duration: 'PT4M38S',
 			caption:
 				'Kompas.com merangkum daftar penyelenggara pinjaman daring yang berizin OJK per Februari 2026 dan cara memeriksa legalitas pinjol secara mandiri sebelum meminjam.',
-			embedUrl: 'https://www.youtube.com/embed/7e4uNm69yZI',
+			embed_url: 'https://www.youtube.com/embed/7e4uNm69yZI',
 		},
 		primary_category: 'pinjaman-lainnya',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['dana-darurat'],
-		first_published_at: '2026-09-24T16:00:00.000Z',
-		last_reviewed_at: '2026-09-25T16:00:00.000Z',
+		post_date: '2026-09-24T16:00:00.000Z',
+		latest_check_date: '2026-09-25T16:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Sebelum meminjam secara daring, periksa status izin penyelenggara dan baca seluruh biaya yang dikenakan.',
@@ -321,7 +321,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'pinjaman-lainnya',
 		author: 'tim-redaksi',
 		tags: ['nontunai', 'anggaran-bulanan'],
-		first_published_at: '2026-09-22T15:00:00.000Z',
+		post_date: '2026-09-22T15:00:00.000Z',
 		key_takeaways: [
 			{ text: 'Hentikan pinjaman baru dan tulis semua cicilan dalam satu daftar.' },
 			{

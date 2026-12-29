@@ -13,8 +13,9 @@ export const ARTICLE_TYPE_LABELS: Record<ArticleType, string> = {
 
 /**
  * The status the dashboard can know today: Strapi's publication state only.
- * The approval state (`editorial_status`, CMS-05) is private and never reaches
- * the public API (REQ-CMS-001, DSC-0015), so it is not shown per article.
+ * The CMS's approval state (`review_status`, CMS-05 as built) is public, but
+ * the read-only token sees published articles only, where it always reads
+ * `published`; the review steps need the CMS's signed-in workflow routes.
  */
 export type PublicationStatus = 'draf' | 'terbit';
 

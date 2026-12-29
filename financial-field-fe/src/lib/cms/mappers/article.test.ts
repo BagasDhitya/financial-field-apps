@@ -19,10 +19,10 @@ const full: StrapiArticle = {
 	lead_text: 'Lead',
 	article_type: 'pr_article',
 	publishedAt: '2026-11-02T00:00:00Z',
-	first_published_at: '2026-10-01T00:00:00Z',
-	content_updated_at: '2026-11-01T00:00:00Z',
-	last_reviewed_at: '2026-10-02T00:00:00Z',
-	editorial_status: 'approved',
+	post_date: '2026-10-01T00:00:00Z',
+	revision_date: '2026-11-01T00:00:00Z',
+	latest_check_date: '2026-10-02T00:00:00Z',
+	review_status: 'published',
 	featured_image: image,
 	primary_category: {
 		documentId: 'c',
@@ -71,11 +71,50 @@ describe('mapArticleSummary / mapArticle (W2: never throw)', () => {
 		expect(article.faq).toEqual([]);
 	});
 
-	it('prefers first_published_at over publishedAt (CMS-09)', () => {
+	it('prefers post_date over publishedAt (CMS-09 as built)', () => {
 		expect(mapArticleSummary(full).publishedAt).toBe('2026-10-01T00:00:00Z');
-		expect(mapArticleSummary({ ...full, first_published_at: null }).publishedAt).toBe(
+		expect(mapArticleSummary({ ...full, post_date: null }).publishedAt).toBe(
 			'2026-11-02T00:00:00Z',
 		);
+	});
+
+	it('reads revision_date and latest_check_date as the update and check dates', () => {
+		const article = mapArticle(full);
+		expect(article.contentUpdatedAt).toBe('2026-11-01T00:00:00Z');
+		expect(article.lastReviewedAt).toBe('2026-10-02T00:00:00Z');
+		// The check date means nothing without a reviewer (ADR-0022).
+		expect(mapArticle({ ...full, reviewer: null }).lastReviewedAt).toBeNull();
+	});
+
+	it('takes the meta title and description from the plain CMS fields (CMS-01 as built)', () => {
+		expect(mapArticle(full).seo).toBeNull();
+		const seo = mapArticle({
+			...full,
+			seo_title: ' Judul SEO ',
+			meta_description: 'Deskripsi meta.',
+		}).seo;
+		expect(seo).toEqual({
+			metaTitle: 'Judul SEO',
+			metaDescription: 'Deskripsi meta.',
+			focusKeyword: null,
+			ogImage: null,
+			canonicalUrl: null,
+			noIndex: false,
+		});
+	});
+
+	it('keeps the seo component for what the plain fields lack', () => {
+		const seo = mapArticle({
+			...full,
+			seo_title: 'Judul SEO',
+			meta_description: '  ',
+			seo: { meta_title: 'Lama', meta_description: 'Dari komponen.', no_index: true },
+		}).seo;
+		expect(seo).toMatchObject({
+			metaTitle: 'Judul SEO',
+			metaDescription: 'Dari komponen.',
+			noIndex: true,
+		});
 	});
 
 	it('keeps the parent of a sub-category for URLs and breadcrumbs', () => {

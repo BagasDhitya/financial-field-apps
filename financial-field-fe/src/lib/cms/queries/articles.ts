@@ -22,16 +22,12 @@ const SUMMARY_BASE_FIELDS = ['title', 'slug', 'lead_text', 'article_type', 'publ
 
 /** Card fields. Never includes `content`, which would drag the body into lists. */
 export function articleSummaryFields(caps: CapabilitySet = cmsCapabilities): string[] {
-	return caps.has('dates')
-		? [...SUMMARY_BASE_FIELDS, 'first_published_at']
-		: [...SUMMARY_BASE_FIELDS];
+	return caps.has('dates') ? [...SUMMARY_BASE_FIELDS, 'post_date'] : [...SUMMARY_BASE_FIELDS];
 }
 
-/** Newest first, by first publication when the CMS has it (CMS-09). */
+/** Newest first, by first publication when the CMS has it (CMS-09, built as `post_date`). */
 export function articleSort(caps: CapabilitySet = cmsCapabilities): string[] {
-	return caps.has('dates')
-		? ['first_published_at:desc', 'publishedAt:desc']
-		: ['publishedAt:desc'];
+	return caps.has('dates') ? ['post_date:desc', 'publishedAt:desc'] : ['publishedAt:desc'];
 }
 
 /**
@@ -41,7 +37,7 @@ export function articleSort(caps: CapabilitySet = cmsCapabilities): string[] {
 export function articleSummaryPopulate(caps: CapabilitySet = cmsCapabilities) {
 	return {
 		...ARTICLE_SUMMARY_POPULATE,
-		...(caps.has('video') ? { video: { fields: ['embedUrl'] } } : {}),
+		...(caps.has('video') ? { video: { fields: ['embed_url'] } } : {}),
 	};
 }
 
@@ -55,9 +51,9 @@ export function articleSummaryQuery(caps: CapabilitySet = cmsCapabilities) {
 
 /**
  * Only articles with a video (CMS-30). The component is filtered on its
- * `embedUrl`, as Strapi filters a component's fields.
+ * `embed_url`, as Strapi filters a component's fields.
  */
-export const WITH_VIDEO_FILTER = { video: { embedUrl: { $notNull: true } } } as const;
+export const WITH_VIDEO_FILTER = { video: { embed_url: { $notNull: true } } } as const;
 
 /**
  * Everything the article detail route renders. No `fields` list, so scalar

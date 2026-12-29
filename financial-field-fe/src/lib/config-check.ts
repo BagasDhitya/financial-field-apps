@@ -1,4 +1,5 @@
 import { cmsCapabilities, unknownCapabilityNames } from '@/lib/cms/capabilities';
+import { parseMediaOrigin } from '@/lib/cms/media-origin';
 import { dashboardAuthIssues } from '@/lib/dashboard-auth-rules';
 import { env } from '@/lib/env';
 import { isFlagValue, parseFlag } from '@/lib/features';
@@ -8,6 +9,8 @@ import { log } from '@/lib/log';
 export type ConfigSource = {
 	cmsUrl: string;
 	cmsCapabilities: string;
+	/** CMS_MEDIA_URL; optional so older test sources need not name it. */
+	cmsMediaUrl?: string;
 	featureFlags: Readonly<Record<string, string | undefined>>;
 	siteEnv?: string;
 	stagingBasicAuth?: { readonly user: string; readonly password: string };
@@ -39,6 +42,7 @@ export function findConfigProblems(source: ConfigSource = env): string[] {
 	if (source.cmsUrl === '' && source.cmsCapabilities.trim() !== '') {
 		problems.push('CMS_CAPABILITIES set but ignored: the local API has every field');
 	}
+	problems.push(...mediaOriginProblems(source));
 	for (const [key, value] of Object.entries(source.featureFlags)) {
 		if (!isFlagValue(value)) {
 			const preview = String(value).slice(0, VALUE_PREVIEW_MAX);
@@ -48,6 +52,21 @@ export function findConfigProblems(source: ConfigSource = env): string[] {
 	problems.push(...stagingAuthProblems(source));
 	problems.push(...dashboardAuthProblems(source));
 	return problems;
+}
+
+/**
+ * CMS_MEDIA_URL: a value that isn't a bare https origin is not allowed for
+ * images, so the CMS's R2 images would not load. Never echoes the value.
+ */
+function mediaOriginProblems({ cmsUrl, cmsMediaUrl }: ConfigSource): string[] {
+	const media = parseMediaOrigin(cmsMediaUrl);
+	if (media.kind === 'invalid') {
+		return [`CMS_MEDIA_URL ${media.problem}: images from the CMS's storage will not load`];
+	}
+	if (media.kind === 'origin' && cmsUrl === '') {
+		return ['CMS_MEDIA_URL set but unused: the local API serves its images from this site'];
+	}
+	return [];
 }
 
 /**
@@ -118,9 +137,10 @@ export function reportConfig(
 	active: ReadonlySet<string> = cmsCapabilities,
 ): void {
 	const names = [...active].sort();
+	const media = parseMediaOrigin(source.cmsMediaUrl);
 	log.info(
 		'config::reportConfig',
-		`CMS: ${cmsSource(source.cmsUrl)}; capabilities: ${names.length > 0 ? names.join(', ') : 'none'}`,
+		`CMS: ${cmsSource(source.cmsUrl)}${media.kind === 'origin' ? `; media: ${media.url.host}` : ''}; capabilities: ${names.length > 0 ? names.join(', ') : 'none'}`,
 	);
 	for (const problem of findConfigProblems(source)) {
 		log.warn('config::reportConfig', problem);

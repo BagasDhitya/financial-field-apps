@@ -13,7 +13,7 @@ export const KARIER_ARTICLES: ArticleEntry[] = [
 		primary_category: 'karier',
 		author: 'tim-redaksi',
 		tags: ['karier-awal', 'gaji'],
-		first_published_at: '2026-08-23T02:00:00.000Z',
+		post_date: '2026-08-23T02:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Riset kisaran gaji untuk posisi dan kota yang sama sebelum wawancara, lalu siapkan satu angka atau rentang sempit.',

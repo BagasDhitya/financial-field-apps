@@ -13,18 +13,18 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: '‘Generasi Sandwich’, Biayai Kebutuhan Orang Tua, Anak & Diri Sendiri',
 			channel: 'CNN Indonesia',
-			uploadedAt: '2021-11-27T04:30:04.000Z',
+			uploaded_at: '2021-11-27T04:30:04.000Z',
 			duration: 'PT2M45S',
 			caption:
 				'CNN Indonesia tentang generasi sandwich, yang menanggung kebutuhan orang tua, anak, dan diri sendiri, serta saran perencana keuangan untuk mencatat pemasukan dan pengeluaran setiap bulan.',
-			embedUrl: 'https://www.youtube.com/embed/XqXgSTzCKHU',
+			embed_url: 'https://www.youtube.com/embed/XqXgSTzCKHU',
 		},
 		primary_category: 'hari-tua-perawatan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['lansia'],
-		first_published_at: '2026-09-09T02:00:00.000Z',
-		last_reviewed_at: '2026-09-10T02:00:00.000Z',
+		post_date: '2026-09-09T02:00:00.000Z',
+		latest_check_date: '2026-09-10T02:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Biaya merawat orang tua lansia dapat diperkirakan dari kebutuhan kesehatan, tenaga pendamping, dan kebutuhan harian.',
@@ -133,8 +133,8 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['pensiun'],
-		first_published_at: '2026-09-07T16:00:00.000Z',
-		last_reviewed_at: '2026-09-08T16:00:00.000Z',
+		post_date: '2026-09-07T16:00:00.000Z',
+		latest_check_date: '2026-09-08T16:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Lima tahun sebelum berhenti bekerja adalah waktu yang baik untuk melunasi utang, menghitung kebutuhan, dan merapikan aset.',
@@ -258,7 +258,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'hari-tua-kehidupan-kedua',
 		author: 'tim-redaksi',
 		tags: ['pensiun'],
-		first_published_at: '2026-09-06T06:00:00.000Z',
+		post_date: '2026-09-06T06:00:00.000Z',
 		content: [
 			p(
 				'Kolom ini membahas pensiun sebagai awal babak baru yang tetap memerlukan rencana. Saya menulis kolom ini sebagai catatan pribadi, untuk mengajak pembaca berhenti sejenak dan memikirkan kehidupan setelah pensiun. Topik ini jarang dibicarakan di meja makan, padahal hampir semua keluarga berhadapan dengannya. Kita lebih sering membicarakan harga barang atau rencana liburan daripada keputusan yang dampaknya terasa bertahun-tahun ke depan. Melalui tulisan singkat ini, saya ingin berbagi beberapa pengamatan sederhana yang mungkin berguna. Tidak ada rumus khusus di sini, hanya pengalaman sehari-hari yang barangkali terasa akrab bagi banyak pembaca, terutama mereka yang baru mulai mengatur keuangan keluarga sendiri.',
@@ -301,7 +301,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		primary_category: 'hari-tua-lainnya',
 		author: 'tim-redaksi',
 		tags: ['lansia', 'warisan-keluarga'],
-		first_published_at: '2026-09-04T20:00:00.000Z',
+		post_date: '2026-09-04T20:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Menyederhanakan aset di usia senja memudahkan pengelolaan sehari-hari dan membantu keluarga di kemudian hari.',

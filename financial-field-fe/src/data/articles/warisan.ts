@@ -13,18 +13,18 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Hindari Ribut-ribut Harta Warisan, Surat Wasiat Jadi Kunci?',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2023-06-29T09:00:01.000Z',
+			uploaded_at: '2023-06-29T09:00:01.000Z',
 			duration: 'PT11M17S',
 			caption:
 				'Dialog CNBC Indonesia dengan seorang praktisi hukum tentang hal yang perlu diperhatikan pewaris dan ahli waris agar pembagian harta warisan tidak berujung sengketa, termasuk peran surat wasiat.',
-			embedUrl: 'https://www.youtube.com/embed/1I4CFABDcsA',
+			embed_url: 'https://www.youtube.com/embed/1I4CFABDcsA',
 		},
 		primary_category: 'warisan-wasiat',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['warisan-keluarga'],
-		first_published_at: '2026-10-18T18:00:00.000Z',
-		last_reviewed_at: '2026-10-19T18:00:00.000Z',
+		post_date: '2026-10-18T18:00:00.000Z',
+		latest_check_date: '2026-10-19T18:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Surat wasiat membantu keluarga memahami keinginan pemilik harta dan mengurangi potensi perselisihan.',
@@ -145,18 +145,18 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Cara dan Biaya Balik Nama Sertifikat Tanah Warisan Terbaru, Selesai dalam 10 Hari',
 			channel: 'Kompas.com',
-			uploadedAt: '2026-08-13T07:40:24.000Z',
+			uploaded_at: '2026-08-13T07:40:24.000Z',
 			duration: 'PT4M56S',
 			caption:
 				'Kompas.com menjelaskan cara dan biaya balik nama sertifikat tanah warisan menurut aturan terbaru Kementerian ATR/BPN, dengan target penyelesaian paling lama 10 hari.',
-			embedUrl: 'https://www.youtube.com/embed/nMyh-W5Q6Gs',
+			embed_url: 'https://www.youtube.com/embed/nMyh-W5Q6Gs',
 		},
 		primary_category: 'warisan-pajak-biaya',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['warisan-keluarga'],
-		first_published_at: '2026-10-17T08:00:00.000Z',
-		last_reviewed_at: '2026-10-18T08:00:00.000Z',
+		post_date: '2026-10-17T08:00:00.000Z',
+		latest_check_date: '2026-10-18T08:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Mengurus warisan properti memunculkan biaya administrasi, biaya jasa, dan kemungkinan pajak yang perlu diperkirakan sejak awal.',
@@ -270,8 +270,8 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['warisan-keluarga', 'keluarga-muda'],
-		first_published_at: '2026-10-15T22:00:00.000Z',
-		last_reviewed_at: '2026-10-16T22:00:00.000Z',
+		post_date: '2026-10-15T22:00:00.000Z',
+		latest_check_date: '2026-10-16T22:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Hibah semasa hidup perlu mempertimbangkan keadilan antar anak, dokumen, dan kebutuhan pemberi hibah di masa depan.',
@@ -382,7 +382,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'warisan-pemakaman',
 		author: 'tim-redaksi',
 		tags: ['warisan-keluarga'],
-		first_published_at: '2026-10-14T12:00:00.000Z',
+		post_date: '2026-10-14T12:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Merencanakan biaya pemakaman lebih awal membuat keluarga tidak harus mengambil keputusan besar dalam waktu singkat.',
@@ -481,7 +481,7 @@ export const WARISAN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'warisan-lainnya',
 		author: 'tim-redaksi',
 		tags: ['warisan-keluarga'],
-		first_published_at: '2026-10-13T02:00:00.000Z',
+		post_date: '2026-10-13T02:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Percakapan soal warisan lebih mudah dimulai dari tujuan bersama keluarga, bukan dari pembagian angka.',

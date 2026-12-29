@@ -13,18 +13,18 @@ export const PENGHASILAN_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Gaji Kotor vs. Gaji Bersih, Apa Bedanya? | OBSESIF S5 X SSAJ Associates',
 			channel: 'Medio by KG Media',
-			uploadedAt: '2022-05-09T10:00:06.000Z',
+			uploaded_at: '2022-05-09T10:00:06.000Z',
 			duration: 'PT7M34S',
 			caption:
 				'Siniar OBSESIF dari KG Media bersama firma hukum SSAJ & Associates menjelaskan perbedaan gaji kotor dan gaji bersih, serta komponen apa saja yang termasuk di dalamnya.',
-			embedUrl: 'https://www.youtube.com/embed/6O5BU_hrQbw',
+			embed_url: 'https://www.youtube.com/embed/6O5BU_hrQbw',
 		},
 		primary_category: 'penghasilan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['gaji', 'pajak-karyawan'],
-		first_published_at: '2026-10-20T04:00:00.000Z',
-		last_reviewed_at: '2026-10-21T04:00:00.000Z',
+		post_date: '2026-10-20T04:00:00.000Z',
+		latest_check_date: '2026-10-21T04:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Gaji bersih lebih kecil dari gaji kotor karena ada potongan pajak, iuran, dan potongan lain sebelum gaji dibayarkan.',

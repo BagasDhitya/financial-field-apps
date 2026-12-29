@@ -1,4 +1,4 @@
-import type { Article, ArticleSummary, ArticleType } from '@/types';
+import type { Article, ArticleSummary, ArticleType, SeoFields } from '@/types';
 
 import type { StrapiArticle } from '../strapi-types';
 
@@ -23,6 +23,30 @@ function toArticleType(value: string | null | undefined): ArticleType {
 }
 
 /**
+ * The article's SEO: the CMS built CMS-01 for articles as the plain fields
+ * `seo_title` and `meta_description`. They win over the planned `seo`
+ * component, which still brings the rest (OG image, canonical, noindex) once
+ * it exists. Null when neither has anything.
+ */
+function mapArticleSeo(entry: StrapiArticle): SeoFields | null {
+	const seo = mapSeo(entry.seo);
+	const metaTitle = nonEmpty(entry.seo_title);
+	const metaDescription = nonEmpty(entry.meta_description);
+	if (!metaTitle && !metaDescription) {
+		return seo;
+	}
+	return {
+		focusKeyword: null,
+		ogImage: null,
+		canonicalUrl: null,
+		noIndex: false,
+		...seo,
+		metaTitle: metaTitle ?? seo?.metaTitle ?? null,
+		metaDescription: metaDescription ?? seo?.metaDescription ?? null,
+	};
+}
+
+/**
  * Every field is optional in the CMS until CMS-02 lands, so each one is
  * defended here rather than at dozens of render sites (W2: never throw).
  */
@@ -40,7 +64,7 @@ export function mapArticleSummary(entry: StrapiArticle): ArticleSummary {
 			: null,
 		author: entry.author?.slug ? mapAuthorSummary(entry.author) : null,
 		verified: Boolean(entry.reviewer?.slug),
-		publishedAt: entry.first_published_at ?? entry.publishedAt ?? null,
+		publishedAt: entry.post_date ?? entry.publishedAt ?? null,
 	};
 }
 
@@ -60,16 +84,16 @@ export function mapArticle(entry: StrapiArticle): Article {
 		body: resolveBodyMedia(entry.content ?? []),
 		dialogue: mapDialogue(entry.interview_dialogues),
 		reviewer,
-		// The reviewer is the verification (ADR-0022): the CMS has `reviewer`
-		// today; the check's date (CMS-09) is shown once the CMS records it.
-		lastReviewedAt: reviewer ? (entry.last_reviewed_at ?? null) : null,
+		// The reviewer is the verification (ADR-0022); the check's date is the
+		// CMS's `latest_check_date` (CMS-09 as built), shown once an admin sets it.
+		lastReviewedAt: reviewer ? (entry.latest_check_date ?? null) : null,
 		categories: (entry.categories ?? [])
 			.filter((category) => category.slug)
 			.map(mapCategorySummary),
 		tags: (entry.tags ?? []).filter((tag) => tag.slug).map(mapTagSummary),
 		stocksMentioned: (entry.stocks_mentioned ?? []).map(mapStockMention),
-		contentUpdatedAt: entry.content_updated_at ?? null,
-		seo: mapSeo(entry.seo),
+		contentUpdatedAt: entry.revision_date ?? null,
+		seo: mapArticleSeo(entry),
 		sponsor:
 			summary.articleType === 'pr_article' && sponsorName
 				? {

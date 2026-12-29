@@ -41,10 +41,10 @@ describe('mapVideo', () => {
 	const entry = {
 		title: 'Judul video',
 		channel: 'Kanal Contoh',
-		uploadedAt: '2018-12-05T12:00:00.000Z',
+		uploaded_at: '2018-12-05T12:00:00.000Z',
 		duration: 'PT14S',
 		caption: 'Keterangan.',
-		embedUrl: 'https://www.youtube.com/embed/u31qwQUeGuM',
+		embed_url: 'https://www.youtube.com/embed/u31qwQUeGuM',
 	};
 
 	it('maps the CMS component', () => {
@@ -61,7 +61,7 @@ describe('mapVideo', () => {
 
 	it('falls back to the article title when the video has none', () => {
 		expect(mapVideo({ ...entry, title: '  ' }, 'Judul artikel')?.title).toBe('Judul artikel');
-		expect(mapVideo({ embedUrl: entry.embedUrl }, 'Judul artikel')).toMatchObject({
+		expect(mapVideo({ embed_url: entry.embed_url }, 'Judul artikel')).toMatchObject({
 			title: 'Judul artikel',
 			channelName: null,
 			durationSeconds: null,
@@ -70,6 +70,6 @@ describe('mapVideo', () => {
 
 	it('is null without a YouTube link', () => {
 		expect(mapVideo(null, 'Judul artikel')).toBeNull();
-		expect(mapVideo({ ...entry, embedUrl: 'https://example.com/x' }, 'Judul')).toBeNull();
+		expect(mapVideo({ ...entry, embed_url: 'https://example.com/x' }, 'Judul')).toBeNull();
 	});
 });

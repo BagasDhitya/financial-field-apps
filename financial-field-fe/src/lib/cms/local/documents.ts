@@ -151,10 +151,11 @@ function videoOf(entry: ArticleEntry): Record<string, unknown> | null {
 		return null;
 	}
 	const owner = `article "${entry.slug}"`;
-	if (!isYouTubeEmbedUrl(video.embedUrl)) {
-		fail(`${owner} has a video embedUrl that isn't a YouTube /embed/ link`);
+	if (!isYouTubeEmbedUrl(video.embed_url)) {
+		fail(`${owner} has a video embed_url that isn't a YouTube /embed/ link`);
 	}
-	const id = parseYouTubeId(video.embedUrl) ?? fail(`${owner} has an unreadable video embedUrl`);
+	const id =
+		parseYouTubeId(video.embed_url) ?? fail(`${owner} has an unreadable video embed_url`);
 	const other = videoOwners.get(id);
 	if (other) {
 		fail(`${owner} has the same video as article "${other}"`);
@@ -165,11 +166,11 @@ function videoOf(entry: ArticleEntry): Record<string, unknown> | null {
 			fail(`${owner} has an empty video ${field}`);
 		}
 	}
-	const uploaded = Date.parse(video.uploadedAt);
-	if (Number.isNaN(uploaded) || !video.uploadedAt.endsWith('Z')) {
-		fail(`${owner} has a video uploadedAt that isn't an ISO 8601 UTC time`);
+	const uploaded = Date.parse(video.uploaded_at);
+	if (Number.isNaN(uploaded) || !video.uploaded_at.endsWith('Z')) {
+		fail(`${owner} has a video uploaded_at that isn't an ISO 8601 UTC time`);
 	}
-	if (uploaded > Date.parse(entry.content_updated_at ?? entry.first_published_at)) {
+	if (uploaded > Date.parse(entry.revision_date ?? entry.post_date)) {
 		fail(`${owner} has a video uploaded after the article's last date`);
 	}
 	if (parseIsoDuration(video.duration) === null) {
@@ -179,10 +180,10 @@ function videoOf(entry: ArticleEntry): Record<string, unknown> | null {
 		id: 1,
 		title: video.title,
 		channel: video.channel,
-		uploadedAt: video.uploadedAt,
+		uploaded_at: video.uploaded_at,
 		duration: video.duration,
 		caption: video.caption,
-		embedUrl: video.embedUrl,
+		embed_url: video.embed_url,
 	};
 }
 
@@ -293,8 +294,8 @@ for (const entry of STOCK_TICKERS) {
 }
 
 const articles = collection('articles', ARTICLES, (entry) => {
-	if (Number.isNaN(Date.parse(entry.first_published_at))) {
-		fail(`article "${entry.slug}" has an invalid first_published_at`);
+	if (Number.isNaN(Date.parse(entry.post_date))) {
+		fail(`article "${entry.slug}" has an invalid post_date`);
 	}
 	return {
 		title: entry.title,
@@ -302,9 +303,16 @@ const articles = collection('articles', ARTICLES, (entry) => {
 		lead_text: entry.lead_text,
 		content: entry.content,
 		article_type: entry.article_type,
-		first_published_at: entry.first_published_at,
-		content_updated_at: entry.content_updated_at ?? null,
-		last_reviewed_at: entry.last_reviewed_at ?? null,
+		source_reference: null,
+		// Every hardcoded article is live, so its review has ended in `published`.
+		review_status: 'published',
+		post_date: entry.post_date,
+		revision_date: entry.revision_date ?? null,
+		latest_check_date: entry.latest_check_date ?? null,
+		scheduled_at: null,
+		seo_title: entry.seo_title ?? null,
+		meta_description: entry.meta_description ?? null,
+		page_type: 'non_seo_page',
 		sponsor_name: entry.sponsor_name ?? null,
 		sponsor_url: entry.sponsor_url ?? null,
 		sponsor_disclosure: entry.sponsor_disclosure ?? null,
@@ -327,7 +335,7 @@ for (const entry of ARTICLES) {
 		? need(writerProfiles, entry.reviewer, 'writer profile', owner)
 		: null;
 	Object.assign(doc.values, {
-		...stamps(entry.first_published_at, entry.content_updated_at ?? entry.first_published_at),
+		...stamps(entry.post_date, entry.revision_date ?? entry.post_date),
 		primary_category: primary,
 		categories: (entry.categories ?? [entry.primary_category]).map((slug) =>
 			need(categories, slug, 'category', owner),
@@ -340,6 +348,8 @@ for (const entry of ARTICLES) {
 				stockTickers.get(symbol.toLowerCase()) ??
 				fail(`${owner} refers to unknown stock ticker "${symbol}"`),
 		),
+		// Editors' picks in the CMS; none in the hardcoded content.
+		related_articles: [],
 	});
 	push(primary, 'category', doc);
 	push(author, 'articles', doc);

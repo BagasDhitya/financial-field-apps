@@ -1,6 +1,6 @@
 /**
  * YouTube URLs for article videos (CMS-30). Client-safe: the player imports it
- * too. The CMS stores an `/embed/` link (`video.embedUrl`); watch and share
+ * too. The CMS stores an `/embed/` link (`video.embed_url`); watch and share
  * links are read as well. Only the 11-character video id leaves this module,
  * so no stored URL is ever used as an iframe or image source (REQ-SEC-010).
  */

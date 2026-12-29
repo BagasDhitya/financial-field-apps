@@ -1,8 +1,16 @@
 import type { NextConfig } from 'next';
 
+import { parseMediaOrigin } from './src/lib/cms/media-origin';
+
 // Set only to read a real Strapi; empty = the local API over src/data, whose
 // images are files of this site (PRP-0002.p1 §S4.8).
 const cmsUrl = (process.env.CMS_URL ?? '').trim() ? new URL(process.env.CMS_URL as string) : null;
+
+// The CMS's uploads in object storage (R2), on their own https origin. Only a
+// valid origin is allowed; the startup check reports anything else. Unset
+// leaves the image config and the CSP exactly as without it.
+const mediaOrigin = parseMediaOrigin(process.env.CMS_MEDIA_URL);
+const cmsMediaUrl = mediaOrigin.kind === 'origin' ? mediaOrigin.url : null;
 
 const isProduction = process.env.SITE_ENV === 'production';
 // HSTS and upgrade-insecure-requests only make sense on a real HTTPS origin;
@@ -34,7 +42,7 @@ const contentSecurityPolicy = [
 	"default-src 'self'",
 	`script-src 'self' 'unsafe-inline' ${GA_SCRIPT}${isDev ? " 'unsafe-eval'" : ''}`,
 	`connect-src 'self' ${GA_CONNECT.join(' ')}`,
-	`img-src 'self' data: blob:${cmsUrl ? ` ${cmsUrl.origin}` : ''} https://www.google-analytics.com https://www.googletagmanager.com`,
+	`img-src 'self' data: blob:${cmsUrl ? ` ${cmsUrl.origin}` : ''}${cmsMediaUrl ? ` ${cmsMediaUrl.origin}` : ''} https://www.google-analytics.com https://www.googletagmanager.com`,
 	"style-src 'self' 'unsafe-inline'",
 	"font-src 'self'",
 	`frame-src ${YOUTUBE_PLAYER}`,
@@ -89,6 +97,16 @@ const nextConfig: NextConfig = {
 							hostname: cmsUrl.hostname,
 							port: cmsUrl.port,
 							pathname: '/uploads/**',
+						},
+					]
+				: []),
+			...(cmsMediaUrl
+				? [
+						{
+							protocol: 'https' as const,
+							hostname: cmsMediaUrl.hostname,
+							port: cmsMediaUrl.port,
+							pathname: '/**',
 						},
 					]
 				: []),

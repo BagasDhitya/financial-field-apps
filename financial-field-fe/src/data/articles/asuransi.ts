@@ -13,18 +13,18 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Kenali Manfaat dan Jenis Asuransi Jiwa',
 			channel: 'Otoritas Jasa Keuangan',
-			uploadedAt: '2022-03-23T01:00:01.000Z',
+			uploaded_at: '2022-03-23T01:00:01.000Z',
 			duration: 'PT35M15S',
 			caption:
 				'Edukasi Finansial OJK bersama Asosiasi Asuransi Jiwa Indonesia (AAJI) tentang manfaat dan jenis-jenis asuransi jiwa, serta hal penting yang perlu dipahami sebelum memilihnya.',
-			embedUrl: 'https://www.youtube.com/embed/4ZI5DnJY4P0',
+			embed_url: 'https://www.youtube.com/embed/4ZI5DnJY4P0',
 		},
 		primary_category: 'asuransi-jiwa',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['asuransi-jiwa'],
-		first_published_at: '2026-10-06T00:00:00.000Z',
-		last_reviewed_at: '2026-10-07T00:00:00.000Z',
+		post_date: '2026-10-06T00:00:00.000Z',
+		latest_check_date: '2026-10-07T00:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Asuransi jiwa berjangka cocok untuk perlindungan murni dalam periode tertentu, sedangkan seumur hidup memberi perlindungan lebih panjang dengan premi lebih tinggi.',
@@ -149,8 +149,8 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['keluarga-muda'],
-		first_published_at: '2026-10-04T14:00:00.000Z',
-		last_reviewed_at: '2026-10-05T14:00:00.000Z',
+		post_date: '2026-10-04T14:00:00.000Z',
+		latest_check_date: '2026-10-05T14:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Asuransi kebakaran rumah umumnya menanggung kerusakan bangunan, sementara isi rumah sering memerlukan perluasan jaminan.',
@@ -258,7 +258,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		primary_category: 'asuransi-kendaraan',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
-		first_published_at: '2026-10-03T04:00:00.000Z',
+		post_date: '2026-10-03T04:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'All risk menanggung kerusakan kecil hingga besar, sedangkan TLO hanya menanggung kerugian total dengan premi yang lebih rendah.',
@@ -382,8 +382,8 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
 		tags: ['keluarga-muda', 'pinjaman-pendidikan'],
-		first_published_at: '2026-10-01T18:00:00.000Z',
-		last_reviewed_at: '2026-10-02T18:00:00.000Z',
+		post_date: '2026-10-01T18:00:00.000Z',
+		latest_check_date: '2026-10-02T18:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Asuransi pendidikan perlu dicek dari sisi manfaat, jangka waktu, dan biaya, lalu dibandingkan dengan menabung biasa.',
@@ -491,7 +491,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		primary_category: 'asuransi-kesehatan',
 		author: 'tim-redaksi',
 		tags: ['asuransi-kesehatan'],
-		first_published_at: '2026-09-30T08:00:00.000Z',
+		post_date: '2026-09-30T08:00:00.000Z',
 		sponsor_name: 'Sponsor Contoh',
 		sponsor_url: 'https://example.com',
 		sponsor_disclosure: 'Artikel ini dibuat atas kerja sama dengan Sponsor Contoh.',
@@ -555,18 +555,18 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		video: {
 			title: 'Biar Gak Merasa "Tertipu”, Ini Cara Tepat Pilih Asuransi',
 			channel: 'CNBC Indonesia',
-			uploadedAt: '2023-01-10T04:20:18.000Z',
+			uploaded_at: '2023-01-10T04:20:18.000Z',
 			duration: 'PT5M34S',
 			caption:
 				'Financial Expert CNBC Indonesia membahas cara memilih asuransi agar manfaatnya sesuai kebutuhan dan pemegang polis tidak kecewa saat mengajukan klaim.',
-			embedUrl: 'https://www.youtube.com/embed/mJBZO1qpWkk',
+			embed_url: 'https://www.youtube.com/embed/mJBZO1qpWkk',
 		},
 		primary_category: 'asuransi-lainnya',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
 		tags: ['asuransi-jiwa', 'asuransi-kesehatan'],
-		first_published_at: '2026-09-28T22:00:00.000Z',
-		last_reviewed_at: '2026-09-29T22:00:00.000Z',
+		post_date: '2026-09-28T22:00:00.000Z',
+		latest_check_date: '2026-09-29T22:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Bagian polis yang paling penting dibaca adalah manfaat, pengecualian, masa tunggu, dan cara pengajuan klaim.',
@@ -688,7 +688,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		primary_category: 'asuransi-kesehatan',
 		author: 'tim-redaksi',
 		tags: ['asuransi-kesehatan', 'keluarga-muda'],
-		first_published_at: '2026-10-12T11:00:00.000Z',
+		post_date: '2026-10-12T11:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Pastikan kepesertaan BPJS Kesehatan aktif dulu, karena itu fondasi perlindungan kesehatan keluarga.',

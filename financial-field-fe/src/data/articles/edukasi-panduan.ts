@@ -19,8 +19,8 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-tiga',
 		tags: ['bunga-pinjaman', 'kredit-kendaraan'],
-		first_published_at: '2026-11-11T02:00:00.000Z',
-		last_reviewed_at: '2026-11-10T09:00:00.000Z',
+		post_date: '2026-11-11T02:00:00.000Z',
+		latest_check_date: '2026-11-10T09:00:00.000Z',
 		key_takeaways: [
 			{ text: 'Bunga flat dihitung dari pokok awal selama seluruh tenor.' },
 			{
@@ -94,8 +94,8 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-tiga',
 		tags: ['jaminan-bpkb', 'bunga-pinjaman'],
-		first_published_at: '2026-11-12T02:00:00.000Z',
-		last_reviewed_at: '2026-11-11T08:00:00.000Z',
+		post_date: '2026-11-12T02:00:00.000Z',
+		latest_check_date: '2026-11-11T08:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'BPKB disimpan oleh penyedia sampai pinjaman lunas; kendaraan tetap dipakai pemiliknya.',
@@ -154,8 +154,8 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-tiga',
 		tags: ['kartu-kredit', 'bunga-pinjaman'],
-		first_published_at: '2026-11-13T02:00:00.000Z',
-		last_reviewed_at: '2026-11-12T07:00:00.000Z',
+		post_date: '2026-11-13T02:00:00.000Z',
+		latest_check_date: '2026-11-12T07:00:00.000Z',
 		key_takeaways: [
 			{ text: 'SLIK berisi daftar fasilitas kredit dan kualitas pembayarannya per bulan.' },
 			{ text: 'Anda bisa meminta salinan riwayat kredit sendiri melalui layanan resmi OJK.' },
@@ -207,7 +207,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'edukasi-pinjaman-kredit',
 		author: 'tim-redaksi',
 		tags: ['bunga-pinjaman'],
-		first_published_at: '2026-11-14T02:00:00.000Z',
+		post_date: '2026-11-14T02:00:00.000Z',
 		content: [
 			p(
 				'Ketika membandingkan pinjaman, angka bunga sering menjadi satu-satunya perhatian. Padahal ada biaya lain yang dibayar di awal atau selama tenor, dan jumlahnya bisa cukup besar.',
@@ -248,8 +248,8 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-tiga',
 		tags: ['anggaran-bulanan', 'bunga-pinjaman'],
-		first_published_at: '2026-11-15T02:00:00.000Z',
-		last_reviewed_at: '2026-11-14T08:00:00.000Z',
+		post_date: '2026-11-15T02:00:00.000Z',
+		latest_check_date: '2026-11-14T08:00:00.000Z',
 		key_takeaways: [
 			{ text: 'Mulai dari penghasilan bersih, bukan gaji kotor.' },
 			{
@@ -299,8 +299,8 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-tiga',
 		tags: ['jaminan-bpkb'],
-		first_published_at: '2026-11-16T02:00:00.000Z',
-		last_reviewed_at: '2026-11-15T07:00:00.000Z',
+		post_date: '2026-11-16T02:00:00.000Z',
+		latest_check_date: '2026-11-15T07:00:00.000Z',
 		key_takeaways: [
 			{ text: 'Nama di BPKB dan STNK sebaiknya sama dengan nama peminjam.' },
 			{ text: 'Pajak kendaraan harus aktif dan kendaraan dalam kondisi layak.' },
@@ -351,8 +351,8 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-tiga',
 		tags: ['kredit-kendaraan', 'bunga-pinjaman'],
-		first_published_at: '2026-11-17T02:00:00.000Z',
-		last_reviewed_at: '2026-11-16T08:00:00.000Z',
+		post_date: '2026-11-17T02:00:00.000Z',
+		latest_check_date: '2026-11-16T08:00:00.000Z',
 		key_takeaways: [
 			{
 				text: 'Total Down Payment (TDP) mencakup uang muka, cicilan pertama, dan biaya awal.',
@@ -405,7 +405,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		primary_category: 'panduan-pinjaman-kredit',
 		author: 'tim-redaksi',
 		tags: ['jaminan-bpkb', 'kredit-kendaraan'],
-		first_published_at: '2026-11-17T06:00:00.000Z',
+		post_date: '2026-11-17T06:00:00.000Z',
 		content: [
 			p(
 				'Penyedia pinjaman yang berizin wajib mengikuti aturan tentang transparansi biaya, penagihan, dan perlindungan data. Karena itu, langkah pertama sebelum meminjam adalah memastikan penyedianya terdaftar dan diawasi OJK.',
