@@ -1,16 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { E2E_DASHBOARD_AUTH } from '../e2e-env.mjs';
+import { E2E_DASHBOARD_AUTH, E2E_DASHBOARD_ROLES } from '../e2e-env.mjs';
 
 import { expectNoHorizontalScroll, expectNoSeriousA11yViolations } from './helpers';
 
 /**
- * The staff dashboard (ADR-0027): a UI preview on the hardcoded data, behind
- * FEATURE_DASHBOARD, never indexed, never linked from the public site, and it
- * stores nothing.
+ * The staff dashboard: the editorial workflow for Writer, CFP and Admin on the
+ * local demo data, behind FEATURE_DASHBOARD, never indexed, never linked from
+ * the public site. Each role sees only its own screens.
  */
 
 const SIGN_IN = 'sign-in';
+
+type Role = 'writer' | 'cfp' | 'admin';
 
 /**
  * Sends the sign-in form and waits until the answer is on the page: the form
@@ -34,56 +36,106 @@ function randomTag(): number {
 	return Math.floor(Math.random() * 1_000_000);
 }
 
-/** Signs in through the sign-in page, like a person would (ADR-0027 1.1.0, 1.2.0). */
-async function signIn(page: Page, next = '/dashboard') {
+/** Signs in as a role through the sign-in page, like a person would. */
+async function signIn(page: Page, role: Role, next = '/dashboard') {
+	const account = E2E_DASHBOARD_ROLES[role];
 	await page.goto(`/dashboard/masuk?ke=${encodeURIComponent(next)}`);
-	await page.getByLabel('Nama pengguna').fill(E2E_DASHBOARD_AUTH.user);
-	await page.getByLabel('Kata sandi').fill(E2E_DASHBOARD_AUTH.password);
+	await page.getByLabel('Nama pengguna').fill(account.user);
+	await page.getByLabel('Kata sandi').fill(account.password);
 	await page.getByRole('button', { name: 'Masuk' }).click();
 	await page.waitForURL((url) => url.pathname === next.split('?')[0]);
 }
 
-// Every test is signed in first, except the sign-in tests themselves.
-test.beforeEach(async ({ page }, testInfo) => {
-	if (!testInfo.titlePath.includes(SIGN_IN)) {
-		await signIn(page);
-	}
-});
+/** Signs out, so the next role can sign in on the same page. */
+async function signOut(page: Page) {
+	await page.goto('/dashboard');
+	await page.getByRole('button', { name: 'Keluar' }).first().click();
+	await expect(page).toHaveURL(/\/dashboard\/masuk$/);
+}
 
-const ARTICLE = 'cara-membaca-slip-gaji-pph-21';
 const PRODUCT = 'contoh-bank-utama-kredit-kendaraan';
 
-const PAGES: [path: string, heading: string | RegExp][] = [
-	['/dashboard', 'Ringkasan'],
-	['/dashboard/artikel', 'Artikel'],
-	[`/dashboard/artikel/${ARTICLE}`, /slip gaji/i],
-	['/dashboard/kalender', 'Kalender redaksi'],
-	['/dashboard/leads', 'Leads'],
-	['/dashboard/leads/contoh', 'Contoh struktur lead'],
-	['/dashboard/produk', 'Katalog produk'],
-	[`/dashboard/produk/${PRODUCT}`, /Kredit Kendaraan/],
-	['/dashboard/iklan', 'Slot iklan'],
-	['/dashboard/pengguna', 'Pengguna & peran'],
-];
+/** The screens each role may open, with the heading that proves the right page. */
+const PAGES: Record<Role, [path: string, heading: string | RegExp][]> = {
+	writer: [
+		['/dashboard', 'Ringkasan'],
+		['/dashboard/artikel', 'Artikel saya'],
+		['/dashboard/artikel/baru', 'Tulis artikel'],
+		['/dashboard/revisi', 'Revisi'],
+		['/dashboard/kalender', 'Kalender redaksi'],
+	],
+	cfp: [
+		['/dashboard', 'Ringkasan'],
+		['/dashboard/tinjau', 'Antrean tinjauan'],
+		['/dashboard/kalender', 'Kalender redaksi'],
+	],
+	admin: [
+		['/dashboard', 'Ringkasan'],
+		['/dashboard/publikasi', 'Antrean publikasi'],
+		['/dashboard/arsip', 'Arsip'],
+		['/dashboard/kalender', 'Kalender redaksi'],
+		['/dashboard/pengguna', 'Akun pengguna'],
+		['/dashboard/leads', 'Leads'],
+		['/dashboard/leads/contoh', 'Contoh struktur lead'],
+		['/dashboard/produk', 'Katalog produk'],
+		[`/dashboard/produk/${PRODUCT}`, /Kredit Kendaraan/],
+		['/dashboard/iklan', 'Slot iklan'],
+	],
+};
 
-for (const [path, heading] of PAGES) {
-	test(`${path} renders in its own frame, noindex, axe clean`, async ({ page }) => {
-		const response = await page.goto(path);
-		expect(response?.status()).toBe(200);
-		await expect(page.locator('h1')).toHaveText(heading);
-		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-			'content',
-			/noindex, nofollow/,
-		);
-		// None of the public frame: header, footer, consent banner, analytics.
-		await expect(page.getByRole('navigation', { name: 'Utama' })).toHaveCount(0);
-		await expect(page.getByRole('contentinfo')).toHaveCount(0);
-		await expect(page.getByRole('region', { name: 'Cookie analitik' })).toHaveCount(0);
-		expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0);
-		await expect(page.getByText('Pratinjau UI.')).toBeVisible();
-		await expectNoSeriousA11yViolations(page);
+/** A screen each role must not reach, because it belongs to another role. */
+const FORBIDDEN: Record<Role, string[]> = {
+	writer: [
+		'/dashboard/tinjau',
+		'/dashboard/publikasi',
+		'/dashboard/arsip',
+		'/dashboard/pengguna',
+	],
+	cfp: ['/dashboard/artikel', '/dashboard/revisi', '/dashboard/publikasi', '/dashboard/arsip'],
+	admin: ['/dashboard/artikel', '/dashboard/revisi', '/dashboard/tinjau'],
+};
+
+for (const role of ['writer', 'cfp', 'admin'] as Role[]) {
+	for (const [path, heading] of PAGES[role]) {
+		test(`${role} ${path} renders in its own frame, noindex, axe clean`, async ({ page }) => {
+			await signIn(page, role);
+			const response = await page.goto(path);
+			expect(response?.status()).toBe(200);
+			await expect(page.locator('h1')).toHaveText(heading);
+			await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+				'content',
+				/noindex, nofollow/,
+			);
+			// None of the public frame: header, footer, consent banner, analytics.
+			await expect(page.getByRole('navigation', { name: 'Utama' })).toHaveCount(0);
+			await expect(page.getByRole('contentinfo')).toHaveCount(0);
+			await expect(page.getByRole('region', { name: 'Cookie analitik' })).toHaveCount(0);
+			expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0);
+			await expect(page.getByText('Pratinjau UI.')).toBeVisible();
+			await expectNoSeriousA11yViolations(page);
+		});
+	}
+
+	test(`${role} cannot open another role's screens`, async ({ page }) => {
+		await signIn(page, role);
+		for (const path of FORBIDDEN[role]) {
+			const response = await page.goto(path);
+			expect(response?.status(), `${role} must not reach ${path}`).toBe(404);
+		}
 	});
 }
+
+test('the signed-in role decides the menu', async ({ page }) => {
+	await signIn(page, 'writer');
+	const nav = page.getByRole('navigation', { name: 'Dashboard' }).first();
+	await expect(nav.getByRole('link', { name: 'Artikel saya' })).toBeVisible();
+	await expect(nav.getByRole('link', { name: 'Antrean publikasi' })).toHaveCount(0);
+
+	await signOut(page);
+	await signIn(page, 'admin');
+	await expect(nav.getByRole('link', { name: 'Antrean publikasi' })).toBeVisible();
+	await expect(nav.getByRole('link', { name: 'Artikel saya' })).toHaveCount(0);
+});
 
 test('robots and sitemaps keep the dashboard out; no public page links to it', async ({
 	page,
@@ -95,78 +147,96 @@ test('robots and sitemaps keep the dashboard out; no public page links to it', a
 		const xml = await (await request.get(`/sitemaps/${file}.xml`)).text();
 		expect(xml).not.toContain('/dashboard');
 	}
-	for (const path of ['/', `/artikel/${ARTICLE}`, '/kategori/pajak', '/bandingkan', '/xyz']) {
+	for (const path of [
+		'/',
+		'/artikel/cara-membaca-slip-gaji-pph-21',
+		'/kategori/pajak',
+		'/bandingkan',
+		'/xyz',
+	]) {
 		await page.goto(path);
 		await expect(page.locator('a[href^="/dashboard"]')).toHaveCount(0);
 	}
 });
 
-test('approve and publish are never allowed for Writer and Checker; every action is disabled', async ({
-	page,
-}) => {
-	for (const role of ['penulis', 'pemeriksa']) {
-		await page.goto(`/dashboard/artikel/${ARTICLE}?peran=${role}`);
-		const actions = page.getByRole('list', { name: /^Aksi untuk/ });
-		for (const name of ['Setujui', 'Terbitkan']) {
-			const item = actions.getByRole('listitem').filter({
-				has: page.getByRole('button', { name, exact: true }),
-			});
-			await expect(item.getByRole('button')).toBeDisabled();
-			await expect(item).toContainText('Tidak diizinkan untuk peran ini');
-		}
-	}
-	await page.goto(`/dashboard/artikel/${ARTICLE}?peran=admin`);
-	const actions = page.getByRole('list', { name: 'Aksi untuk Admin' });
-	await expect(actions.getByRole('button')).toHaveCount(6);
-	for (const button of await actions.getByRole('button').all()) {
-		await expect(button).toBeDisabled();
-	}
-	await expect(actions).toContainText('Diizinkan');
-});
-
-test('filters, paging and the month live in the URL; nothing is stored', async ({ page }) => {
+test('the writer status filter lives in the URL; nothing is stored', async ({ page }) => {
+	await signIn(page, 'writer');
 	await page.goto('/dashboard/artikel');
 	const rows = page.locator('main table tbody tr');
-	await expect(rows).toHaveCount(10);
-	await page.getByRole('link', { name: /^Suara \(kolom\)/ }).click();
-	await expect(page).toHaveURL(/tipe=column/);
-	await expect(rows).toHaveCount(2);
-	await page
-		.getByRole('link', { name: /^Semua/ })
-		.nth(1)
-		.click();
-	await page.getByRole('link', { name: 'Berikutnya' }).click();
-	await expect(page).toHaveURL(/halaman=2/);
+	const all = await rows.count();
+	expect(all).toBeGreaterThan(0);
 
-	await page.goto('/dashboard/kalender?bulan=2026-11');
-	await expect(page.getByRole('navigation', { name: 'Pilih bulan' })).toContainText(
-		'November 2026',
+	await page.getByRole('link', { name: 'Perlu revisi', exact: true }).click();
+	await expect(page).toHaveURL(/status=revision_required/);
+	await expect(page.getByRole('link', { name: 'Perlu revisi', exact: true })).toHaveAttribute(
+		'aria-current',
+		'true',
 	);
-	await page.getByRole('link', { name: /Oktober 2026/ }).click();
-	await expect(page).toHaveURL(/bulan=2026-10/);
+	for (const badge of await page.locator('main table tbody tr td span').all()) {
+		const text = (await badge.textContent()) ?? '';
+		if (text.trim()) {
+			expect(text.toLowerCase()).toContain('perlu revisi');
+		}
+	}
 
 	const stored = await page.evaluate(() => ({
 		local: window.localStorage.length,
 		session: window.sessionStorage.length,
-		cookie: document.cookie,
 	}));
-	expect(stored).toEqual({ local: 0, session: 0, cookie: '' });
+	expect(stored).toEqual({ local: 0, session: 0 });
 });
 
-test('the lead pages show structure only, no people', async ({ page }) => {
-	await page.goto('/dashboard/leads');
-	await expect(page.getByText('Belum ada leads')).toBeVisible();
-	await expect(page.locator('main table')).toContainText('consent_partner');
-	await page.getByRole('link', { name: 'Lihat contoh struktur' }).click();
-	await expect(page.locator('pre')).toContainText('"lead_status": "new"');
-	await expect(page.locator('pre')).toContainText('"consent_version"');
-	await expect(page.getByText('Belum dikonfigurasi')).toBeVisible();
+test('a draft goes writer to CFP and comes back as a revision', async ({ page }) => {
+	test.slow();
+	// Every Submit and Send Back asks to confirm first.
+	page.on('dialog', (dialog) => dialog.accept());
+	const title = `Draf uji ${randomTag()}`;
+
+	await signIn(page, 'writer');
+	await page.goto('/dashboard/artikel/baru');
+	await page.getByLabel('Judul artikel').fill(title);
+	await page.getByLabel('Ringkasan (excerpt)').fill('Ringkasan singkat untuk pengujian.');
+	const body = page.getByRole('textbox', { name: 'Isi artikel' });
+	await body.click();
+	await page.keyboard.type('Paragraf pertama untuk pengujian alur redaksi.');
+	await page.getByLabel('Saran kategori').selectOption({ index: 1 });
+	await page.getByRole('button', { name: 'Simpan draf' }).click();
+
+	await page.waitForURL(/\/dashboard\/artikel\/[^/]+$/);
+	await expect(page.locator('h1')).toHaveText(title);
+	await expect(page.getByText('Draf', { exact: true }).first()).toBeVisible();
+
+	await page.getByRole('button', { name: 'Kirim untuk ditinjau' }).click();
+	await page.waitForURL(/\/dashboard\/artikel$/);
+	await expect(page.locator('main table tbody')).toContainText(title);
+
+	await signOut(page);
+	await signIn(page, 'cfp');
+	await page.goto('/dashboard/tinjau');
+	const queued = page.locator('main table tbody tr').filter({ hasText: title });
+	await expect(queued).toHaveCount(1);
+	await queued.getByRole('button', { name: 'Buka' }).click();
+
+	await page.waitForURL(/\/dashboard\/tinjau\/[^/]+$/);
+	await expect(page.locator('h1')).toHaveText(title);
+	await expect(page.getByText('Paragraf pertama untuk pengujian alur redaksi.')).toBeVisible();
+	await page.getByLabel('Umpan balik (wajib)').fill('Mohon tambahkan sumber data.');
+	await page.getByRole('button', { name: 'Kembalikan untuk revisi' }).click();
+	await page.waitForURL(/\/dashboard\/tinjau$/);
+
+	await signOut(page);
+	await signIn(page, 'writer');
+	await page.goto('/dashboard/revisi');
+	await expect(page.getByRole('region', { name: title })).toContainText(
+		'Mohon tambahkan sumber data.',
+	);
 });
 
 for (const width of [360, 390, 1280]) {
 	test(`no horizontal page scroll at ${width} px`, async ({ page }) => {
 		await page.setViewportSize({ width, height: 844 });
-		for (const [path] of PAGES) {
+		await signIn(page, 'admin');
+		for (const [path] of PAGES.admin) {
 			await page.goto(path);
 			await expectNoHorizontalScroll(page);
 		}
@@ -175,6 +245,7 @@ for (const width of [360, 390, 1280]) {
 
 test('below 1024 px the sidebar is a Menu sheet', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
+	await signIn(page, 'admin');
 	await page.goto('/dashboard');
 	await page.getByRole('button', { name: 'Menu' }).click();
 	const sheet = page.getByRole('dialog', { name: 'Menu dashboard' });
@@ -262,7 +333,7 @@ test.describe(SIGN_IN, () => {
 		await page.getByLabel('Kata sandi').fill(E2E_DASHBOARD_AUTH.password);
 		await page.getByRole('button', { name: 'Masuk' }).click();
 		await expect(page).toHaveURL(/\/dashboard\/pengguna$/);
-		await expect(page.locator('h1')).toHaveText('Pengguna & peran');
+		await expect(page.locator('h1')).toHaveText('Akun pengguna');
 		// Local http drops Secure and the __Secure- prefix; every https site has both (unit-tested).
 		const cookies = await page.context().cookies();
 		const session = cookies.find((cookie) => cookie.name === 'ffid_dashboard_session');
@@ -279,8 +350,8 @@ test.describe(SIGN_IN, () => {
 
 		await page.getByRole('button', { name: 'Keluar' }).first().click();
 		await expect(page).toHaveURL(/\/dashboard\/masuk$/);
-		await page.goto('/dashboard/artikel');
-		await expect(page).toHaveURL(/\/dashboard\/masuk\?ke=%2Fdashboard%2Fartikel$/);
+		await page.goto('/dashboard/publikasi');
+		await expect(page).toHaveURL(/\/dashboard\/masuk\?ke=%2Fdashboard%2Fpublikasi$/);
 	});
 
 	test('the return link never leaves the dashboard', async ({ page }) => {
