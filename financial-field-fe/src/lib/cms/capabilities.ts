@@ -30,6 +30,7 @@ export const CMS_CAPABILITIES = [
 	'product-trust', // CMS-25
 	'product-specs', // CMS-26
 	'product-category-tree', // CMS-28
+	'placement', // CMS-32: home placement flags (is_main_banner, is_editorial_pick, banner_*)
 ] as const;
 
 export type CmsCapability = (typeof CMS_CAPABILITIES)[number];

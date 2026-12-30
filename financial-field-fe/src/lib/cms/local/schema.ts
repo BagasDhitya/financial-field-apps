@@ -147,6 +147,14 @@ export const CONTENT_TYPES: Record<ContentTypeName, ContentType> = {
 			revision_date: scalar('dates'),
 			latest_check_date: scalar('dates'),
 			scheduled_at: scalar(),
+			// CMS-32 (planned): the home-placement flags an admin sets on a
+			// published article (Manual Book §6). Off by default, so the home is
+			// unchanged until an article is flagged.
+			is_main_banner: scalar('placement'),
+			is_editorial_pick: scalar('placement'),
+			banner_title: scalar('placement'),
+			banner_lead_text: scalar('placement'),
+			banner_image: media('placement'),
 			// CMS-01 for articles as built: plain fields, not the `seo` component.
 			seo_title: scalar(),
 			meta_description: scalar(),
