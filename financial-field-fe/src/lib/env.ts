@@ -28,11 +28,31 @@ export const env = {
 		password: process.env.STAGING_BASIC_AUTH_PASSWORD ?? '',
 	},
 	// The staff dashboard's account (ADR-0027 1.2.0); any value missing keeps it locked.
+	// Kept as the Admin account for compatibility with the current Vercel settings.
 	dashboardAuth: {
 		user: process.env.DASHBOARD_USER ?? '',
 		passwordHash: process.env.DASHBOARD_PASSWORD_HASH ?? '',
 		sessionSecret: process.env.DASHBOARD_SESSION_SECRET ?? '',
 	},
+	// The per-role dashboard accounts. Each is a
+	// username and an scrypt hash, like the single account; the session secret
+	// above is shared. A role with no account configured cannot sign in.
+	dashboardRoles: {
+		writer: {
+			user: process.env.DASHBOARD_WRITER_USER ?? '',
+			passwordHash: process.env.DASHBOARD_WRITER_PASSWORD_HASH ?? '',
+		},
+		cfp: {
+			user: process.env.DASHBOARD_CFP_USER ?? '',
+			passwordHash: process.env.DASHBOARD_CFP_PASSWORD_HASH ?? '',
+		},
+		admin: {
+			user: process.env.DASHBOARD_ADMIN_USER ?? '',
+			passwordHash: process.env.DASHBOARD_ADMIN_PASSWORD_HASH ?? '',
+		},
+	},
+	/** Which workflow source the dashboard uses: `cms` with CMS_URL set, else the local copy. */
+	workflowSource: (process.env.WORKFLOW_SOURCE ?? '').trim().toLowerCase(),
 	/** The plaintext password of ADR-0027 1.1.0: no longer read, only reported if still set. */
 	legacyDashboardPasswordSet: (process.env.DASHBOARD_PASSWORD ?? '') !== '',
 	featureFlags: {

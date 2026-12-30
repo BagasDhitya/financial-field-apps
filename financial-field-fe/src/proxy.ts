@@ -4,8 +4,8 @@ import {
 	dashboardSessionCookie,
 	isDashboardLoginPath,
 	isDashboardPath,
-	isValidDashboardSession,
 } from '@/lib/dashboard-auth';
+import { dashboardRoleConfig, readValidRoleSession } from '@/lib/dashboard-roles';
 import { env } from '@/lib/env';
 import { features } from '@/lib/features';
 import { routes } from '@/lib/routes';
@@ -85,10 +85,9 @@ const SESSION_COOKIE = dashboardSessionCookie(env.siteUrl).name;
 /** The dashboard's sign-in check, with the dashboard's response headers. */
 function dashboardGate(request: NextRequest): NextResponse {
 	const { pathname, search } = request.nextUrl;
-	const signedIn = isValidDashboardSession(
-		request.cookies.get(SESSION_COOKIE)?.value,
-		env.dashboardAuth,
-	);
+	const signedIn =
+		readValidRoleSession(request.cookies.get(SESSION_COOKIE)?.value, dashboardRoleConfig()) !==
+		null;
 	let response: NextResponse;
 	if (isDashboardLoginPath(pathname)) {
 		response = signedIn

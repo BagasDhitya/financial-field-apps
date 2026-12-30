@@ -3,12 +3,12 @@
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
+import { dashboardSessionCookie, safeNextPath } from '@/lib/dashboard-auth';
 import {
-	checkDashboardLogin,
-	createDashboardSession,
-	dashboardSessionCookie,
-	safeNextPath,
-} from '@/lib/dashboard-auth';
+	createRoleSession,
+	dashboardRoleConfig,
+	resolveDashboardLogin,
+} from '@/lib/dashboard-roles';
 import { env } from '@/lib/env';
 import { features } from '@/lib/features';
 import { log } from '@/lib/log';
@@ -55,7 +55,9 @@ export async function signIn(_previous: SignInState, formData: FormData): Promis
 		await wait(REFUSAL_DELAY_MS);
 		return { error: LOCKED, user };
 	}
-	if (!(await checkDashboardLogin(user, password, env.dashboardAuth))) {
+	const config = dashboardRoleConfig();
+	const role = await resolveDashboardLogin(user, password, config);
+	if (!role) {
 		signInLimiter.recordFailure(keys);
 		log.warn('dashboard::signIn', 'sign-in refused');
 		await wait(REFUSAL_DELAY_MS);
@@ -64,7 +66,7 @@ export async function signIn(_previous: SignInState, formData: FormData): Promis
 	signInLimiter.reset(keys);
 	const cookie = dashboardSessionCookie(env.siteUrl);
 	const store = await cookies();
-	store.set(cookie.name, createDashboardSession(env.dashboardAuth), cookie.options);
+	store.set(cookie.name, createRoleSession(config, role), cookie.options);
 	redirect(safeNextPath(String(formData.get('ke') ?? '')));
 }
 

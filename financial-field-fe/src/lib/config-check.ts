@@ -1,6 +1,7 @@
 import { cmsCapabilities, unknownCapabilityNames } from '@/lib/cms/capabilities';
 import { parseMediaOrigin } from '@/lib/cms/media-origin';
 import { dashboardAuthIssues } from '@/lib/dashboard-auth-rules';
+import { dashboardRolesIssues, type DashboardRoleConfig } from '@/lib/dashboard-roles';
 import { env } from '@/lib/env';
 import { isFlagValue, parseFlag } from '@/lib/features';
 import { log } from '@/lib/log';
@@ -19,6 +20,14 @@ export type ConfigSource = {
 		readonly passwordHash: string;
 		readonly sessionSecret: string;
 	};
+	/** The per-role accounts; when present, they drive the dashboard check. */
+	dashboardRoles?: {
+		readonly writer: { readonly user: string; readonly passwordHash: string };
+		readonly cfp: { readonly user: string; readonly passwordHash: string };
+		readonly admin: { readonly user: string; readonly passwordHash: string };
+	};
+	/** WORKFLOW_SOURCE. */
+	workflowSource?: string;
 	/** DASHBOARD_PASSWORD (ADR-0027 1.1.0) still set: no longer read. */
 	legacyDashboardPasswordSet?: boolean;
 };
@@ -51,7 +60,27 @@ export function findConfigProblems(source: ConfigSource = env): string[] {
 	}
 	problems.push(...stagingAuthProblems(source));
 	problems.push(...dashboardAuthProblems(source));
+	problems.push(...workflowSourceProblems(source));
 	return problems;
+}
+
+/**
+ * WORKFLOW_SOURCE: only `local` or `cms` are understood, and
+ * `cms` needs CMS_URL. An unusable value falls back to the local workflow.
+ */
+function workflowSourceProblems({ workflowSource, cmsUrl }: ConfigSource): string[] {
+	if (workflowSource === undefined || workflowSource === '' || workflowSource === 'local') {
+		return [];
+	}
+	if (workflowSource !== 'cms') {
+		return [
+			`WORKFLOW_SOURCE: "${workflowSource.slice(0, VALUE_PREVIEW_MAX)}" is not local/cms, local used`,
+		];
+	}
+	if (cmsUrl === '') {
+		return ['WORKFLOW_SOURCE=cms needs CMS_URL set: the local workflow is used'];
+	}
+	return [];
 }
 
 /**
@@ -98,12 +127,31 @@ function stagingAuthProblems({ siteEnv, stagingBasicAuth }: ConfigSource): strin
 function dashboardAuthProblems({
 	featureFlags,
 	dashboardAuth,
+	dashboardRoles,
 	legacyDashboardPasswordSet,
 }: ConfigSource): string[] {
 	const problems = legacyDashboardPasswordSet
 		? ['DASHBOARD_PASSWORD is no longer read (use DASHBOARD_PASSWORD_HASH): remove it']
 		: [];
-	if (dashboardAuth === undefined || !parseFlag(featureFlags.dashboard, false)) {
+	if (!parseFlag(featureFlags.dashboard, false)) {
+		return problems;
+	}
+	// The per-role accounts, when present, drive the check; admin falls
+	// back to the legacy single account so the current Vercel settings keep working.
+	if (dashboardRoles && dashboardAuth) {
+		const admin = dashboardRoles.admin.user.trim()
+			? dashboardRoles.admin
+			: { user: dashboardAuth.user, passwordHash: dashboardAuth.passwordHash };
+		const config: DashboardRoleConfig = {
+			sessionSecret: dashboardAuth.sessionSecret,
+			accounts: { writer: dashboardRoles.writer, cfp: dashboardRoles.cfp, admin },
+		};
+		return [
+			...problems,
+			...dashboardRolesIssues(config).map((issue) => `FEATURE_DASHBOARD on but ${issue}`),
+		];
+	}
+	if (dashboardAuth === undefined) {
 		return problems;
 	}
 	return [
