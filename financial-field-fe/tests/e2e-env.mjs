@@ -7,6 +7,17 @@ export const E2E_PORT = 3100;
 export const E2E_DASHBOARD_AUTH = { user: 'e2e-dashboard', password: 'e2e-dashboard-password' };
 
 /**
+ * Test-only credentials per editorial role; never used outside tests. Admin has
+ * no account of its own on purpose, so the run also covers the fallback to the
+ * legacy single account above.
+ */
+export const E2E_DASHBOARD_ROLES = {
+	writer: { user: 'e2e-writer', password: 'e2e-writer-password' },
+	cfp: { user: 'e2e-cfp', password: 'e2e-cfp-password' },
+	admin: E2E_DASHBOARD_AUTH,
+};
+
+/**
  * The test password as DASHBOARD_PASSWORD_HASH (ADR-0027 1.2.0), made fresh
  * each run with the same scrypt settings as `pnpm dashboard:hash`.
  */
@@ -33,6 +44,11 @@ export const e2eEnv = {
 	DASHBOARD_USER: E2E_DASHBOARD_AUTH.user,
 	DASHBOARD_PASSWORD_HASH: hashForTests(E2E_DASHBOARD_AUTH.password),
 	DASHBOARD_SESSION_SECRET: randomBytes(32).toString('base64url'),
+	// The writer and CFP accounts; admin resolves from the legacy pair above.
+	DASHBOARD_WRITER_USER: E2E_DASHBOARD_ROLES.writer.user,
+	DASHBOARD_WRITER_PASSWORD_HASH: hashForTests(E2E_DASHBOARD_ROLES.writer.password),
+	DASHBOARD_CFP_USER: E2E_DASHBOARD_ROLES.cfp.user,
+	DASHBOARD_CFP_PASSWORD_HASH: hashForTests(E2E_DASHBOARD_ROLES.cfp.password),
 };
 
 /** Second server on the same build, run as staging with basic auth (REQ-INFRA-006). */

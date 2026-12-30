@@ -310,6 +310,13 @@ const articles = collection('articles', ARTICLES, (entry) => {
 		revision_date: entry.revision_date ?? null,
 		latest_check_date: entry.latest_check_date ?? null,
 		scheduled_at: null,
+		// CMS-32: no hardcoded article is placed on the home; the admin sets
+		// these from the dashboard, which keeps the home unchanged by default.
+		is_main_banner: false,
+		is_editorial_pick: false,
+		banner_title: null,
+		banner_lead_text: null,
+		banner_image: null,
 		seo_title: entry.seo_title ?? null,
 		meta_description: entry.meta_description ?? null,
 		page_type: 'non_seo_page',

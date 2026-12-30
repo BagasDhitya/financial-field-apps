@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { LoanFinder } from '@/components/LoanFinder/LoanFinder';
 import { NewsletterSignup } from '@/components/NewsletterSignup/NewsletterSignup';
 import { PrSpot } from '@/components/PrSpot/PrSpot';
-import { getLatestArticles, getPrArticles } from '@/lib/content/articles';
+import { getLatestArticles, getPlacedArticles, getPrArticles } from '@/lib/content/articles';
 import { getComparisonSection, getProductsInSection } from '@/lib/content/comparison';
 import { getSiteNavigation } from '@/lib/content/navigation';
 import { getSiteSettings } from '@/lib/content/site';
@@ -36,15 +36,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-	const [navigation, latest, settings, finder, pr] = await Promise.all([
+	const [navigation, latest, settings, finder, pr, placed] = await Promise.all([
 		getSiteNavigation(),
 		getLatestArticles(1, LATEST_CANDIDATES),
 		getSiteSettings(),
 		getComparisonSection(FINDER_SECTION),
 		// The rail's PR spot takes the newest PR article (ADR-0024).
 		features.ads ? getPrArticles(1) : Promise.resolve(null),
+		// CMS-32: the articles an admin has placed on the home (empty by default).
+		getPlacedArticles(),
 	]);
 	const finderProducts = finder ? await getProductsInSection(finder.slug) : [];
+
+	// The lead and the picks follow the admin's placement flags when any are set
+	// (Manual Book §6); otherwise this is exactly the curated navigation list, so
+	// the home is unchanged. selectHomeStories dedupes by id and keeps order.
+	const featured = [placed.banner, ...placed.picks, ...navigation.featuredArticles].filter(
+		(article): article is NonNullable<typeof article> => article !== null,
+	);
 
 	// Each widget shows only when its flag (and, for the finder, its section) is on.
 	const rail = [
@@ -55,7 +64,7 @@ export default async function Home() {
 	return (
 		<HomeView
 			heading={`${BRAND}: ${settings.tagline}`}
-			stories={selectHomeStories(navigation.featuredArticles, latest.items)}
+			stories={selectHomeStories(featured, latest.items)}
 			finder={
 				finder && finderProducts.length > 0 ? (
 					<LoanFinder

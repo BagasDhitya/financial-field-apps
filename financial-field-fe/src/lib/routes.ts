@@ -54,10 +54,21 @@ export const routes = {
 		home: () => '/dashboard',
 		/** The sign-in page; `ke` is where to go after (ADR-0027 1.1.0). */
 		login: (next?: string) => withQuery('/dashboard/masuk', { ke: next }),
+		// Writer (the Manual Book §1).
 		articles: (query: Record<string, string | undefined> = {}) =>
 			withQuery('/dashboard/artikel', query),
-		article: (slug: string, role?: string) =>
-			withQuery(`/dashboard/artikel/${slug}`, { peran: role }),
+		article: (id: string) => `/dashboard/artikel/${id}`,
+		articleNew: () => '/dashboard/artikel/baru',
+		revision: () => '/dashboard/revisi',
+		// CFP.
+		review: (query: Record<string, string | undefined> = {}) =>
+			withQuery('/dashboard/tinjau', query),
+		reviewArticle: (id: string) => `/dashboard/tinjau/${id}`,
+		// Admin.
+		publication: (query: Record<string, string | undefined> = {}) =>
+			withQuery('/dashboard/publikasi', query),
+		publicationArticle: (id: string) => `/dashboard/publikasi/${id}`,
+		archive: () => '/dashboard/arsip',
 		calendar: (month?: string) => withQuery('/dashboard/kalender', { bulan: month }),
 		leads: () => '/dashboard/leads',
 		leadSample: () => '/dashboard/leads/contoh',

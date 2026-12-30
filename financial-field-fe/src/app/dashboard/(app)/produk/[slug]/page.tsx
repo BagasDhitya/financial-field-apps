@@ -7,11 +7,6 @@ import { ProductDetailView } from '@/features/dashboard/CatalogueView';
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Empty list = render each product on first request, then cache it (ISR). */
-export function generateStaticParams() {
-	return [];
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { slug } = await params;
 	const product = await getProduct(slug);

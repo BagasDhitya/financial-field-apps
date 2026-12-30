@@ -5,46 +5,83 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 import { Icon } from '@/components/Icon/Icon';
+import type { DashboardRole } from '@/lib/dashboard-roles';
 import { routes } from '@/lib/routes';
 
 import styles from './Dashboard.module.css';
 
-/** The sidebar sections, as the prototype groups them (REF-ffid-prototype). */
-const SECTIONS: { heading: string | null; links: { label: string; href: string }[] }[] = [
-	{ heading: null, links: [{ label: 'Ringkasan', href: routes.dashboard.home() }] },
-	{
-		heading: 'Redaksi & CMS',
-		links: [
-			{ label: 'Artikel', href: routes.dashboard.articles() },
-			{ label: 'Kalender redaksi', href: routes.dashboard.calendar() },
-		],
-	},
-	{
-		heading: 'Sales & Leads',
-		links: [
-			{ label: 'Leads', href: routes.dashboard.leads() },
-			{ label: 'Katalog produk', href: routes.dashboard.catalogue() },
-		],
-	},
-	{
-		heading: 'Monetisasi & Sistem',
-		links: [
-			{ label: 'Slot iklan', href: routes.dashboard.ads() },
-			{ label: 'Pengguna & peran', href: routes.dashboard.users() },
-		],
-	},
-];
+type Section = { heading: string | null; links: { label: string; href: string }[] };
 
-function isCurrent(pathname: string, href: string): boolean {
-	return href === routes.dashboard.home()
-		? pathname === href
-		: pathname === href || pathname.startsWith(`${href}/`);
+/** The sidebar sections per role, following the Manual Book §1. */
+function sectionsFor(role: DashboardRole): Section[] {
+	const ringkasan: Section = {
+		heading: null,
+		links: [{ label: 'Ringkasan', href: routes.dashboard.home() }],
+	};
+	if (role === 'writer') {
+		return [
+			ringkasan,
+			{
+				heading: 'Tulisan saya',
+				links: [
+					{ label: 'Artikel saya', href: routes.dashboard.articles() },
+					{ label: 'Tulis artikel', href: routes.dashboard.articleNew() },
+					{ label: 'Revisi', href: routes.dashboard.revision() },
+					{ label: 'Kalender redaksi', href: routes.dashboard.calendar() },
+				],
+			},
+		];
+	}
+	if (role === 'cfp') {
+		return [
+			ringkasan,
+			{
+				heading: 'Tinjauan',
+				links: [
+					{ label: 'Antrean tinjauan', href: routes.dashboard.review() },
+					{ label: 'Kalender redaksi', href: routes.dashboard.calendar() },
+				],
+			},
+		];
+	}
+	return [
+		ringkasan,
+		{
+			heading: 'Publikasi',
+			links: [
+				{ label: 'Antrean publikasi', href: routes.dashboard.publication() },
+				{ label: 'Arsip artikel', href: routes.dashboard.archive() },
+				{ label: 'Kalender redaksi', href: routes.dashboard.calendar() },
+			],
+		},
+		{
+			heading: 'Sales & Leads',
+			links: [
+				{ label: 'Leads', href: routes.dashboard.leads() },
+				{ label: 'Katalog produk', href: routes.dashboard.catalogue() },
+			],
+		},
+		{
+			heading: 'Monetisasi & Sistem',
+			links: [
+				{ label: 'Slot iklan', href: routes.dashboard.ads() },
+				{ label: 'Akun pengguna', href: routes.dashboard.users() },
+			],
+		},
+	];
 }
 
-function Links({ pathname }: { pathname: string }) {
+function isCurrent(pathname: string, href: string): boolean {
+	const path = href.split('?')[0] ?? href;
+	return path === routes.dashboard.home()
+		? pathname === path
+		: pathname === path || pathname.startsWith(`${path}/`);
+}
+
+function Links({ pathname, sections }: { pathname: string; sections: Section[] }) {
 	return (
 		<>
-			{SECTIONS.map((section) => (
+			{sections.map((section) => (
 				<div key={section.heading ?? 'utama'} className={styles.navSection}>
 					{section.heading ? (
 						<p className={`type-label ${styles.navHeading}`}>{section.heading}</p>
@@ -73,17 +110,20 @@ function Links({ pathname }: { pathname: string }) {
 export type DashboardNavProps = {
 	/** `sidebar`: the list from 1024 px. `sheet`: the Menu button and its dialog below that. */
 	mode: 'sidebar' | 'sheet';
+	/** The signed-in role, which decides the menu (the Manual Book §1). */
+	role: DashboardRole;
 };
 
 /**
- * The dashboard's navigation (ADR-0027). From 1024 px a sidebar list; below
- * that a "Menu" button opening a native modal dialog with the same list, like
- * the site's Menu sheet (REQ-NAV-004): focus trap, Esc, inert background, and
- * it closes on navigation (W7).
+ * The dashboard's navigation. The role decides the menu.
+ * From 1024 px a sidebar list; below that a "Menu" button opening a native
+ * modal dialog with the same list, like the site's Menu sheet:
+ * focus trap, Esc, inert background, and it closes on navigation (W7).
  */
-export function DashboardNav({ mode }: DashboardNavProps) {
+export function DashboardNav({ mode, role }: DashboardNavProps) {
 	const pathname = usePathname();
 	const dialogRef = useRef<HTMLDialogElement>(null);
+	const sections = sectionsFor(role);
 
 	useEffect(() => {
 		dialogRef.current?.close();
@@ -92,7 +132,7 @@ export function DashboardNav({ mode }: DashboardNavProps) {
 	if (mode === 'sidebar') {
 		return (
 			<nav aria-label="Dashboard" className={styles.sidebarNav}>
-				<Links pathname={pathname} />
+				<Links pathname={pathname} sections={sections} />
 			</nav>
 		);
 	}
@@ -120,7 +160,7 @@ export function DashboardNav({ mode }: DashboardNavProps) {
 					</button>
 				</div>
 				<nav aria-label="Dashboard" className={styles.sheetNav}>
-					<Links pathname={pathname} />
+					<Links pathname={pathname} sections={sections} />
 				</nav>
 			</dialog>
 		</div>

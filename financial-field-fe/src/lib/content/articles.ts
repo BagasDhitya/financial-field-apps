@@ -107,6 +107,40 @@ export async function getLatestArticles(
 	});
 }
 
+/** The most editorial picks the home shows beside the lead (Manual Book §6). */
+const EDITORIAL_PICK_LIMIT = 5;
+
+/**
+ * The articles an admin has placed on the home, newest first (CMS-32, Manual
+ * Book §6): the single main-banner article, then the editorial picks. Both are
+ * empty until the `placement` capability is on and an article is flagged, so
+ * the home falls back to the curated navigation list and is unchanged by
+ * default.
+ */
+export async function getPlacedArticles(): Promise<{
+	banner: ArticleSummary | null;
+	picks: ArticleSummary[];
+}> {
+	if (!hasCapability('placement')) {
+		return { banner: null, picks: [] };
+	}
+	const [banner, picks] = await Promise.all([
+		fetchArticleListing({
+			filters: { is_main_banner: { $eq: true } },
+			pageSize: 1,
+			tags: [cacheTags.articles()],
+			revalidate: REVALIDATE.home,
+		}),
+		fetchArticleListing({
+			filters: { is_editorial_pick: { $eq: true } },
+			pageSize: EDITORIAL_PICK_LIMIT,
+			tags: [cacheTags.articles()],
+			revalidate: REVALIDATE.home,
+		}),
+	]);
+	return { banner: banner.items[0] ?? null, picks: picks.items };
+}
+
 /**
  * Articles whose primary category is in the list. A parent category page passes
  * its children too.

@@ -22,7 +22,10 @@
     "next": "16.4.5",
     "qs": "^6.16.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "slate": "^0.147.8",
+    "slate-history": "^0.144.0",
+    "slate-react": "^0.147.9"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
